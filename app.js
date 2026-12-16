@@ -40,8 +40,8 @@ const setLanguage=()=>{
   book=allTranslations[li];texts=[book,...(li?book.reading:reader.reading)];
 };
 function setTheme(){
-  const systemDark=tg?.colorScheme?tg.colorScheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-  const color=theme==='auto'?(systemDark?'graphite':'paper'):theme;
+  // Older installs may still have the automatic theme saved.
+  const color=theme==='graphite'||theme==='sage'?theme:'paper';
   document.documentElement.dataset.theme=color;
   for(const choice of $$('#theme button'))choice.setAttribute('aria-pressed',choice.value===color);
   const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
@@ -553,11 +553,10 @@ async function launch(){
    try{tg.requestFullscreen?.()}catch{/* The expanded view remains usable. */}
   }
  }
- profile=load('lang','auto');theme=load('theme','auto');speed=Math.min(112,Math.max(36,Number(load('speed',60))||60));zoom=Number(load('zoom',1))||1;
+ profile=load('lang','auto');theme=load('theme','paper');speed=Math.min(112,Math.max(36,Number(load('speed',60))||60));zoom=Number(load('zoom',1))||1;
  setTheme();
  // Start the opening while the course downloads, only once per cold launch.
  window.showSequencesOpening?.();
- matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',setTheme);
  matchMedia('(min-width:930px)').addEventListener?.('change',()=>{menu(false);rail.inert=innerWidth<930;root.inert=false});
  [seq,reader,...allTranslations]=await Promise.all(['Sequences','Reader',...languages.map(l=>'Study-'+l)].map(dataFile));
  byID=new Map(seq.map(x=>[x.id,x]));
