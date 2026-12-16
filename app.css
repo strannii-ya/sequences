@@ -1,6 +1,6 @@
 :root{
- color-scheme:light;--bg:#f7f5f0;--rail:#efece5;--ink:#302a24;--muted:#776c60;--accent:#8d4e28;--tint:#eee1d4;--soft:#efece7;--panel:#fff;--line:#e4ded5;--on-accent:#fffaf5;--good:#597961;--shadow:0 3px 14px #4e391310,0 1px 2px #4e391307;--serif:ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;
- --rail-size:clamp(245px,20vw,287px);
+ color-scheme:light;--rail:#efece5;--ink:#302d27;--muted:#716757;--tint:#eee1d4;--soft:#efece7;--panel:#fff;--line:#e4ded5;--on-accent:#fffaf5;--good:#2e704d;--shadow:0 3px 14px #4e391310,0 1px 2px #4e391307;--serif:ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;
+ --rail-size:clamp(268px,20vw,287px);
  /* WebKit and Telegram report the same system margin. The app bar is extra. */
  --systemTop:max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px),var(--native-top,0px));
  --contentTop:max(var(--tg-content-safe-area-inset-top,0px),var(--app-bar,0px));
@@ -9,8 +9,9 @@
  --safeLeft:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-left,0px),var(--native-left,0px));
  --safeRight:max(env(safe-area-inset-right,0px),var(--tg-safe-area-inset-right,0px),var(--native-right,0px))
 }
-[data-theme=graphite]{color-scheme:dark;--bg:#201f1d;--rail:#272624;--ink:#f7f2e7;--muted:#c0b9ad;--accent:#edc082;--tint:#493b2c;--soft:#393735;--panel:#2e2c29;--line:#49453f;--on-accent:#291b0e;--shadow:0 2px 8px #0001;--good:#a1c9a5}
-[data-theme=sage]{--bg:#f2f5ee;--rail:#e7ece2;--ink:#25382b;--muted:#596952;--accent:#376345;--tint:#d9e7d8;--soft:#e6ebe3;--line:#d5e0d3;--on-accent:white}
+:root,[data-theme=paper]{--bg:#f4f1eb;--accent:#855331}
+[data-theme=graphite]{color-scheme:dark;--bg:#1e1e1e;--rail:#272624;--ink:#f7f1e5;--muted:#c9bfb1;--accent:#edc183;--tint:#493b2c;--soft:#393735;--panel:#2d2c2a;--line:#49453f;--on-accent:#291b0e;--shadow:0 2px 8px #0001;--good:#99dbb3}
+[data-theme=sage]{--bg:#dce7df;--rail:#d4e1d8;--ink:#203d39;--muted:#47665d;--accent:#216254;--tint:#d5e6db;--soft:#e6efe7;--panel:#f9fcf7;--line:#c8d8cf;--on-accent:white;--good:#226040}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;accent-color:var(--accent);scroll-padding-top:calc(var(--safeTop) + 74px)}
@@ -75,7 +76,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 10px}
 .search:focus-within{border-color:var(--accent)}.search .icon{width:19px}
 .search input{color:var(--ink);min-width:0;width:100%;outline:0;min-height:43px;appearance:none;-webkit-appearance:none}
 .search input::placeholder{color:var(--muted);opacity:.94}
-.catalog{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:clamp(24px,3vw,50px);align-items:start}
+
 #results{min-width:0}
 .chapter{margin-bottom:30px}
 .chapter h2{margin-bottom:13px}
@@ -87,22 +88,8 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 10px}
 .topic-link .icon,.seq-item .icon{margin-left:auto;color:var(--good);width:18px}
 .bm{color:var(--muted)}.bm .icon{width:19px;stroke-width:1.55}
 .bm[aria-pressed=true]{color:var(--accent)}.bm[aria-pressed=true] .icon{fill:currentColor}
-#preview{position:sticky;top:calc(28px + var(--safeTop));min-width:0}
-.practice{padding:clamp(18px,1.85vw,30px);box-shadow:0 9px 36px #4624040d,0 1px 2px #4827040a;border-radius:22px}
-.intro{margin:0 0 16px;color:var(--accent);font-size:.91rem;font-weight:620}
-.eyebrow{display:flex;align-items:center;gap:8px}.eyebrow .icon{width:18px}
-.key-label{background:var(--soft);border-radius:9px;padding:4px 10px;white-space:nowrap}
-.practice h2{font-size:clamp(1.45rem,1.95vw,2rem);line-height:1.1;margin-bottom:20px}
-.mini-keys{height:clamp(70px,6.6vw,102px);position:relative;margin:20px 0 16px;box-shadow:0 2px 5px #391a0b27;overflow:hidden;border-radius:5px;border:1px solid #857866;border-top:4px solid #41322b}
-.mini-keys button{position:absolute;top:0;box-shadow:inset 0 5px 8px #44362c1e}
-.mini-keys .white{height:100%;background:linear-gradient(#f6f3ef,white);border-radius:0 0 3px 3px;border-right:1px solid #968e84;border-bottom:3px solid #dbd3cb}
-.mini-keys .black{height:63%;background:linear-gradient(90deg,#181613,#353330 50%,#171411);z-index:1;border-radius:0 0 3px 3px;border-bottom:4px solid #15120f;box-shadow:1px 2px 3px #1e0f0b52}
-.mini-keys .lit,.mini-keys button:active{background:#e5b077;border-color:#ad7043}
-.mini-keys .black.lit{background:#99502a}
-#mini-player .player{border-top:0;padding:0;margin:0 0 18px}
-#mini-player .round-play{width:40px;height:40px}
 .listen{font-weight:600;min-height:40px}
-.practice .full{min-height:47px}
+
 .empty{display:grid;justify-items:center;gap:12px;padding:36px 20px;text-align:center;color:var(--muted)}
 .empty .icon{width:34px;height:34px}
 .player{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
@@ -138,7 +125,7 @@ option{background:var(--panel);color:var(--ink)}
  html,.card,.rows,.toolbar,.tools,.numbers,#rail,.mobile-menu,.nav-link,.chip,.mode-row .example-name{transition:color .18s ease,background-color .18s ease,box-shadow .18s ease}
  [data-score-highlight]{transition:opacity .08s linear}
 }
-#main.in-lesson,#main.builder,#main.settings{max-width:998px}
+#main.in-lesson,#main.builder,#main.settings,#main.contents,#main.favorites{max-width:998px}
 .detail-page h1{font-size:clamp(1.65rem,3vw,2.3rem);margin-bottom:22px}
 .toolbar{margin:0 0 17px;flex-wrap:nowrap;position:sticky;top:var(--safeTop);padding:7px 0;z-index:4;background:var(--bg)}
 .tools{display:flex;align-items:center;background:var(--panel);border-radius:99px;box-shadow:var(--shadow);flex:none}
@@ -191,6 +178,11 @@ details[open]>summary>.icon{transform:rotate(180deg)}
 .terms details{padding:16px 12px 16px 3px}.terms p{margin:12px 0 3px}
 .preferences{display:grid;gap:24px;max-width:710px}.setting{padding:12px 12px 12px 2px;font-weight:570}
 .setting .picker{max-width:60%}
+.theme-label{margin:0 0 7px 14px;color:var(--muted);font:500 .9rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
+.theme-choice{width:100%;display:flex;justify-content:flex-start;gap:12px;min-height:48px;padding:8px 12px 8px 2px;text-align:left}
+.theme-choice .swatch{flex:none;width:23px;height:23px;border:4px solid var(--bg);background:var(--accent);border-radius:50%}
+.theme-choice .icon{margin-left:auto;color:var(--accent);opacity:0;transition:opacity .15s}
+.theme-choice[aria-pressed=true] .icon{opacity:1}
 #sample{margin:4px auto;max-width:475px}
 .info p{margin-top:16px;overflow-wrap:anywhere}.info h2{color:var(--accent)}
 .info .credits{font-size:.92rem;color:var(--muted);margin-top:8px}
@@ -203,7 +195,7 @@ details[open]>summary>.icon{transform:rotate(180deg)}
  [data-score-index]:not(.is-active):hover [data-score-highlight]{opacity:.07}
 }
 @media(min-width:930px) and (max-width:1160px){
- #main{padding-left:26px;padding-right:26px}.catalog{grid-template-columns:minmax(0,1.3fr) minmax(292px,1fr);gap:20px}.topic-link{gap:9px}.rows{padding-left:10px}.practice{padding:15px}.page-head{flex-wrap:wrap}
+ #main{padding-left:26px;padding-right:26px}.topic-link{gap:9px}.rows{padding-left:10px}.page-head{flex-wrap:wrap}
 }
 @media(max-width:929px){
  #layout{padding-left:var(--safeLeft)}
@@ -218,13 +210,11 @@ details[open]>summary>.icon{transform:rotate(180deg)}
  #main.in-lesson{padding-top:var(--safeTop)}
  .page-head{margin-bottom:24px;flex-wrap:wrap;gap:14px}
  .page-head h1{font-size:2rem}
- .catalog{grid-template-columns:minmax(0,1.2fr) minmax(310px,1fr);gap:20px}
  .toolbar{padding:10px 0}
  .mode-row{flex-wrap:wrap}
 }
 @media(max-width:740px){
- .catalog{display:flex;flex-direction:column;gap:0;align-items:stretch}
- #preview{display:none}.rows{padding:0 6px 0 12px;border-radius:16px}
+ .rows{padding:0 6px 0 12px;border-radius:16px}
  .chapter{margin-bottom:23px}
  .chapter h2{margin-bottom:10px;font-size:1.33rem}
  .page-head{margin-bottom:20px;gap:13px}
@@ -270,8 +260,15 @@ details[open]>summary>.icon{transform:rotate(180deg)}
 /* In a short viewport keep one heading row. It scrolls away with the page. */
 @media(orientation:landscape) and (max-height:520px){
  html{scroll-padding-top:calc(var(--safeTop) + 4px);scroll-padding-bottom:var(--safeBottom)}
- #main.in-lesson{padding:calc(var(--safeTop) + 4px) 12px calc(30px + var(--safeBottom))}
+ html:has(.numbers){scroll-padding-bottom:calc(68px + var(--safeBottom))}
+ #main.in-lesson{padding:calc(var(--safeTop) + 4px) 12px calc(76px + var(--safeBottom))}
  .detail-page{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 12px}
+ /* The fixed bar sits above the page. Leave its width free beside the controls. */
+ .detail-page,.turn-out{
+  --bar-diameter:36px;
+  --bar-limit:max(124px,calc(100vw - var(--safeLeft) - var(--safeRight) - 370px));
+  --bar-space:min(var(--bar-limit),calc(var(--example-count) * (var(--bar-diameter) + 3px) + 7px))
+ }
  .toolbar{display:contents;position:static}
  .toolbar>.row{grid-area:1/1;gap:4px}
  .toolbar .tools{grid-area:1/3}
@@ -284,20 +281,19 @@ details[open]>summary>.icon{transform:rotate(180deg)}
  .mode-row .segmented{order:2;min-width:190px;padding:2px}
  .mode-row .segmented button{min-height:30px;font-size:.88rem;padding:3px 10px}
  .example-name,.mode-row .example-name{padding:0;background:transparent;font-size:1.06rem}
- .sheet{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;padding:5px 12px}
- .sheet>div:first-child{width:100%;min-width:0}
- #transport{flex:1 1 270px;min-width:0;container-type:inline-size}
- #transport .player{display:flex;align-items:center;gap:12px;margin:0;padding:0;border:0}
- #transport .playrow,#transport .play-center{gap:4px;flex:none}
- #transport .speed{gap:8px;flex:1;min-width:0;margin:0;font-size:.84rem}
- #transport .bass-option{padding:4px 10px}
- .sheet .numbers{position:static;gap:3px;box-shadow:none;padding:0;margin-left:auto;max-width:100%;background:transparent}
- .sheet .numbers button{width:36px;min-width:36px;height:36px}
- .sheet .numbers .current{color:var(--on-accent);background:var(--accent)}
+ .sheet{padding:5px 12px}
+ .lesson-transport{margin-top:3px;margin-right:var(--bar-space,0px);container-type:inline-size}
+ .lesson-transport .player{display:flex;align-items:center;gap:12px;margin:0;padding:0;border:0}
+ .lesson-transport .playrow,.lesson-transport .play-center{gap:4px;flex:none}
+ .lesson-transport .speed{gap:8px;flex:1;min-width:0;margin:0;font-size:.84rem}
+ .lesson-transport .bass-option{padding:4px 10px}
+ .numbers{bottom:calc(10px + var(--safeBottom));right:calc(14px + var(--safeRight));max-width:var(--bar-limit);scrollbar-width:none}
+ .numbers::-webkit-scrollbar{display:none}
+ .numbers button{flex:none;width:var(--bar-diameter);height:var(--bar-diameter)}
  .task{margin-top:14px}
  @container(max-width:395px){
-  #transport .player{display:block}
-  #transport .play-center{flex:1}
+  .lesson-transport .player{display:block}
+  .lesson-transport .play-center{flex:1}
  }
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

@@ -1,5 +1,5 @@
 import {drawScore as engrave,markScore} from './score.js';
-import {stop,perform,playKeys,eventParts,pitch} from './audio.js';
+import {stop,perform,playKeys,eventParts} from './audio.js';
 import {mountBuilder} from './builder.js';
 import {mountModes,mountChords} from './modes.js';
 import {labels} from './labels.js';
@@ -43,6 +43,7 @@ function setTheme(){
   const systemDark=tg?.colorScheme?tg.colorScheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
   const color=theme==='auto'?(systemDark?'graphite':'paper'):theme;
   document.documentElement.dataset.theme=color;
+  for(const choice of $$('#theme button'))choice.setAttribute('aria-pressed',choice.value===color);
   const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   $('meta[name=theme-color]').content=bg;
   if(tg?.isVersionAtLeast?.('6.1')){try{tg.setBackgroundColor(bg);if(tg.isVersionAtLeast('6.9'))tg.setHeaderColor(bg)}catch{}}
@@ -65,7 +66,6 @@ function mountPlayer(node,events,opt={}){
   }
   function frame(i){
     if(score)markScore(score,i);
-    opt.onFrame?.(i)
   }
   const toggle=()=>{
     if(playing){stop();return}
@@ -142,6 +142,7 @@ function pageMotion(from,to){
  const exercise=same&&!section&&!nextSection;
  const direction=exercise?Math.sign(Number(basename(next))-Number(basename(prev))):0;
  if(direction&&article){
+  const exampleCount=article.parentElement.style.getPropertyValue('--example-count');
   const bounds=article.getBoundingClientRect(),clip=compactLesson.matches?parseFloat(getComputedStyle(root).paddingTop):$('.toolbar').getBoundingClientRect().bottom;
   return ()=>{
    const incoming=$('#article'),width=innerWidth;
@@ -150,6 +151,7 @@ function pageMotion(from,to){
    layer.inert=true;layer.setAttribute('aria-hidden','true');
    layer.className='turn-out';
    layer.style.top=clip+'px';
+   if(exampleCount)layer.style.setProperty('--example-count',exampleCount);
    for(const node of [article,...$$('[id]',article)])node.removeAttribute('id');
    Object.assign(article.style,{position:'absolute',left:bounds.left+'px',top:bounds.top-clip+'px',width:bounds.width+'px'});
    layer.append(article);document.body.append(layer);
@@ -222,49 +224,19 @@ function empty(text){return `<div class="empty">${icon('search')}<p>${esc(text)}
 function topicPage(){
  const only=route==='favorites';
  let q=only?favSearch:topicSearch;
- root.innerHTML=header(sectionName(route),searchUI(L.search,q),'catalog-head')+`<div class="catalog"><div id="results"></div><div id="preview"></div></div>`;
- let cleanup=()=>{};
+ root.innerHTML=header(sectionName(route),searchUI(L.search,q),'catalog-head')+`<div id="results"></div>`;
  function list(){
-  const term=fold(q);let shown=[];
+  const term=fold(q);
   const html=book.chapters.map((chapter,c)=>{
    let ids=reader.chapterIDs.map((v,i)=>v===c?i+1:0).filter(n=>n&&(!only||favorites.has(n))&&(!term||fold([String(n).padStart(2,'0'),chapter,book.titles[n-1],texts[n-1].goal].join(' ')).includes(term)||seq.some(e=>e.topic===n&&(fold(e.titles[li]).includes(term)||e.scores[shiftIndex(e.initialShift)].some(a=>fold(a.name.split('/')[0])===term)))));
-   shown.push(...ids);
    if(!ids.length)return '';
    return `<section class="chapter"><h2>${esc(chapter)}</h2><div class="rows">${ids.map(n=>`<div class="topic-row">
      <button class="topic-link" data-to="e/${examples(n)[0].id}"><span class="num">${String(n).padStart(2,'0')}</span><span>${esc(book.titles[n-1])}</span>${complete.has(n)?icon('target'):''}</button>${bookmark(n)}</div>`).join('')}</div></section>`
   }).join('');
   $('#results').innerHTML=html||empty(only&&!favorites.size?L.noFavorites:L.nothingFound);
-  cleanup();$('#preview').innerHTML='';
-  if(!shown.length)return;
-  const last=byID.get(load('last',''))||seq[0];
-  const item=shown.includes(last.topic)?last:examples(shown[0])[0];
-  cleanup=preview(item)
  }
  const input=$('#find');input.oninput=()=>{q=input.value;if(only)favSearch=q;else topicSearch=q;list()};
- list();dispose.push(()=>cleanup());
-}
-function preview(item){
- const place=$('#preview'),remembered=load('last','')===item.id;
- const ev=item.scores[shiftIndex(item.initialShift)].slice(0,4).map(e=>({...e,degree:degree(e.degree)}));
- const intro=remembered?t('Продолжить занятие','Continue practicing','Seguir practicando','Weiter üben'):t('За фортепиано','At the piano','Al piano','Am Klavier');
- place.innerHTML=`<div class="practice card"><div class="spread intro"><div class="eyebrow">${icon('music')}${intro}</div><span class="key-label">${keyLabel(ev[0].key)}</span></div><h2>${esc(item.titles[li])}</h2><div id="mini-score"></div><div class="mini-keys"></div><div id="mini-player"></div><button class="full primary" data-to="e/${item.id}">${remembered?L.backToExercise:t('Открыть тему','Open topic','Abrir tema','Thema öffnen')}</button></div>`;
- const staff=$('#mini-score'),keys=$('.mini-keys');
- const upper=ev.flatMap(e=>e.notes.slice(1).map(pitch));
- let from=Math.floor((Math.min(...upper)-3)/12)*12,to=Math.max(from+24,Math.max(...upper)+1);
- if(Math.max(...upper)-Math.min(...upper)<=16){from=Math.min(...upper)-3;to=Math.max(...upper)+3;while(to-from<20)to++}
- const white=n=>[0,2,4,5,7,9,11].includes(n%12);
- while(!white(from))from--;while(!white(to))to++;
- const ns=Array.from({length:to-from+1},(_,i)=>i+from),count=ns.filter(white).length;
- let pos=0;
- keys.innerHTML=ns.map(n=>{const w=white(n),name=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][n%12]+(Math.floor(n/12)-1);
- const left=(pos-(w?0:.32))/count*100;if(w)pos++;
- return `<button data-key="${n}" aria-label="${name}" class="${w?'white':'black'}" style="left:${left}%;width:${(w?100:64)/count}%"></button>`}).join('');
- const highlight=ns=>$$('[data-key]',keys).forEach(b=>b.classList.toggle('lit',ns.includes(+b.dataset.key)));
- function frame(i){highlight(i<0?[]:ev[i].notes.slice(1).map(pitch))}
- drawScore(staff,ev,{bass:true,zoom:1,active:0,onTap:i=>{keyboardSound(ev[i].notes);markScore(staff,i);frame(i)}});
- frame(0);
- keys.onclick=e=>{const b=e.target.closest('[data-key]');if(!b)return;const n=+b.dataset.key;keyboardSound([n]);highlight([n]);markScore(staff,-1)};
- return mountPlayer($('#mini-player'),ev,{score:staff,active:0,onFrame:frame})
+ list()
 }
 function genres(){return {blues:t('Блюз','Blues','Blues','Blues'),jazz:t('Джаз','Jazz','Jazz','Jazz'),rock:t('Рок','Rock','Rock','Rock'),pop:t('Поп','Pop','Pop','Pop'),waltz:t('Вальс','Waltz','Vals','Walzer'),country:t('Кантри','Country','Country','Country'),soul:t('Соул / R&B','Soul / R&B','Soul / R&B','Soul / R&B'),funk:t('Фанк','Funk','Funk','Funk'),folk:t('Фолк','Folk','Folk','Folk'),postrock:t('Пост-рок','Post-rock','Post-rock','Post-Rock')}}
 function options(items,selected){return items.map(([id,label])=>`<option value="${esc(id)}" ${String(id)===String(selected)?'selected':''}>${esc(label)}</option>`).join('')}
@@ -317,7 +289,7 @@ function lessonScore(item){
  const k=selectedKey??shiftIndex(item.initialShift),ev=[];
  const panel=$('#sheet'),canBass=toggleAllowed(item);
  let bass=canBass?partBass:true,cancelMotion;
- panel.innerHTML='<div style="position:relative;overflow:hidden"><div class="key-path" hidden></div><div id="score"></div></div><div id="transport"></div>';
+ panel.innerHTML='<div style="position:relative;overflow:hidden"><div class="key-path" hidden></div><div id="score"></div></div><div id="transport" class="lesson-transport"></div>';
  const staff=$('#score'),box=staff.parentElement,keys=$('.key-path',box);
  function notes(key){
   const animate=box.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -365,7 +337,6 @@ function practice(item,n){
  <div class="spread exercise-footer"><button id="played" class="mark"></button>
  ${n?`<button class="chip" data-to="e/${more?examples(n)[idx+1].id:item.id+'/tasks'}">${more?L.nextExercise:L.homework}</button>`:''}</div>
  ${n?`<div class="numbers" role="group" aria-label="${L.exercise}">${examples(n).map((ex,i)=>`<button data-to="e/${ex.id+(item.id.endsWith('m')&&byID.has(ex.id+'m')?'m':'')}" class="${idx===i?'current':''}" aria-label="${L.exercise} ${i+1}" ${idx===i?'aria-current="step"':''}>${i+1}</button>`).join('')}</div>`:''}`;
- if(n)save('last',item.id);
  function check(){
   const p=played.has(item.id);$('#played').innerHTML=icon('target')+(p?L.played:L.markExercise);$('#played').setAttribute('aria-pressed',p)
  }
@@ -415,11 +386,20 @@ function assignments(item,n){
 }
 const compactLesson=matchMedia('(orientation:landscape) and (max-height:520px)');
 function placeExerciseBar(numbers){
- // In landscape the score, transport and exercise buttons share a single card.
- const arrange=()=>{(compactLesson.matches?$('#sheet'):$('.detail-page'))?.append(numbers)};
+ // Keep the bar outside the animated article in both orientations.
+ const page=$('.detail-page');
+ page.append(numbers);
+ page.style.setProperty('--example-count',numbers.children.length);
+ const reveal=()=>{
+  const active=$('.current',numbers);
+  if(active&&numbers.scrollWidth>numbers.clientWidth)
+   numbers.scrollLeft=active.offsetLeft+(active.offsetWidth-numbers.clientWidth)/2
+ };
+ reveal();
+ const resize=window.ResizeObserver&&new ResizeObserver(reveal);
+ resize?.observe(numbers);
  const rotate=()=>{
   const playing=compactLesson.matches&&$('#sheet')?.getBoundingClientRect().bottom>0;
-  arrange();
   if(playing)requestAnimationFrame(()=>{
     if(!numbers.isConnected||!compactLesson.matches)return;
     const sheet=$('#sheet'),safe=parseFloat(getComputedStyle(root).paddingTop)||0;
@@ -427,8 +407,8 @@ function placeExerciseBar(numbers){
     if(y<safe)window.scrollBy(0,y-safe-3)
   })
  };
- arrange();compactLesson.addEventListener?.('change',rotate);
- dispose.push(()=>compactLesson.removeEventListener?.('change',rotate))
+ compactLesson.addEventListener?.('change',rotate);
+ dispose.push(()=>{resize?.disconnect();compactLesson.removeEventListener?.('change',rotate)})
 }
 function details(){
  const [,id,sub]=route.split('/'),item=byID.get(id),n=item.topic;
@@ -473,19 +453,22 @@ function homeShortcut(){
  try{tg.checkHomeScreenStatus?.(status=>{if(status==='unsupported'||status==='added')slot.remove()})}catch{slot.remove()}
 }
 function settings(){
- const themes=[['auto',L.automatic],['paper',t('Бумага','Paper','Papel','Papier')],['graphite',t('Графит','Graphite','Grafito','Graphit')],['sage',t('Шалфей','Sage','Salvia','Salbei')]];
+ const themes=[['paper',t('Бумага','Paper','Papel','Papier')],['graphite',t('Графит','Graphite','Grafito','Graphit')],['sage',t('Шалфей','Sage','Salvia','Salbei')]];
  root.innerHTML=header(L.settings)+`<div class="preferences">
  <section class="rows">
  <div class="setting spread">${L.language}${picker('language',L.language,[['auto',L.automatic],['ru','Русский'],['en','English'],['es','Español'],['de','Deutsch']],profile)}</div>
- <div class="setting spread">${L.appearance}${picker('theme',L.appearance,themes,theme)}</div>
  <div class="setting"><div class="spread">${L.scoreSize}<button id="resetZoom" class="chip">${L.resetSize}</button></div><div class="row"><input type="range" min="65" max="125" id="zoom" aria-label="${L.scoreSize}" value="${Math.round(zoom*100)}"><output id="percentage"></output></div><div id="sample"></div></div></section>
- <button class="chip" data-to="contents">${icon('list')}${L.contents}</button>
- <div class="card info"><h2>Sequences</h2><p>${t('Особая благодарность С.А.','Special thanks to S.A.','Un agradecimiento especial a S.A.','Besonderer Dank an S.A.')}</p>
+ <section><h2 class="theme-label" id="theme-label">${L.appearance}</h2>
+ <div class="rows" id="theme" role="group" aria-labelledby="theme-label">
+ ${themes.map(([id,name])=>`<button type="button" class="theme-choice" value="${id}" aria-pressed="${id===document.documentElement.dataset.theme}"><span class="swatch" data-theme="${id}" aria-hidden="true"></span>${name}${icon('check')}</button>`).join('')}
+ </div></section>
+ <div class="card info"><h2>Sequences</h2>
  <p>${t('В приложении использованы звуки рояля Yamaha C5 из библиотеки','This app uses Yamaha C5 grand piano sounds from','La aplicación utiliza sonidos del piano de cola Yamaha C5 de la biblioteca','Die App verwendet Klänge des Yamaha C5-Flügels aus der Bibliothek')} <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano V3</a>.</p>
- <p class="credits">${t('Автор записей —','Recordings by','Grabaciones de','Aufnahmen von')} Alexander Holm · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a><br>${t('В отдельных фрагментах изменены высота и длительность звука.','Pitch and duration have been adjusted in the excerpts.','Se han ajustado el tono y la duración de los fragmentos.','Tonhöhe und Dauer der Ausschnitte wurden angepasst.')}</p></div></div>`;
+ <p class="credits">${t('Автор записей —','Recordings by','Grabaciones de','Aufnahmen von')} Alexander Holm · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a><br>${t('В отдельных фрагментах изменены высота и длительность звука.','Pitch and duration have been adjusted in the excerpts.','Se han ajustado el tono y la duración de los fragmentos.','Tonhöhe und Dauer der Ausschnitte wurden angepasst.')}</p>
+ <p>${t('Особая благодарность С.А.','Special thanks to S.A.','Un agradecimiento especial a S.A.','Besonderer Dank gilt S.A.')}</p></div></div>`;
  homeShortcut();
  $('#language').onchange=e=>{profile=e.target.value;save('lang',profile);setLanguage();render()};
- $('#theme').onchange=e=>{theme=e.target.value;save('theme',theme);setTheme()};
+ for(const choice of $$('#theme button'))choice.onclick=()=>{theme=choice.value;save('theme',theme);setTheme()};
  function set(){zoom=+$('#zoom').value/100;$('#percentage').textContent=$('#zoom').value+'%';drawScore($('#sample'),seq[0].scores[0],{onTap:i=>{markScore($('#sample'),i);keyboardSound(seq[0].scores[0][i].notes)}})}
  set();$('#zoom').oninput=()=>{set();save('zoom',zoom)};$('#resetZoom').onclick=()=>{$('#zoom').value=100;set();save('zoom',zoom)}
 }
@@ -525,7 +508,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]'))
 let start;
 document.addEventListener('touchstart',e=>{
  const p=e.touches[0];
- start=e.touches.length===1&&!e.target.closest('input,textarea,select,.bld,.mini-keys,dialog,.numbers,summary')?[p.clientX,p.clientY]:null
+ start=e.touches.length===1&&!e.target.closest('input,textarea,select,.bld,dialog,.numbers,summary')?[p.clientX,p.clientY]:null
 },{passive:true});
 document.addEventListener('touchend',e=>{
  if(!start||e.touches.length)return;
