@@ -131,7 +131,7 @@ function back(){
  if(detail()&&route.split('/')[2])return go(route.split('/').slice(0,2).join('/'),true);
  go(detail()?backTo:'contents',true)
 }
-// Keep Telegram's bar, the lesson toolbar and the floating numbers stationary.
+// The two floating controls and the numbers stay above both moving pages.
 // Both pages are rendered at their own natural height during the horizontal turn.
 let turn=null;
 function pageMotion(from,to){
@@ -143,17 +143,16 @@ function pageMotion(from,to){
  const direction=exercise?Math.sign(Number(basename(next))-Number(basename(prev))):0;
  if(direction&&article){
   const exampleCount=article.parentElement.style.getPropertyValue('--example-count');
-  const bounds=article.getBoundingClientRect(),clip=compactLesson.matches?parseFloat(getComputedStyle(root).paddingTop):$('.toolbar').getBoundingClientRect().bottom;
+  const bounds=article.getBoundingClientRect();
   return ()=>{
    const incoming=$('#article'),width=innerWidth;
    if(!incoming)return;
    const layer=document.createElement('div');
    layer.inert=true;layer.setAttribute('aria-hidden','true');
    layer.className='turn-out';
-   layer.style.top=clip+'px';
    if(exampleCount)layer.style.setProperty('--example-count',exampleCount);
    for(const node of [article,...$$('[id]',article)])node.removeAttribute('id');
-   Object.assign(article.style,{position:'absolute',left:bounds.left+'px',top:bounds.top-clip+'px',width:bounds.width+'px'});
+   Object.assign(article.style,{position:'absolute',left:bounds.left+'px',top:bounds.top+'px',width:bounds.width+'px'});
    layer.append(article);document.body.append(layer);
    const timeline={duration:220,easing:'ease-in-out',fill:'both'};
    const x=sign=>({transform:'translate3d('+sign*width+'px,0,0)'});
@@ -185,7 +184,7 @@ function pageMotion(from,to){
  }
  const shift=same?(nextSection?18:-18):next?32:prev?-24:0;
  return ()=>{
-  const targets=same?[$('#article')]:next?$$('.detail-page > h1,#article,.toolbar'):[root];
+  const targets=same?[$('#article')]:next?$$('.detail-page > h1,#article,.detail-page > .return'):[root];
   for(const el of targets)el?.animate([{opacity:.35,transform:'translate3d('+shift+'px,0,0)'},{opacity:1,transform:'none'}],{duration:210,easing:'cubic-bezier(.22,.68,.28,1)'})
  }
 }
@@ -415,7 +414,10 @@ function details(){
  const title=n?book.titles[n-1]:item.titles[li];
  const tool=(name,label,target)=>button(name,label,'data-to="e/'+id+(sub===target?'':'/'+target)+'" aria-pressed="'+(target===sub)+'"');
  const actions=n?`<div class="tools">${tool('book',L.theory,'theory')+tool('tasks',L.homework,'tasks')+bookmark(n)}</div>`:'';
- root.innerHTML=`<div class="detail-page"><div class="toolbar spread"><div class="row">${button('menu',L.menuLabel,'id="menu"','mobile-menu')}<button class="return row" data-back>${icon('left')}<span>${sub?L.backToExercise:sectionName(backTo)}</span></button></div>${actions}</div><h1>${esc(title)}</h1><div id="article"></div></div>`;
+ root.innerHTML=`<div class="detail-page">
+  ${button('menu',L.menuLabel,'id="menu"','mobile-menu')}
+  <button class="return row" data-back>${icon('left')}<span>${sub?L.backToExercise:sectionName(backTo)}</span></button>
+  ${actions}<h1>${esc(title)}</h1><div id="article"></div></div>`;
  $('[data-back]').onclick=back;
  if(n&&sub==='theory')theory(item,n);
  else if(n&&sub==='tasks')assignments(item,n);
@@ -546,6 +548,10 @@ async function launch(){
  if(tg){
   uid='tg.'+(String(tg.initDataUnsafe?.user?.id||'local').replace(/\D/g,'')||'local')+'.';
   try{tg.ready();tg.expand();tg.BackButton?.onClick?.(back);tg.onEvent('themeChanged',setTheme);tg.onEvent('deactivated',stop);tg.onEvent('settingsButtonClicked',()=>go('settings'));if(tg.isVersionAtLeast?.('7.0'))tg.SettingsButton?.show()}catch{}
+  // Request once at launch. Respect a later exit from fullscreen.
+  if(!tg.isFullscreen&&['ios','android','android_x'].includes(tg.platform)&&tg.isVersionAtLeast?.('8.0')){
+   try{tg.requestFullscreen?.()}catch{/* The expanded view remains usable. */}
+  }
  }
  profile=load('lang','auto');theme=load('theme','auto');speed=Math.min(112,Math.max(36,Number(load('speed',60))||60));zoom=Number(load('zoom',1))||1;
  setTheme();
