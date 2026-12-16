@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="description" content="Sequences — 26 тем для практики аккордовых последовательностей. Слушайте рояль, меняйте тональность и собирайте свои примеры.">
+<meta name="application-name" content="Sequences">
+<meta name="apple-mobile-web-app-title" content="Sequences">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Sequences">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Аккордовые последовательности для самостоятельной практики. Ноты, звучание рояля и конструктор аккордов.">
+<meta property="og:image" content="https://strannii-ya.github.io/sequences/Sequences.png">
+<meta name="referrer" content="no-referrer">
+<title>Sequences</title>
+<link rel="icon" sizes="512x512" type="image/png" href="./Sequences.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./modes.css">
+<link rel="stylesheet" href="./builder.css">
+<script>
+window.launchHash=location.hash;
+window.telegramLaunch=/tgWebApp(Data|Platform|Version)=/.test(location.hash+location.search)||!!window.TelegramWebviewProxy||!!window.Telegram;
+if(window.telegramLaunch&&!window.Telegram?.WebApp){
+  const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.async=true;
+  window.telegramLoad=new Promise(resolve=>{s.onload=s.onerror=resolve;setTimeout(resolve,2500)});
+  document.head.appendChild(s)
+}
+</script>
+</head>
+<body>
+<div id="loading"><img src="./Sequences.png" alt=""><b>Sequences</b><div class="pulse"></div></div>
+<div id="layout" hidden>
+<button id="shade" aria-label="Закрыть" tabindex="-1"></button>
+<aside id="rail"></aside>
+<main id="main" tabindex="-1"></main>
+</div>
+<div role="status" id="toast"></div>
+<script src="./opening.js"></script>
+<script type="module" src="./app.js"></script>
+</body></html>

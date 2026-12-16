@@ -1,0 +1,24 @@
+Salamander Grand Piano V3
+Yamaha C5 recordings by Alexander Holm
+Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+Original sound library
+https://github.com/sfzinstruments/SalamanderGrandPiano
+https://archive.org/details/SalamanderGrandPianoV3
+
+MP3 distribution
+@audio-samples/piano-mp3-velocity8, version 1.0.5
+https://github.com/darosh/samples-piano-mp3
+
+Source of the excerpts
+https://github.com/strannii-ya/harmony-lessons/tree/main/site/samples/grand/soft
+
+The web edition kept up to the first seven seconds of each MP3 recording.
+This edition uses 26 soft samples, A0 through C7 in minor thirds. The files
+were renamed by MIDI note number (21 to 96) without re-encoding. Playback
+can change pitch, gain and duration. The recordings remain under CC BY 3.0.
+No endorsement by Alexander Holm is implied.
+
+The fallback recordings in ima/ are 3.15-second stereo excerpts encoded
+as IMA ADPCM (44.1 kHz) from those same files. Same CC BY 3.0 license.
