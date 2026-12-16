@@ -1,5 +1,5 @@
 import {drawScore as engrave,markScore} from './score.js';
-import {stop,perform,playKeys,eventParts} from './audio.js';
+import {stop,perform,playKeys,eventParts} from './audio.js?v=20261216.5';
 import {mountBuilder} from './builder.js';
 import {mountModes,mountChords} from './modes.js';
 import {labels} from './labels.js';

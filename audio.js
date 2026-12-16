@@ -37,6 +37,11 @@ async function fallback(k){
   return buffer
 }
 async function ready(notes) {
+  // Only claim media playback on a user-initiated sound, never at launch.
+  try {
+    const session=navigator.audioSession;
+    if(session && session.type!=='playback')session.type='playback';
+  } catch { /* Older WebViews can restrict the session type. */ }
   if(!ac){
     const Context=window.AudioContext||window.webkitAudioContext;
     ac=new Context({latencyHint:'interactive'});
