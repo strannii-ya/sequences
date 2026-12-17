@@ -18,12 +18,19 @@
 <link rel="icon" sizes="512x512" type="image/png" href="./Sequences.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./app.css?v=20261217.1">
+<link rel="stylesheet" href="./app.css?v=20261217.2">
 <link rel="stylesheet" href="./modes.css">
 <link rel="stylesheet" href="./builder.css">
 <script>
 window.launchHash=location.hash;
 window.telegramLaunch=/tgWebApp(Data|Platform|Version)=/.test(location.hash+location.search)||!!window.TelegramWebviewProxy||!!window.Telegram;
+// Paint the saved browser background before the application modules arrive.
+if(!window.telegramLaunch){
+  try{
+    const theme=JSON.parse(localStorage.getItem('sequences.1.theme'));
+    if(theme==='graphite'||theme==='sage')document.documentElement.dataset.theme=theme;
+  }catch{}
+}
 if(window.telegramLaunch&&!window.Telegram?.WebApp){
   const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.async=true;
   window.telegramLoad=new Promise(resolve=>{s.onload=s.onerror=resolve;setTimeout(resolve,2500)});
@@ -32,13 +39,13 @@ if(window.telegramLaunch&&!window.Telegram?.WebApp){
 </script>
 </head>
 <body>
-<div id="loading"><img src="./Sequences.png" alt=""><b>Sequences</b><div class="pulse"></div></div>
+<div id="loading" hidden><button class="primary" id="retry" type="button" onclick="location.reload()">Загрузить ещё раз</button></div>
 <div id="layout" hidden>
 <button id="shade" aria-label="Закрыть" tabindex="-1"></button>
 <aside id="rail"></aside>
 <main id="main" tabindex="-1"></main>
 </div>
 <div role="status" id="toast"></div>
-<script src="./opening.js?v=20261216.2"></script>
-<script type="module" src="./app.js?v=20261217.1"></script>
+<script src="./opening.js?v=20261217.2"></script>
+<script type="module" src="./app.js?v=20261217.2" onerror="document.getElementById('loading').hidden=false;window.finishSequencesOpening?.()"></script>
 </body></html>

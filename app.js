@@ -624,8 +624,6 @@ async function launch(){
  }
  profile=load('lang','auto');theme=load('theme','paper');speed=Math.min(112,Math.max(36,Number(load('speed',60))||60));zoom=Number(load('zoom',1))||1;
  setTheme();
- // Start the opening while the course downloads, only once per cold launch.
- window.showSequencesOpening?.();
  matchMedia('(min-width:930px)').addEventListener?.('change',()=>{menu(false);rail.inert=innerWidth<930;root.inert=false});
  [seq,reader,...allTranslations]=await Promise.all(['Sequences','Reader',...languages.map(l=>'Study-'+l)].map(dataFile));
  byID=new Map(seq.map(x=>[x.id,x]));
@@ -644,12 +642,11 @@ async function launch(){
  if(!window.telegramLaunch){
   try{history.replaceState({route,backTo},'',location.pathname+'#/'+route)}catch{}
  }
- $('#loading').hidden=true;$('#layout').hidden=false;render()
+ $('#layout').hidden=false;render()
 }
 function bookNumbers(){return Array.from({length:26},(_,i)=>i+1)}
 launch().catch(err=>{
  console.error(err);$('#layout').hidden=true;$('#loading').hidden=false;
- $('#loading').innerHTML='<b>Sequences</b><button class="primary" id="retry">'+t('Загрузить ещё раз','Retry','Reintentar','Erneut versuchen')+'</button>';
- $('#retry').onclick=()=>location.reload()
-});
+ $('#retry').textContent=t('Загрузить ещё раз','Retry','Reintentar','Erneut versuchen');
+}).finally(()=>window.finishSequencesOpening?.());
 

@@ -60,17 +60,10 @@
   const leaf = 'M-.021 0C-.07 -.15 -.18 -.19 -.11 -.36C-.25 -.65 -.06 -.79 .04 -.84Q.17 -.90 .22 -1C.18 -.79 .38 -.40 -.05 -.32Q-.12 -.19 .021 0Z';
   const treble = 'M-.12 3.72C-1.18 3.09 -.54 1.92 .27 1.92C1.74 1.92 1.65 4.31 .04 4.31C-.83 4.31 -1.36 3.62 -1.36 2.77C-1.36 1.35 .61 .41 .61 -1.05C.61 -1.58 -.38 -.74 -.26 .08L.46 4.76C.7 6.2 -1.04 6.1 -.95 5.13C-.9 4.53 -.06 4.61 -.14 5.19C-.19 5.5 -.51 5.61 -.67 5.44C-.36 5.97 .45 5.71 .33 4.8L-.41 .03C-.56 -.88 -.28 -1.63 .37 -2.06C.77 -1.77 .91 -1 .76 -.38C.37 1.19 -1.13 1.88 -1.13 3.04C-1.14 3.58 -.67 4.16 .02 4.16C1.28 4.16 1.2 2.35 .2 2.35C-.44 2.35 -.73 3.17 -.07 3.65Z';
   const head = 'M-.86 0a.86 .49 0 1 0 1.72 0a.86 .49 0 1 0 -1.72 0Z M-.2694 .1652a.316 .442 -31.513 1 0 .5388 -.3304a.316 .442 -31.513 1 0 -.5388 .3304Z';
-  const palettes = {
-    paper:['#50321d','#b3662b','#958979'],
-    graphite:['#f7ebd7','#edaa70','#a39b90'],
-    sage:['#203d39','#98602d','#7f998f']
-  };
-  let shown = false;
-  window.showSequencesOpening = function() {
-    if (shown) return;
-    shown = true;
+  // Start directly from the page, without waiting for Telegram or the course.
+  function showOpening() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const [ink,copper,staff] = palettes[document.documentElement.dataset.theme] || palettes.paper;
+    const ink='var(--opening-ink,#50321d)', copper='var(--opening-copper,#b3662b)', staff='var(--opening-staff,#958979)';
     const cover = document.createElement('div');
     cover.id = 'sequences-opening';
     cover.setAttribute('aria-hidden','true');
@@ -101,20 +94,31 @@
     const wasInert = layout?.inert;
     function absorb(e) { e.stopPropagation(); e.preventDefault() }
     function finish() {
+      delete window.finishSequencesOpening;
       clearTimeout(timeout);
       cancelAnimationFrame(frame);
       document.removeEventListener('keydown',absorb,true);
       if (layout) layout.inert = wasInert;
       cover.remove();
     }
-    const start = performance.now();
+    const start = performance.now(), phrase = 2.48, fade = .27;
+    let fadeAt = Infinity;
+    window.finishSequencesOpening = () => {
+      if (Number.isFinite(fadeAt)) return;
+      const elapsed = (performance.now()-start)/1000;
+      fadeAt = Math.max(phrase,elapsed);
+      // Some background WebViews suspend animation frames.
+      timeout = setTimeout(finish,(fadeAt+fade-elapsed)*1000);
+    };
     function draw() {
       const elapsed = (performance.now()-start)/1000;
-      if (elapsed>=2.75) return finish();
-      const t = reduced.matches ? 2.4 : elapsed;
-      const p = (a,b) => progress(t,a,b);
+      if (elapsed>=fadeAt+fade) return finish();
+      // Keep the lettering in place. The notes return to their first chord.
+      const t = reduced.matches ? 2.4 : elapsed % phrase;
+      const intro = reduced.matches ? 2.4 : elapsed;
+      const p = (a,b) => progress(intro,a,b);
       const appear = p(0,.27);
-      cover.style.opacity = 1-p(2.48,2.75);
+      if (elapsed>=fadeAt) cover.style.opacity = 1-progress(elapsed,fadeAt,fadeAt+fade);
       word.setAttribute('opacity',appear);
       transform(word,`translate(0 ${-72+5*(1-appear)})`);
       const lag = t - .34;
@@ -128,7 +132,7 @@
         transform(el,`translate(${x} ${y}) rotate(${rot}) scale(${sign*h*(.30+.70*growth)} ${h})`);
       });
       vine.style.strokeDashoffset = (1-p(.48,1.12))*vineLength;
-      vine.style.visibility = t<=.48?'hidden':'visible';
+      vine.style.visibility = intro<=.48?'hidden':'visible';
       music.setAttribute('opacity',p(.06,.32));
       const step = t>=beats[2] ? 2 : t>=beats[1] ? 1 : 0;
       notes.forEach((el,i)=>{
@@ -138,7 +142,6 @@
       if (!reduced.matches) frame = requestAnimationFrame(draw);
     }
     document.body.append(cover);
-    timeout = setTimeout(finish,2750);
     if (layout) layout.inert = true;
     for (const event of ['click','touchstart','touchmove','touchend','wheel'])
       cover.addEventListener(event,absorb,{passive:false});
@@ -146,5 +149,6 @@
     const vineLength = vine.getTotalLength();
     vine.style.strokeDasharray = vineLength+' '+(vineLength+2);
     draw();
-  };
+  }
+  showOpening();
 })();
