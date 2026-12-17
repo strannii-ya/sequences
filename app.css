@@ -227,6 +227,8 @@ details[open]>summary>.icon{transform:rotate(180deg)}
     to the empty text so it can't cover the drawer or the dimmed page. */
  #menuStatus{position:fixed;inset:0 0 auto;height:12px;z-index:11;pointer-events:none;background-color:var(--rail);-webkit-background-clip:text;background-clip:text}
  #closeMenu,.mobile-menu{display:inline-flex}
+ /* WebKit can mark the menu's programmatic focus as visible during a swipe. */
+ .touch-input :is(#closeMenu,#menu):focus-visible{outline:none}
  .mobile-menu{box-shadow:0 3px 13px #3222111b;background:var(--panel)}
  .brand-row{padding:5px 10px 5px 16px}.brand{font-size:1.55rem}.brand img{width:36px;height:36px}
  #main{padding:calc(16px + var(--safeTop)) 22px calc(88px + var(--safeBottom))}

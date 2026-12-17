@@ -580,9 +580,13 @@ document.addEventListener('click',e=>{
   if(route==='favorites')render();else target.outerHTML=bookmark(n)
  }
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]')){if(menuOpen||detail())back();else stop()}});
+document.addEventListener('keydown',e=>{
+ document.body.classList.remove('touch-input');
+ if(e.key==='Escape'&&!$('dialog[open]')){if(menuOpen||detail())back();else stop()}
+});
 let start;
 document.addEventListener('touchstart',e=>{
+ document.body.classList.add('touch-input');
  const p=e.touches[0];
  start=e.touches.length===1&&!e.target.closest('input,textarea,select,.bld,dialog,.numbers,summary')?[p.clientX,p.clientY]:null
 },{passive:true});
