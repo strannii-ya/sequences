@@ -565,7 +565,7 @@ export function mountBuilder(root,ctx) {
     const playable = events.slice(0, draft.steps.length + (draft.entry.notes.length ? 1 : 0))
     if (playable.length && (!draft.edit || selected().notes.length)) {
       player.hidden = false
-      playerCleanup = mountPlayer(player,playable,{score,bass,active,loop:repeat,onLoop:v => {repeat=v}})
+      playerCleanup = mountPlayer(player,playable,{score,bass,active,center:'',loop:repeat,onLoop:v => {repeat=v}})
     } else {
       player.replaceChildren()
       player.hidden = true

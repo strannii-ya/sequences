@@ -1,6 +1,6 @@
 import {drawScore as engrave,markScore} from './score.js';
 import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts} from './audio.js?v=20261217.3';
-import {mountBuilder} from './builder.js?v=20261217.3';
+import {mountBuilder} from './builder.js?v=20261217.4';
 import {mountModes,mountChords} from './modes.js';
 import {labels} from './labels.js';
 import {icon} from './icons.js?v=20261217.1';
@@ -54,7 +54,7 @@ function noteNames(event,bass=true){return eventParts(event).slice(0,bass?2:1).f
 function mountPlayer(node,events,opt={}){
   const {score,center,twice=false,active=-1}=opt;
   let loop=!!opt.loop,playing=false,local=0;
-  node.innerHTML=`<div class="player"><div class="playrow">${button('play',L.play,'data-play','round-play')}<div class="play-center">${center||`<button class="listen" data-listen>${L.listen}</button>`}</div>${button('repeat',L.repeatLoop,'data-loop')}</div><label class="speed"><span>${L.tempo}</span><input aria-label="${L.tempo}" type="range" min="36" max="112" step="1" value="${speed}"></label></div>`;
+  node.innerHTML=`<div class="player"><div class="playrow">${button('play',L.play,'data-play','round-play')}<div class="play-center">${center??`<button class="listen" data-listen>${L.listen}</button>`}</div>${button('repeat',L.repeatLoop,'data-loop')}</div><label class="speed"><span>${L.tempo}</span><input aria-label="${L.tempo}" type="range" min="36" max="112" step="1" value="${speed}"></label></div>`;
   const play=$('[data-play]',node),loopBtn=$('[data-loop]',node),slider=$('input',node);
   function paintLoop(){
     loopBtn.setAttribute('aria-pressed',loop);
@@ -91,6 +91,10 @@ const sectionName=id=>menuItems().find(e=>e[0]===id)?.[2]||L.contents;
 function menu(open){
   menuOpen=open;document.body.classList.toggle('menu-open',open);
   if(innerWidth<930){rail.inert=!open;root.inert=open}
+  if(!window.telegramLaunch&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)){
+    $('#menuStatus').hidden=!open;
+    $('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue(open?'--rail':'--bg').trim()
+  }
   if(open)$('#closeMenu')?.focus();else $('#menu')?.focus({preventScroll:true});
   syncBack()
 }
