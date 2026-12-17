@@ -1,6 +1,6 @@
 import {drawScore as engrave,markScore} from './score.js';
-import {stop,perform,playKeys,eventParts} from './audio.js?v=20261216.5';
-import {mountBuilder} from './builder.js';
+import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts} from './audio.js?v=20261217.3';
+import {mountBuilder} from './builder.js?v=20261217.3';
 import {mountModes,mountChords} from './modes.js';
 import {labels} from './labels.js';
 import {icon} from './icons.js?v=20261217.1';
@@ -20,7 +20,8 @@ function save(key,value){try{localStorage.setItem(prefix(key),JSON.stringify(val
 function drawScore(node,events,opt={}){engrave(node,events,{zoom,...opt})}
 function soundError(){toast(t('Не удалось загрузить рояль. Повторите попытку.','Unable to load piano. Please retry.','No se pudo cargar el piano. Vuelva a intentarlo.','Klavier konnte nicht geladen werden. Bitte erneut versuchen.'))}
 function keyboardSound(notes){playKeys(notes).catch(soundError)}
-function context(){return {lang,t,icon,drawScore,markScore,keyboardSound,mountPlayer,stop,toast,load,save}}
+function pianoKey(n,selected){setPianoKey(n,selected).catch(soundError)}
+function context(){return {lang,t,icon,drawScore,markScore,keyboardSound,preparePiano,pianoKey,mountPlayer,stop,toast,load,save}}
 function button(name,label,attr='',cls=''){return `<button type="button" class="icon-btn ${cls}" title="${esc(label)}" aria-label="${esc(label)}" ${attr}>${icon(name)}</button>`}
 function keyLabel(k){
   const m=k.endsWith('m'),letter=k[0],sign=k.slice(1,m?-1:undefined),alt=sign.replace(/b/g,'♭').replace(/#/g,'♯');

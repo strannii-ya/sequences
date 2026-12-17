@@ -277,7 +277,7 @@ function keyRange(width, anchor, notes) {
 }
 
 export function mountBuilder(root,ctx) {
-  const {lang,t,icon,keyboardSound,drawScore,mountPlayer,toast,stop,load,save} = ctx
+  const {lang,t,icon,keyboardSound,preparePiano,pianoKey,drawScore,mountPlayer,toast,stop,load,save} = ctx
   const storageKey = 'builder.v1'
   const libraryTitle = t('Мои последовательности','My progressions','Mis progresiones','Meine Akkordfolgen')
   const reset = t('Сбросить','Reset','Restablecer','Zurücksetzen')
@@ -471,6 +471,7 @@ export function mountBuilder(root,ctx) {
     if (range.start !== currentRange?.start || range.end !== currentRange?.end) {
       currentRange = range
       const {start,end,min,max} = range
+      preparePiano(start,end)
       const whites = naturalKeys.slice(0,pc(end)+1).filter((_,i) => !blackKeys[i]).length + Math.floor((end-start)/12)*7
       let html = '', white = 0
       for (let n=start; n<=end; n++) {
@@ -609,12 +610,12 @@ export function mountBuilder(root,ctx) {
   }
 
   function press(n) {
-    stop()
     const notes = new Set(selected().notes)
-    if (!notes.delete(n)) notes.add(n)
+    const added = !notes.delete(n)
+    if (added) notes.add(n)
+    pianoKey(n,added)
     replaceSelected({notes:Array.from(notes).sort(byPitch),preferred:''})
     render()
-    if (notes.size) keyboardSound(currentReadout.pitches)
   }
   function advance() {
     if (!selected().notes.length) return

@@ -1,6 +1,8 @@
 // Salamander Grand Piano, Alexander Holm. Source and license in Piano/PianoCredits.txt.
-let ac, output, live=null, generation=0, keysGeneration=0;
+let ac, output, live=null, generation=0;
 const cache=new Map(), voices=new Set();
+// Separate keys can share one sample. Track pending attacks by actual pitch.
+const pendingKeys=new Map();
 export function pitch(note){
   if(typeof note==='number') return note;
   const m=/^([A-G])([b#♭♯]*)(-?\d+)$/.exec(note);
@@ -12,6 +14,24 @@ export function eventParts(e){
   return [e.notes.slice(1),e.notes.slice(0,1)]
 }
 function base(n){return Math.min(96,Math.max(21,3*Math.round(n/3)))}
+// Fetch the visible keys when the builder opens. No audio session or
+// playback is started until the first gesture.
+const samples=new Map();
+function sampleBytes(k){
+  if(!samples.has(k)){
+    const bytes=fetch('./Piano/'+k+'.mp3').then(r=>{
+      if(!r.ok)throw Error('Piano '+k);
+      return r.arrayBuffer()
+    });
+    samples.set(k,bytes);
+    bytes.catch(()=>samples.delete(k));
+  }
+  return samples.get(k)
+}
+export function preparePiano(start,end){
+  if(window.pianoMP3 || navigator.connection?.saveData)return;
+  for(let k=base(start);k<=base(end);k+=3)if(!cache.has(k))sampleBytes(k)
+}
 // Older embedded WebKit may have Web Audio but no usable compressed media
 // decoder. This secondary bank keeps both channels of the original piano.
 const imaSteps=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];
@@ -53,7 +73,7 @@ async function ready(notes) {
       const sample=(async()=>{
         let bytes;
         if(window.pianoMP3) bytes=Uint8Array.from(atob(window.pianoMP3[k]), b=>b.charCodeAt(0)).buffer;
-        else {const r=await fetch('./Piano/'+k+'.mp3');if(!r.ok)throw Error('Piano '+k);bytes=await r.arrayBuffer()}
+        else {bytes=await sampleBytes(k);samples.delete(k)}
         return ac.decodeAudioData(bytes)
       })().catch(()=>fallback(k));
       cache.set(k,sample);
@@ -62,15 +82,29 @@ async function ready(notes) {
     await cache.get(k);
   }))
 }
-function noteOn(n,time,duration,volume){
+function noteOn(n,time,duration,volume,attack=null){
   const k=base(n), buf=cache.get(k),stamp=generation;
   buf.then(buffer=>{
     if(stamp!==generation)return;
+    if(attack){
+      if(pendingKeys.get(n)!==attack)return;
+      pendingKeys.delete(n);
+    }
     const source=ac.createBufferSource(), gain=ac.createGain();
     source.buffer=buffer;source.playbackRate.value=2**((n-k)/12);
     source.connect(gain);gain.connect(output);
-    const v={source,gain};voices.add(v);
+    const v={source,gain,n,time};voices.add(v);
     source.onended=()=>{voices.delete(v);source.disconnect();gain.disconnect()};
+    if(attack?.piano){
+      // Let the recorded piano ring out, tapering before the sample ends.
+      const length=Math.min(3,buffer.duration/source.playbackRate.value);
+      gain.gain.setValueAtTime(0,time);
+      gain.gain.linearRampToValueAtTime(volume,time+.001);
+      gain.gain.setValueAtTime(volume,time+length-Math.min(1/3,length/2));
+      gain.gain.linearRampToValueAtTime(0,time+length);
+      source.start(time);source.stop(time+length);
+      return;
+    }
     const release=Math.min(.36,duration*.38+.06);
     gain.gain.setValueAtTime(volume,time);
     gain.gain.setValueAtTime(volume,time+duration*.95);
@@ -78,26 +112,50 @@ function noteOn(n,time,duration,volume){
     source.start(time);source.stop(time+duration+release+.02)
   });
 }
-function quiet(){
-  for(const {source,gain} of voices){
+function quiet(pitch){
+  if(pitch===undefined)pendingKeys.clear();else pendingKeys.delete(pitch);
+  for(const voice of voices){
+    if(voice.releasing || (pitch!==undefined && pitch!==voice.n))continue;
+    voice.releasing=true;
+    const {source,gain,time}=voice;
     const t=ac.currentTime;
-    gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(0,t,.012);
-    try{source.stop(t+.06)}catch{}
+    if(t<time){source.stop(t);continue}
+    const level=gain.gain;
+    if(level.cancelAndHoldAtTime)level.cancelAndHoldAtTime(t);
+    else{
+      const current=level.value;
+      level.cancelScheduledValues(t);
+      level.setValueAtTime(current,t);
+    }
+    level.setTargetAtTime(0,t,.012);
+    source.stop(t+.06)
   }
 }
 export function stop(){
-  generation++;keysGeneration++;quiet();
+  generation++;quiet();
   if(live){const old=live;live=null;clearInterval(old.timer);old.finish()}
 }
-export async function playKeys(notes){
-  if(live)stop();
-  const ticket=++keysGeneration;
-  quiet();
-  if(!notes.length)return;
-  await ready(notes);
-  if(ticket!==keysGeneration)return;
+async function preview(pitches,piano){
+  const attack={piano};
+  for(const n of pitches)pendingKeys.set(n,attack);
+  try{await ready(pitches)}
+  catch(error){
+    let active=false;
+    for(const n of pitches)if(pendingKeys.get(n)===attack){pendingKeys.delete(n);active=true}
+    if(active)throw error;
+    return;
+  }
   const now=ac.currentTime+.008;
-  for(const note of notes)noteOn(pitch(note),now,1.35,.96)
+  for(const n of pitches)if(pendingKeys.get(n)===attack)noteOn(n,now,1.35,.96,attack)
+}
+export async function playKeys(notes){
+  stop();
+  if(notes.length)await preview(notes.map(pitch),false);
+}
+export async function setPianoKey(n,selected){
+  if(live)stop();
+  if(!selected){quiet(n);return}
+  await preview([n],true)
 }
 // Schedule both hands against the audio clock. Independent durations avoid
 // re-striking pedal notes when only one staff changes.
