@@ -3,7 +3,7 @@ import {stop,perform,playKeys,eventParts} from './audio.js?v=20261216.5';
 import {mountBuilder} from './builder.js';
 import {mountModes,mountChords} from './modes.js';
 import {labels} from './labels.js';
-import {icon} from './icons.js';
+import {icon} from './icons.js?v=20261217.1';
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -427,7 +427,76 @@ function details(){
   if(numbers)placeExerciseBar(numbers)
  }
 }
+function webShortcut(){
+ if(navigator.standalone || ['standalone','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches))return;
+ const android=/Android/i.test(navigator.userAgent);
+ const slot=document.createElement('section');
+ slot.className='card shortcut';
+ slot.innerHTML=`
+  <button type="button" class="full" id="web-shortcut" aria-expanded="false" aria-controls="shortcut-guide">
+   <img src="./Sequences.png" alt="" width="34" height="34">
+   ${t('На домашний экран','Add to Home Screen','Añadir a la pantalla de inicio','Zum Home-Bildschirm hinzufügen')}${icon('chevron')}
+  </button>
+  <div id="shortcut-guide" hidden>
+   ${segments([['ios','iPhone / iPad'],['android','Android']],android?'android':'ios','device')}
+   <div id="shortcut-steps" aria-live="polite"></div>
+  </div>`;
+ $('.info',root).before(slot);
+ const button=$('#web-shortcut',slot),guide=$('#shortcut-guide',slot),steps=$('#shortcut-steps',slot);
+ const choices=$$('[data-device]',guide);
+ const iosSteps=[
+  t('В Safari откройте Sequences и нажмите {share} <b>«Поделиться»</b>. На iPhone эта кнопка может быть в меню «…».',
+    'Open Sequences in Safari and tap {share} <b>Share</b>. On iPhone, look in the … menu if needed.',
+    'Abra Sequences en Safari y toque {share} <b>Compartir</b>. En el iPhone, busque el botón en el menú «…».',
+    'Öffnen Sie Sequences in Safari und tippen Sie auf {share} <b>Teilen</b>. Auf dem iPhone finden Sie die Taste ggf. im Menü „…“.').replace('{share}',icon('share')),
+  t('Выберите {add} <b>«На экран „Домой“»</b>. На iPad сначала нажмите «Показать больше», если нужно.',
+    'Choose {add} <b>Add to Home Screen</b>. On iPad, tap Show More first if needed.',
+    'Elija {add} <b>Añadir a pantalla de inicio</b>. En el iPad, toque «Mostrar más» si es necesario.',
+    'Wählen Sie {add} <b>Zum Home-Bildschirm</b>. Tippen Sie auf dem iPad ggf. zuerst auf „Mehr anzeigen“.').replace('{add}',icon('addSquare')),
+  t('Включите «Открыть как веб-приложение», если есть такой переключатель. Нажмите <b>«Добавить»</b>.',
+    'Turn on Open as Web App if available, then tap <b>Add</b>.',
+    'Active «Abrir como app web» si aparece la opción y toque <b>Añadir</b>.',
+    'Aktivieren Sie „Als Web-App öffnen“, falls verfügbar, und tippen Sie auf <b>Hinzufügen</b>.')
+ ];
+ const androidSteps=[
+  t('Откройте Sequences в Chrome и нажмите {more} рядом с адресной строкой.',
+    'Open Sequences in Chrome and tap {more} next to the address bar.',
+    'Abra Sequences en Chrome y toque {more} junto a la barra de direcciones.',
+    'Öffnen Sie Sequences in Chrome und tippen Sie neben der Adressleiste auf {more}.').replace('{more}',icon('more')),
+  t('Выберите <b>«Установить и создать ярлык»</b> или «Добавить на главный экран».',
+    'Choose <b>Install and create shortcut</b> or Add to Home screen.',
+    'Elija <b>Instalar y crear acceso directo</b> o «Añadir a pantalla de inicio».',
+    'Wählen Sie <b>Installieren und Verknüpfung erstellen</b> oder „Zum Startbildschirm hinzufügen“.'),
+  t('Нажмите <b>«Установить»</b> и подтвердите. Если доступен только ярлык, выберите «Создать ярлык».',
+    'Tap <b>Install</b> and confirm. If only a shortcut is available, choose Create shortcut.',
+    'Toque <b>Instalar</b> y confirme. Si solo se ofrece un acceso directo, elija «Crear acceso directo».',
+    'Tippen Sie auf <b>Installieren</b> und bestätigen Sie. Falls nur eine Verknüpfung möglich ist, wählen Sie „Verknüpfung erstellen“.')
+ ];
+ function show(device){
+  for(const el of choices){
+   const active=el.dataset.device===device;
+   el.classList.toggle('active',active);
+   el.setAttribute('aria-pressed',active)
+  }
+  const ios=device==='ios';
+  steps.innerHTML='<ol>'+(ios?iosSteps:androidSteps).map(step=>'<li>'+step+'</li>').join('')+'</ol>';
+ }
+ function reveal(){
+  const rect=slot.getBoundingClientRect();
+  if(rect.bottom>innerHeight-12)slot.scrollIntoView({block:rect.height>innerHeight-86?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+ }
+ for(const el of choices)el.onclick=()=>{show(el.dataset.device);reveal()};
+ button.onclick=()=>{
+  guide.hidden=!guide.hidden;
+  button.setAttribute('aria-expanded',!guide.hidden);
+  if(!guide.hidden){
+   if(!steps.childElementCount)show(android?'android':'ios');
+   reveal()
+  }
+ };
+}
 function homeShortcut(){
+ if(!window.telegramLaunch)return webShortcut();
  if(!tg?.isVersionAtLeast?.('8.0')||typeof tg.addToHomeScreen!=='function')return;
  const slot=document.createElement('div'),add=document.createElement('button'),hint=document.createElement('p');
  add.className='chip full';
