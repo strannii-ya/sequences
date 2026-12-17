@@ -219,7 +219,8 @@ details[open]>summary>.icon{transform:rotate(180deg)}
 @media(max-width:929px){
  #layout{padding-left:var(--safeLeft)}
  #rail{width:min(calc(360px + max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-left,0px))),calc(100vw - 42px));transform:translateX(-105%);transition:transform .22s ease-in-out,visibility 0s linear .22s;visibility:hidden}
- #shade{display:block;position:fixed;inset:0;background:#110d085e;z-index:9;opacity:0;pointer-events:none;border-radius:0}
+ /* The backdrop is a close button. Keep it full-bleed while pressed or swiped. */
+ #shade{display:block;position:fixed;inset:0;background:#110d085e;z-index:9;opacity:0;pointer-events:none;border-radius:0;transform:none;touch-action:pinch-zoom;transition:opacity .22s ease-in-out}
  .menu-open #shade{opacity:1;pointer-events:auto}.menu-open #rail{transform:none;visibility:visible;transition-delay:0s}
  .menu-open{overflow:hidden}
  /* iOS samples a full-width fixed box for the status bar. Clip its paint
