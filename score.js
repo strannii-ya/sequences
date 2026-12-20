@@ -228,6 +228,7 @@ function system(line,width,initial,options) {
     const notes=c.treblePart.svg+(bass && c.bassPart.svg?at(0,distance,c.bassPart.svg):'');
     part+=at(cx,top,`<g transform="scale(${num(squeeze)} 1)">${notes}</g>`);
     part+=label(c.degree,w/2,height-.64,w,true);
+    if(canTap) part+=`<rect data-score-focus="" x=".18" y=".18" width="${num(w-.36)}" height="${num(height-.36)}" rx=".8" fill="none" pointer-events="none" aria-hidden="true"/>`;
     if(canTap) part+=`<rect width="${num(w)}" height="${num(height)}" fill="transparent" pointer-events="all"/>`;
     part+='</g>';
     cells+=at(x,0,part);

@@ -1,4 +1,4 @@
-import {drawScore as engrave,markScore} from './score.js?v=20261220.4';
+import {drawScore as engrave,markScore} from './score.js?v=20261220.7';
 import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts} from './audio.js?v=20261217.3';
 import {mountBuilder} from './builder.js?v=20261220.2';
 import {mountModes,mountChords} from './modes.js?v=20261220.5';
@@ -9,7 +9,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const root=$('#main'),rail=$('#rail'),languages=['ru','en','es','de'];
 const params=new URLSearchParams(location.search),init=new URLSearchParams(window.launchHash.slice(1));
-const dataFile=async name=>window.SQdata?.[name]??fetch('./data/'+name+'.json?v=20261220.6').then(r=>{if(!r.ok)throw Error(name);return r.json()});
+const dataFile=async name=>window.SQdata?.[name]??fetch('./data/'+name+'.json?v=20261220.7').then(r=>{if(!r.ok)throw Error(name);return r.json()});
 let tg,uid='',lang='ru',li=0,L={},seq,byID,reader,book,texts,allTranslations,mainList,groups,favorites,complete,played,homework,route='contents',backTo='contents',dispose=[],timer,theme,zoom=1,selectedKey=null,partBass=true,profile,repeat=false,seqFilters={type:'all',tag:'',query:''},topicSearch='',favSearch='',glossSearch='';
 let menuOpen=false,previousScroll=0;
 const t=(...strings)=>strings[li]??strings[0];
@@ -32,6 +32,40 @@ function keyLabel(k){
   return (lang==='es'?['do','re','mi','fa','sol','la','si']['CDEFGAB'.indexOf(letter)]:letter)+alt+' '+(m?L.minor:L.major).toLowerCase()
 }
 const shiftIndex=s=>(s%12+12)%12;
+// The same column has the same key signature. The score library may use the
+// other enharmonic spelling for a tonic (e.g. E-flat minor vs D-sharp minor).
+const keyPairs = [
+ ['Cb','Abm'],['Gb','Ebm'],['Db','Bbm'],['Ab','Fm'],['Eb','Cm'],
+ ['Bb','Gm'],['F','Dm'],['C','Am'],['G','Em'],['D','Bm'],['A','F#m'],
+ ['E','C#m'],['B','G#m'],['F#','D#m'],['C#','A#m']
+];
+const relativeOf = new Map(keyPairs.flatMap(([major,minor])=>[[major,minor],[minor,major]]));
+let variantKey=null;
+function relativeSelection(from,to,index,spelling){
+ const current=index??shiftIndex(from.initialShift);
+ const tonic=spelling??from.scores[current][0].key;
+ return [shiftIndex(current+(to.minor?-3:3)),relativeOf.get(tonic)??null]
+}
+function spellVariant(line,target){
+ if(!target||target===line[0].key)return line;
+ const letters='CDEFGAB', steps=[0,2,4,5,7,9,11];
+ const delta=(letters.indexOf(target[0])-letters.indexOf(line[0].key[0])+10)%7-3;
+ // Shift the letter and, at C/B, the written octave. The sounding pitch stays fixed.
+ function respell(note){
+  const [,letter,signs,octave]=/^([A-G])([b#]*)(\d*)$/.exec(note);
+  const a=letters.indexOf(letter),b=(a+delta+7)%7,wrap=Math.floor((a+delta)/7);
+  const alter=steps[a]+(signs[0]==='b'?-1:1)*signs.length-steps[b]-12*wrap;
+  return letters[b]+(alter<0?'b':'#').repeat(Math.abs(alter))+(octave?String(+octave+wrap):'')
+ }
+ return line.map(event=>{
+  const key=event.key.replace(/^[A-G][b#]*/,respell);
+  // A modulation may already have the only practical spelling for its key.
+  if(!relativeOf.has(key))return event;
+  const name=event.name.replace(/[A-G][♭♯]*/g,n=>
+   respell(n.replaceAll('♯','#').replaceAll('♭','b')).replaceAll('#','♯').replaceAll('b','♭'));
+  return {...event,key,name,notes:event.notes.map(respell)}
+ })
+}
 function degree(s){return s==='ув. ⁶₅'?t(s,'Ger⁺⁶','6ª aum. al.','überm. ⁶₅'):s==='ув. ⁴₃'?t(s,'Fr⁺⁶','6ª aum. fr.','überm. ⁴₃'):s}
 const setLanguage=()=>{
   const automatic=[tg?.initDataUnsafe?.user?.language_code,...(navigator.languages||[]),navigator.language].map(s=>s?.slice(0,2).toLowerCase()).find(v=>languages.includes(v))||'en';
@@ -203,7 +237,15 @@ function go(next,replace=false,keep=false,fromTopicMenu=false){
  if(fromTopicMenu){backTo='contents';previousScroll=0;topicSearch=''}
  else if(!detail()&&next.startsWith('e/')){backTo=route;previousScroll=window.scrollY}
  const restore=detail()&&next===backTo;
- if(next.split('/')[1]!==route.split('/')[1]){selectedKey=null;partBass=true;repeat=false}
+ const fromId=route.split('/')[1],toId=next.split('/')[1];
+ if(toId!==fromId){
+  const before=byID.get(fromId),after=byID.get(toId);
+  if(before&&after&&basename(before)===basename(after)){
+   [selectedKey,variantKey]=relativeSelection(before,after,selectedKey,variantKey)
+  }else{
+   selectedKey=null;variantKey=null;partBass=true;repeat=false
+  }
+ }
  const old=window.scrollY;
  route=next;
  const link='#/'+route;
@@ -216,7 +258,7 @@ window.onpopstate=e=>{
  if(window.telegramLaunch)return;
  const from=route;route=e.state?.route||location.hash.replace(/^#\//,'')||'contents';
  if(e.state?.backTo)backTo=e.state.backTo;
- selectedKey=null;repeat=false;render();
+ selectedKey=null;variantKey=null;repeat=false;render();
  if(from.startsWith('e/')&&!detail())window.scrollTo(0,previousScroll)
 };
 function basename(item){return item.id.replace(/m$/,'')}
@@ -290,7 +332,8 @@ function toggleAllowed(item){
  return ![10,11,12].includes(item.topic)&&item.scores.every(events=>events.every(e=>e.notes.length>=4&&!e.name.includes('/')&&e.upperLength==null&&e.bassLength==null&&e.notes.slice(1).some(n=>n.slice(0,-1)===e.notes[0].slice(0,-1))))
 }
 function lessonScore(item){
- const k=selectedKey??shiftIndex(item.initialShift),ev=[];
+ const original=shiftIndex(item.initialShift),k=selectedKey??original,ev=[];
+ const lines=item.scores.map((line,i)=>i===k?spellVariant(line,variantKey):line);
  const panel=$('#sheet'),canBass=toggleAllowed(item);
  let bass=canBass?partBass:true,cancelMotion;
  panel.innerHTML='<div style="position:relative;overflow:hidden"><div class="key-path" hidden></div><div id="score"></div></div><div id="transport" class="lesson-transport"></div>';
@@ -304,7 +347,10 @@ function lessonScore(item){
   const active=key==null?Number($('.is-active',staff)?.dataset.scoreIndex??-1):-1;
   if(key!=null){
    // Keep the transport, speed slider and event array mounted across key changes.
-   ev.splice(0,ev.length,...item.scores[key].map(o=>({...o,degree:degree(o.degree)})));
+   ev.splice(0,ev.length,...lines[key].map(o=>({...o,degree:degree(o.degree)})));
+   const reference=$('#taskKey');
+   reference.hidden=key===original;
+   reference.textContent=t('Задание в','Task in','Ejercicio en','Aufgabe in')+' '+keyLabel(item.scores[original][0].key);
    const path=ev.filter((e,i)=>e.key!==ev[i-1]?.key).map(e=>keyLabel(e.key));
    keys.hidden=path.length<2;keys.textContent=path.join(' → ')
   }
@@ -323,9 +369,13 @@ function lessonScore(item){
   }
  }
  notes(k);
- const center=picker('key',L.keyPicker,item.scores.map((line,i)=>[i,keyLabel(line[0].key)]),k)+(canBass?`<button id="bass" class="chip bass-option" aria-pressed="${bass}">${t('Бас','Bass','Bajo','Bass')}</button>`:'');
+ const center=picker('key',L.keyPicker,lines.map((line,i)=>[i,keyLabel(line[0].key)]),k)+(canBass?`<button id="bass" class="chip bass-option" aria-pressed="${bass}">${t('Бас','Bass','Bajo','Bass')}</button>`:'');
  const release=mountPlayer($('#transport'),ev,{score:staff,twice:item.loop,bass:()=>bass,center,loop:repeat,onLoop:v=>repeat=v});
- $('#key').onchange=e=>{selectedKey=+e.target.value;stop();notes(selectedKey)};
+ $('#key').onchange=e=>{
+  selectedKey=+e.target.value;
+  variantKey=lines[selectedKey][0].key;
+  stop();notes(selectedKey)
+ };
  if(canBass)$('#bass').onclick=e=>{partBass=bass=!bass;e.currentTarget.setAttribute('aria-pressed',bass);notes()};
  dispose.push(()=>{cancelMotion?.();release()})
 }
@@ -336,7 +386,7 @@ function practice(item,n){
  const a=li?book.analyses[item.id]:item;
  $('#article').innerHTML=`<div class="mode-row">${minor?segments([['major',L.major],['minor',L.minor]],item===base?'major':'minor','variant'):''}${n?`<h2 class="example-name">${esc(item.titles[li])}</h2>`:''}</div>
  <div class="card sheet" id="sheet"></div>
- <div class="task copy"><h3>${t('Задача','Task','Objetivo','Aufgabe')}</h3><p>${music(li?item.goals[li-1]:item.goal)}</p></div>
+ <div class="task copy"><h3>${t('Задача','Task','Objetivo','Aufgabe')}</h3><small id="taskKey" hidden></small><p>${music(li?item.goals[li-1]:item.goal)}</p></div>
  <details class="card analysis"><summary>${L.analysis}${icon('chevron')}</summary><p class="muted">${t('Исходная тональность','Original key','Tonalidad original','Ausgangstonart')} · ${keyLabel(original)}</p>${sections(a.sections)}<section class="copy"><h3>${L.discuss}</h3><p>${music(a.discuss)}</p></section></details>
  <div class="spread exercise-footer"><button id="played" class="mark"></button>
  ${n?`<button class="chip" data-to="e/${more?examples(n)[idx+1].id:item.id+'/tasks'}">${more?L.nextExercise:L.homework}</button>`:''}</div>
@@ -580,7 +630,12 @@ document.addEventListener('click',e=>{
   if(route==='favorites')render();else target.outerHTML=bookmark(n)
  }
 });
+// A native focus outline inside the scaled score can cover the entire measure.
+const pointerInput=()=>document.body.classList.remove('keyboard-input');
+document.addEventListener('pointerdown',pointerInput,true);
+document.addEventListener('mousedown',pointerInput,true);
 document.addEventListener('keydown',e=>{
+ document.body.classList.add('keyboard-input');
  document.body.classList.remove('touch-input');
  if(e.key==='Escape'&&!$('dialog[open]')){if(menuOpen||detail())back();else stop()}
 });
@@ -595,7 +650,7 @@ function swipeExample(step){
 }
 let start;
 document.addEventListener('touchstart',e=>{
- document.body.classList.add('touch-input');
+ pointerInput();document.body.classList.add('touch-input');
  start=null;
  if(e.touches.length!==1||e.target.closest('input,textarea,select,.picker,.bld,dialog,.numbers,summary'))return;
  if(!menuOpen&&e.target.closest('#rail'))return;

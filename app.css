@@ -142,7 +142,9 @@ option{background:var(--panel);color:var(--ink)}
 .sheet{padding:24px}
 .key-path{text-align:center;color:var(--accent);margin-bottom:12px;font-weight:600}
 [data-score-index]{cursor:pointer}
-[data-score-index]:focus-visible{outline-offset:0}
+.score-notation .score-chord[tabindex][data-score-index]{outline:none;outline-offset:0;-webkit-tap-highlight-color:transparent}
+.keyboard-input .score-notation .score-chord[tabindex]:is(:focus,:focus-visible) > [data-score-focus]{stroke:var(--accent);stroke-width:2px;vector-effect:non-scaling-stroke}
+#taskKey{color:var(--muted);font-size:.92rem}
 .task{margin:22px 2px}.copy{overflow-wrap:anywhere}
 .copy p,.reading p{margin:8px 0 14px}
 .copy h3,.reading h3{margin-top:18px}

@@ -1394,7 +1394,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C major the raised root of D7, D♯, leads to E over a G bass. The altered chord shares its notes with D♯dim7. The line D–D♯–E explains why the spelling matters."
+            "D♯dim7/A puts the fifth A in the bass, giving the second inversion. In C major the raised root of D7, D♯, leads to E over a G bass. The altered chord shares its notes with D♯dim7. The line D–D♯–E explains why the spelling matters."
           ]
         }
       ],
@@ -1416,7 +1416,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C major D♯ points to E and A♯ to B. The bass rises from F♯ to G. Together those targets spell Em/G, the first inversion of iii.",
+            "In F♯6(♭5), C is the diminished fifth above F♯ and D♯ is the major sixth. In C major D♯ points to E and A♯ to B. The bass rises from F♯ to G. Together those targets spell Em/G, the first inversion of iii.",
             "A♯ rises and C falls to the very same B. Play that key just once."
           ]
         }
@@ -1428,7 +1428,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C major, A♭ in the bass and F♯ above it form an augmented sixth. They move outward to G an octave apart as D♯ rises to E. The resulting C/G begins the cadence."
+            "The symbol A♭7 shows which piano keys to play. E♭ and G♭ are spelled D♯ and F♯ here because both notes rise. In C major, A♭ in the bass and F♯ above it form an augmented sixth. They move outward to G an octave apart as D♯ rises to E. The resulting C/G begins the cadence."
           ]
         }
       ],
@@ -1781,7 +1781,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The bass descends A–A♭–G in C major. Against A♭, F♯ forms an augmented sixth and rises to G as the bass falls to G. That octave supports the cadential six-four."
+            "The symbol A♭7 shows which piano keys to play. E♭ and G♭ are spelled D♯ and F♯ here because both notes rise. The bass descends A–A♭–G in C major. Against A♭, F♯ forms an augmented sixth and rises to G as the bass falls to G. That octave supports the cadential six-four."
           ]
         }
       ],
@@ -1792,7 +1792,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The same piano keys can spell A♭–C–E♭–G♭. As the seventh of A♭7, G♭ falls to F. Its earlier spelling, F♯, suggested a rise to G. The change of direction takes the phrase to D♭ major."
+            "Bars 3 and 4 both show A♭7. Compare the spelling on the staff and the functions below it. The same piano keys can spell A♭–C–E♭–G♭. As the seventh of A♭7, G♭ falls to F. Its earlier spelling, F♯, suggested a rise to G. The change of direction takes the phrase to D♭ major."
           ]
         }
       ],
@@ -1825,7 +1825,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "Over C, respell A♯, D♯ and F♯ as B♭, E♭ and G♭. Read in thirds, C–E♭–G♭–B♭ gives Cm7♭5, the supertonic seventh of B♭ minor.",
+            "D♯m/C means a D♯ minor triad in the right hand over C in the bass. Over C, respell A♯, D♯ and F♯ as B♭, E♭ and G♭. Read in thirds, C–E♭–G♭–B♭ gives Cm7♭5, the supertonic seventh of B♭ minor.",
             "In the original key three notes change their spelling. When moving from E♭ major to C♯ minor, only the bass E♭ needs to be written as D♯. The chord still functions as iiø7."
           ]
         }
@@ -2929,7 +2929,7 @@
     },
     "15": {
       "title": "Altering the fifth of D7",
-      "caption": "In the first line, A rises through A♯ to B. In the second, A♭ in the bass and F♯ above it move apart to form an octave on G. At the same time D♯ rises to E.",
+      "caption": "In the first line, A rises through A♯ to B. In the second line A♭7 indicates the piano keys. The spelling D♯ and F♯ shows that both voices rise.",
       "headings": [
         "Raised fifth in the melody",
         "Lowered fifth in the bass"
@@ -2984,7 +2984,7 @@
     },
     "22": {
       "title": "F♯ rises, G♭ falls",
-      "caption": "In the first line F♯ rises to G and D♯ to E as the chord resolves to C/G. In the second, the same piano keys are written as G♭ and E♭. The chord now reads as A♭7. Its seventh, G♭, falls to F in D♭.",
+      "caption": "Both lines begin with the same keys, marked A♭7. In the first line D♯ and F♯ rise to E and G. In the second line the repeated chord spells them as E♭ and G♭. Now G♭ falls to F.",
       "headings": [
         "Resolution in C major",
         "Modulation to D♭ major"

@@ -1392,7 +1392,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "El re de D7 sube a re♯ y luego a mi. En el acorde alterado, el bajo toca la. Al pasar a C/G, la mano derecha mantiene el do."
+            "En D♯dim7/A la quinta la está en el bajo. Es la segunda inversión del acorde de séptima disminuida. El re de D7 sube a re♯ y luego a mi. En el acorde alterado, el bajo toca la. Al pasar a C/G, la mano derecha mantiene el do."
           ]
         }
       ],
@@ -1414,7 +1414,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "El re♯ sube a mi y el la♯ a si. Al mismo tiempo, el bajo alcanza sol. Estas tres notas forman Em/G.",
+            "En F♯6(♭5), do es la quinta disminuida de fa♯ y re♯ es la sexta mayor. El re♯ sube a mi y el la♯ a si. Al mismo tiempo, el bajo alcanza sol. Estas tres notas forman Em/G.",
             "La♯ sube y do baja hasta el mismo si. Las dos voces coinciden en una tecla."
           ]
         }
@@ -1426,7 +1426,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "Fm/A♭ anticipa el la♭ del bajo. Al llegar a C/G, la♭ baja a sol y fa♯ sube a sol. La sexta aumentada se abre así en una octava."
+            "El símbolo A♭7 indica las teclas que se tocan. En la partitura, mi♭ y sol♭ se escriben como re♯ y fa♯ porque ambas notas ascienden. Fm/A♭ anticipa el la♭ del bajo. Al llegar a C/G, la♭ baja a sol y fa♯ sube a sol. La sexta aumentada se abre así en una octava."
           ]
         }
       ],
@@ -1779,7 +1779,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "La♭ y fa♯ forman una sexta aumentada que se abre en una octava de sol. El bajo mantiene ese sol hasta la resolución de G7 en C."
+            "El símbolo A♭7 indica las teclas que se tocan. En la partitura, mi♭ y sol♭ se escriben como re♯ y fa♯ porque ambas notas ascienden. La♭ y fa♯ forman una sexta aumentada que se abre en una octava de sol. El bajo mantiene ese sol hasta la resolución de G7 en C."
           ]
         }
       ],
@@ -1790,7 +1790,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "Sin cambiar de teclas, re♯ se escribe mi♭ y fa♯ se escribe sol♭. El acorde se convierte en A♭7, dominante de re♭ mayor."
+            "En los compases 3 y 4 aparece A♭7. Compare la escritura de las notas y las funciones bajo el pentagrama. Sin cambiar de teclas, re♯ se escribe mi♭ y fa♯ se escribe sol♭. El acorde se convierte en A♭7, dominante de re♭ mayor."
           ]
         }
       ],
@@ -1823,7 +1823,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "Sobre el bajo de do, la♯, re♯ y fa♯ se leen como si♭, mi♭ y sol♭. El resultado es Cm7♭5, acorde semidisminuido sobre el segundo grado de si♭ menor.",
+            "D♯m/C indica una tríada de re♯ menor en la mano derecha sobre un do en el bajo. Sobre el bajo de do, la♯, re♯ y fa♯ se leen como si♭, mi♭ y sol♭. El resultado es Cm7♭5, acorde semidisminuido sobre el segundo grado de si♭ menor.",
             "En la tonalidad original tres notas cambian de nombre. Al pasar de mi♭ mayor a do♯ menor basta con escribir el mi♭ del bajo como re♯. El acorde sigue funcionando como iiø7."
           ]
         }
@@ -2927,7 +2927,7 @@
     },
     "15": {
       "title": "Alteraciones de la quinta de D7",
-      "caption": "En el primer ejemplo, la asciende a si pasando por la♯. En el segundo, las notas la♭ y fa♯ se separan hasta formar una octava sobre sol. A la vez, re♯ sube a mi.",
+      "caption": "En el primer ejemplo, la asciende a si pasando por la♯. En la segunda línea A♭7 indica las teclas. La escritura de re♯ y fa♯ muestra que las dos voces ascienden.",
       "headings": [
         "Quinta elevada en la melodía",
         "Quinta rebajada en el bajo"
@@ -2982,7 +2982,7 @@
     },
     "22": {
       "title": "Fa♯ asciende, sol♭ desciende",
-      "caption": "En el primer ejemplo, fa♯ sube a sol y re♯ a mi al llegar a C/G. En el segundo, las mismas teclas se escriben como sol♭ y mi♭. El acorde se lee ahora como A♭7. Su séptima, sol♭, baja a fa en D♭.",
+      "caption": "Las dos líneas comienzan con las mismas teclas, indicadas por A♭7. En la primera, re♯ y fa♯ suben a mi y sol. En la segunda, al repetir el acorde se escriben como mi♭ y sol♭. Ahora sol♭ baja a fa.",
       "headings": [
         "Resolución en do mayor",
         "Modulación a re♭ mayor"

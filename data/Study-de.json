@@ -1389,7 +1389,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der Grundton D von D7 steigt im Sopran über Dis nach E. Zusammen bilden Dis, Fis, A und C einen verminderten Septakkord. Im Bass steht hier A."
+            "Bei D♯dim7/A liegt die Quinte A im Bass. Der verminderte Septakkord steht in der zweiten Umkehrung. Der Grundton D von D7 steigt im Sopran über Dis nach E. Zusammen bilden Dis, Fis, A und C einen verminderten Septakkord. Im Bass steht hier A."
           ]
         }
       ],
@@ -1411,7 +1411,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Dis und Ais führen jeweils um einen Halbton aufwärts nach E und H. Gleichzeitig steigt der Bass von Fis nach G. So entsteht e-Moll in erster Umkehrung.",
+            "In F♯6(♭5) bildet C die verminderte Quinte und Dis die große Sexte über Fis. Dis und Ais führen jeweils um einen Halbton aufwärts nach E und H. Gleichzeitig steigt der Bass von Fis nach G. So entsteht e-Moll in erster Umkehrung.",
             "Ais steigt, C fällt. Beide Stimmen treffen sich auf demselben H."
           ]
         }
@@ -1423,7 +1423,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Über dem Bass As bildet Fis eine übermäßige Sexte. As sinkt und Fis steigt zum G. In der Oberstimme erreicht Dis das E des kadenzierenden Quartsextakkords."
+            "Das Akkordsymbol A♭7 zeigt die Tasten am Klavier. Im Notenbild stehen Dis und Fis statt Es und Ges, weil beide Stimmen aufwärtsführen. Über dem Bass As bildet Fis eine übermäßige Sexte. As sinkt und Fis steigt zum G. In der Oberstimme erreicht Dis das E des kadenzierenden Quartsextakkords."
           ]
         }
       ],
@@ -1776,7 +1776,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der Bass sinkt von A über As nach G. Über As liegt Fis. Die übermäßige Sexte As–Fis weitet sich zur Oktave G–G. Der darüber entstehende Quartsextakkord führt zur Dominante von C-Dur."
+            "Das Akkordsymbol A♭7 zeigt die Tasten am Klavier. Im Notenbild stehen Dis und Fis statt Es und Ges, weil beide Stimmen aufwärtsführen. Der Bass sinkt von A über As nach G. Über As liegt Fis. Die übermäßige Sexte As–Fis weitet sich zur Oktave G–G. Der darüber entstehende Quartsextakkord führt zur Dominante von C-Dur."
           ]
         }
       ],
@@ -1787,7 +1787,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Fis wird als Ges und Dis als Es gelesen. Der Akkord heißt nun A♭7. Das Ges ist seine Septime und sinkt nach F, während C als Leitton nach Des führt."
+            "Über Takt 3 und 4 steht jeweils A♭7. Vergleichen Sie die Schreibweise und die Funktionszeichen unter den Noten. Fis wird als Ges und Dis als Es gelesen. Der Akkord heißt nun A♭7. Das Ges ist seine Septime und sinkt nach F, während C als Leitton nach Des führt."
           ]
         }
       ],
@@ -1820,7 +1820,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Aus Dis, Fis und Ais werden Es, Ges und B. Mit C im Bass ergeben sie den halbverminderten Septakkord C–Es–Ges–B. Er eröffnet die Kadenz in b-Moll.",
+            "D♯m/C bezeichnet einen dis-Moll-Dreiklang in der rechten Hand über dem Basston C. Aus Dis, Fis und Ais werden Es, Ges und B. Mit C im Bass ergeben sie den halbverminderten Septakkord C–Es–Ges–B. Er eröffnet die Kadenz in b-Moll.",
             "In der Ausgangsfassung werden drei Töne umgedeutet. Beim Übergang von Es-Dur nach cis-Moll genügt es, das Es im Bass als Dis zu schreiben. Der Akkord übernimmt auch hier die Funktion von iiø7."
           ]
         }
@@ -2924,7 +2924,7 @@
     },
     "15": {
       "title": "Die alterierte Quinte von D7",
-      "caption": "In der ersten Zeile steigt A über Ais nach H. In der zweiten gehen das As im Bass und das darüberliegende Fis in Gegenbewegung zur Oktave G–G. Gleichzeitig steigt Dis nach E.",
+      "caption": "In der ersten Zeile steigt A über Ais nach H. In der zweiten Zeile zeigt A♭7 die Tasten am Klavier. Die Schreibweise Dis und Fis verdeutlicht die Aufwärtsbewegung.",
       "headings": [
         "Hochalterierte Quinte in der Melodie",
         "Tiefalterierte Quinte im Bass"
@@ -2979,7 +2979,7 @@
     },
     "22": {
       "title": "Fis steigt, Ges fällt",
-      "caption": "In der ersten Zeile steigt Fis nach G und Dis nach E, wenn der Akkord nach C/G führt. In der zweiten stehen für dieselben Tasten Ges und Es. So entsteht der Akkord A♭7. Seine Septime Ges fällt bei der Auflösung nach Des-Dur zum F.",
+      "caption": "Beide Zeilen beginnen mit denselben Tasten und dem Symbol A♭7. In der ersten steigen Dis und Fis nach E und G. In der zweiten werden sie bei der Wiederholung zu Es und Ges umgedeutet. Ges fällt nun nach F.",
       "headings": [
         "Auflösung in C-Dur",
         "Modulation nach Des-Dur"
