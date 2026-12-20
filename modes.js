@@ -469,4 +469,191 @@ function mountCatalog(root,ctx,isMode) {
 }
 
 export function mountModes(root,ctx) { return mountCatalog(root,ctx,true); }
-export function mountChords(root,ctx) { return mountCatalog(root,ctx,false); }
+
+// The same order as the Stagecharts keypad. Every quality uses a catalogue
+// entry so spelling, figures and playback all come from one interval formula.
+const padKeys = [...letters,'♭','♯','m','7','maj7','sus4','/','6','9','dim','add9','aug','ø7','⌫'];
+const qualities = {
+  m:'minor', '7':'seventh', maj7:'major7', sus4:'sus4', '6':'sixth', '9':'ninth',
+  dim:'diminished', add9:'add9', aug:'augmented', 'ø7':'halfDiminished7'
+};
+const combinations = {
+  minor:{7:'minor7',maj7:'minorMajor7',6:'minor6',9:'minor9',add9:'minorAdd9'},
+  seventh:{m:'minor7',sus4:'seventhSus4',dim:'diminished7',aug:'augmented7',9:'ninth'},
+  major7:{m:'minorMajor7',aug:'augmentedMajor7',9:'major9'},
+  minor7:{6:'minor6',add9:'minorAdd9',7:'minor7',9:'minor9',maj7:'minorMajor7'}, minorMajor7:{maj7:'minorMajor7',9:'minorMajor9',7:'minor7'},
+  diminished:{7:'diminished7'}, augmented:{7:'augmented7',maj7:'augmentedMajor7'},
+  sus4:{7:'seventhSus4',9:'ninthSus4'}, seventhSus4:{9:'ninthSus4'},
+  sixth:{m:'minor6',9:'sixNine',add9:'sixNine'}, minor6:{7:'minor7',9:'minorSixNine',add9:'minorSixNine'},
+  ninth:{7:'seventh',m:'minor9',sus4:'ninthSus4',6:'sixNine'}, sixNine:{m:'minorSixNine'},
+  add9:{m:'minorAdd9',6:'sixNine'}, minorAdd9:{7:'minor7',9:'minor9',6:'minorSixNine'},
+  major9:{7:'major7',m:'minorMajor9'}, minorMajor9:{7:'minorMajor7'}, minor9:{7:'minor7',6:'minorSixNine',maj7:'minorMajor9'}
+};
+const freshChord = (root='C') => ({root,quality:'major',bass:null});
+function enterKey(state,key) {
+  // null means root position, '' waits for the note after a slash.
+  if (letters.includes(key)) return state.bass==='' ? {...state,bass:key} : freshChord(key);
+  if (key==='/') return {...state,bass:state.bass===null ? '' : null};
+  if (key==='♯' || key==='♭') {
+    if (state.bass==='') return state;
+    const field = state.bass ? 'bass' : 'root';
+    const note = state[field], sign = key==='♯' ? '#' : 'b';
+    return {...state,[field]:note[0]+(note.endsWith(sign) ? '' : sign)};
+  }
+  const triad = state.quality.startsWith('minor') ? 'minor' : state.quality.startsWith('augmented') ? 'augmented' : state.quality.startsWith('diminished') ? 'diminished' : '';
+  const quality = combinations[state.quality]?.[key] || combinations[triad]?.[key] || qualities[key];
+  return quality ? {...state,quality,bass:state.bass||null} : state;
+}
+function padVoicing(item,state) {
+  const name = p => displayNote(p,'en');
+  const bass = state.bass && tonicPitch(state.bass);
+  const model = harmony(item,state.root,0);
+  const i = bass ? model.original.findIndex(p=>name(p)===name(bass)) : 0;
+  if (i>0) return {...harmony(item,state.root,i),inversion:i};
+  if (i===0 && bass) model.events[0].name+='/'+name(bass);
+  if (i<0) {
+    // An independent bass is a separate voice, never an inversion.
+    do { bass.step-=7; bass.pitch-=12; } while (bass.pitch>=model.pitches[0].pitch);
+    model.events[0].bassNotes=[written(bass)];
+    model.events[0].degree='';
+    model.events[0].name+='/'+name(bass);
+    model.pitches.unshift(bass);
+  }
+  return {...model,inversion:i};
+}
+export function mountChords(root,ctx) {
+  const {lang,t,icon,stop,keyboardSound,drawScore,markScore} = ctx;
+  const label = {
+    pad:t('Собрать аккорд','Build a chord','Armar un acorde','Akkord bilden'),
+    catalog:t('Справочник','Reference','Catálogo','Nachschlagen'),
+    play:t('Послушать','Play','Escuchar','Anhören'),
+    clear:t('Сбросить','Reset','Restablecer','Zurücksetzen'),
+    bass:t('Бас','Bass','Bajo','Bass'),
+    pending:t('Выберите ноту баса','Choose a bass note','Elige la nota del bajo','Basston wählen'),
+    all:t('Другие аккорды','More chords','Más acordes','Weitere Akkorde'),
+    info:t('Подробнее','Details','Detalles','Details')
+  };
+  const names = {'/':label.bass,'⌫':t('Шаг назад','Undo','Deshacer','Rückgängig'),
+    '♭':t('Бемоль','Flat','Bemol','Be'),'♯':t('Диез','Sharp','Sostenido','Kreuz')};
+  const get = selector => root.querySelector(selector);
+  const groupButtons = group => chords.filter(c=>c.group===group.id).map(c=>
+    '<button type="button" data-quality="'+c.id+'" title="'+esc(t(...c.title))+'">'+esc(c.suffix || 'maj')+'</button>').join('');
+  root.innerHTML = '<div class="segmented chord-tabs">'+['pad','catalog'].map(id=>
+    '<button type="button" data-view="'+id+'">'+label[id]+'</button>').join('')+'</div>'+
+    '<div class="chord-pad modes-catalog card">'+
+      '<div class="pad-result">'+
+        '<div class="spread"><button type="button" class="icon-btn round-play" aria-label="'+label.play+'">'+icon('play')+'</button>'+
+          '<output class="pad-symbol" aria-live="polite"></output>'+
+          '<button type="button" data-key="clear" class="icon-btn" aria-label="'+label.clear+'">'+icon('reset')+'</button></div>'+
+        '<div class="pad-title"></div><div class="pad-score"></div>'+
+        '<div class="pad-tones"></div><div class="pad-position"></div>'+
+      '</div>'+
+      '<div class="pad-input">'+
+        '<div class="pad-keys" role="group" aria-label="'+label.pad+'">'+padKeys.map(k=>
+          '<button type="button" data-key="'+k+'"'+(names[k]?' aria-label="'+names[k]+'"':'')+'>'+k+'</button>').join('')+'</div>'+
+        '<div class="pad-bass" role="group" aria-label="'+label.bass+'"><span>'+label.bass+'</span><div></div></div>'+
+        '<details class="pad-all"><summary>'+label.all+icon('chevron')+'</summary>'+
+          chordGroups.map(g=>'<h3>'+esc(t(...g.title))+'</h3><div>'+groupButtons(g)+'</div>').join('')+
+        '</details>'+
+        '<details class="modes-info"><summary>'+label.info+icon('chevron')+'</summary><div></div></details>'+
+      '</div>'+
+    '</div><div class="chord-catalog" hidden></div>';
+  const pad=get('.chord-pad'), library=get('.chord-catalog'), score=get('.pad-score');
+  const history=[];
+  let state=freshChord(),disposeCatalog,timer;
+  function resetPlayback() {
+    stop();
+    clearTimeout(timer);
+    markScore(score,-1);
+  }
+  function render() {
+    const item=chords.find(c=>c.id===state.quality);
+    const model=padVoicing(item,state);
+    const {events,pitches,original,inversion,tertian}=model;
+    const pending=state.bass==='';
+    const current=events[0];
+    const play=()=>{
+      clearTimeout(timer);
+      keyboardSound([...current.bassNotes,...current.upperNotes]);
+      markScore(score,0);
+      timer=setTimeout(()=>markScore(score,-1),1150);
+    };
+    get('.round-play').onclick=play;
+    get('.pad-symbol').textContent=current.name+(pending?'/':'');
+    get('.pad-title').textContent=t(...item.title);
+    get('.pad-tones').textContent=pitches.map(p=>displayNote(p,lang)).join(' · ');
+    get('.pad-position').textContent=pending ? label.pending :
+      inversion<0 ? label.bass+' · '+displayNote(pitches[0],lang) : inversionLabel(inversion,original,tertian,lang,t).split(' · ')[0];
+    drawScore(score,[{...current,name:''}],{bass:inversion<0,onTap:play});
+    const selected=state.bass===null ? state.root : state.bass;
+    const isActive=k=>letters.includes(k) ? k===selected[0] :
+      k==='/' ? state.bass!==null : k==='♭' ? selected.endsWith('b') : k==='♯' ? selected.endsWith('#') :
+      k==='m' ? item.id.startsWith('minor') : k==='7' ? ['seventh','minor7','diminished7','augmented7','seventhSus4'].includes(item.id) :
+      k==='maj7' ? ['major7','minorMajor7','augmentedMajor7'].includes(item.id) :
+      k==='sus4' ? item.id.toLowerCase().endsWith('sus4') : k==='dim' ? item.id.startsWith('diminished') :
+      k==='aug' ? item.id.startsWith('augmented') : k==='add9' ? ['add9','minorAdd9'].includes(item.id) :
+      k==='6' ? ['sixth','minor6','sixNine','minorSixNine'].includes(item.id) :
+      k==='9' ? item.group==='ninths'||item.id.endsWith('Nine')||item.id==='ninthSus4' : qualities[k]===item.id;
+    for(const key of pad.querySelectorAll('.pad-keys button')) {
+      const k=key.dataset.key;
+      if(k==='⌫') key.disabled=!history.length;
+      else {
+        key.disabled=pending && !letters.includes(k) && k!=='/';
+        key.setAttribute('aria-pressed',String(isActive(k)));
+      }
+    }
+    const bassRow=get('.pad-bass div');
+    if(bassRow.dataset.chord!==state.root+item.id) {
+      bassRow.dataset.chord=state.root+item.id;
+      bassRow.innerHTML=original.map((p,i)=>'<button type="button" data-bass="'+i+'" aria-label="'+esc(inversionLabel(i,original,tertian,lang,t))+'">'+displayNote(p,'en')+'</button>').join('');
+    }
+    for(const key of bassRow.children) key.setAttribute('aria-pressed',String(!pending && +key.dataset.bass===inversion));
+    for(const key of pad.querySelectorAll('[data-quality]')) key.setAttribute('aria-pressed',String(key.dataset.quality===item.id));
+    get('.modes-info > div').innerHTML='<div class="modes-formula">'+esc(item.formula.split(' ').join(' – '))+'</div><dl>'+
+      details(model,false,lang,t)+'</dl>'+esc(t(...item.explanation)).split('\n\n').map(p=>'<p>'+p+'</p>').join('');
+  }
+  pad.onclick=e=>{
+    const button=e.target.closest('button');
+    if(!button || button.classList.contains('round-play')) return;
+    const {key,quality,bass}=button.dataset;
+    resetPlayback();
+    if(key==='clear') {
+      state=freshChord();
+      history.length=0;
+    } else if(key==='⌫') state=history.pop() || freshChord();
+    else {
+      let next;
+      if(quality) {
+        next={...state,quality,bass:state.bass||null};
+        get('.pad-all').open=false;
+        get('.pad-all summary').focus({preventScroll:true});
+      } else if(bass!==undefined) {
+        const item=chords.find(c=>c.id===state.quality);
+        const p=harmony(item,state.root,0).original[+bass];
+        next={...state,bass:+bass ? letters[letter(p.step)]+symbol(p.alt,true) : null};
+      } else next=enterKey(state,key);
+      if(next.root!==state.root || next.quality!==state.quality || next.bass!==state.bass) {
+        history.push(state);
+        if(history.length>64) history.shift();
+        state=next;
+      }
+    }
+    render();
+  };
+  const tabs=[...root.querySelectorAll('[data-view]')];
+  function switchTo(id) {
+    resetPlayback();
+    pad.hidden=id!=='pad';
+    library.hidden=!pad.hidden;
+    tabs.forEach(b=>{
+      const active=b.dataset.view===id;
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-pressed',String(active));
+    });
+    if(pad.hidden && !disposeCatalog) disposeCatalog=mountCatalog(library,ctx,false);
+  }
+  for(const tab of tabs) tab.onclick=()=>switchTo(tab.dataset.view);
+  render();
+  switchTo('pad');
+  return ()=>{resetPlayback();disposeCatalog?.();};
+}

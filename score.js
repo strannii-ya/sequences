@@ -11,6 +11,7 @@ const sharp = '<path d="M-.28 -1.17h.12v2.56h-.12zM.16 -1.37h.12v2.56h-.12zM-.49
 const natural = '<path d="M-.36 -1.42h.12V.8h-.12zM.24 -.8h.12v2.22H.24zM-.36 -.4l.72 -.4v.28l-.72 .4zM-.36 .52l.72 -.4v.28l-.72 .4z"/>';
 const doubleSharp = '<path d="M-.5 -.5h.31v.2L0 -.1l.19 -.2v-.2H.5v.31H.3L.1 0l.2 .19h.2V.5H.19V.3L0 .1l-.19 .2v.2H-.5V.19h.2L-.1 0l-.2 -.19h-.2Z"/>';
 const signs = {
+  '-3': at(-.8,0,flat)+flat+at(.8,0,flat),
   '-2': at(-.4,0,flat)+at(.4,0,flat), '-1':flat, 0:natural, 1:sharp,
   2:doubleSharp, 3:at(-.58,0,sharp)+at(.58,0,doubleSharp)
 };
@@ -27,7 +28,7 @@ function strokes(d,width) {
 const canon = v => String(v || '').replace(/♯/g,'#').replace(/♭/g,'b').replace(/𝄪/g,'##').replace(/𝄫/g,'bb');
 const alteration = s => s[0]==='b' ? -s.length : s.length;
 function pitch(token) {
-  const match = /^([A-G])(#{1,3}|b{1,2})?(-?\d+)$/i.exec(canon(token));
+  const match = /^([A-G])(#{1,3}|b{1,3})?(-?\d+)$/i.exec(canon(token));
   if (!match) return null;
   const letter = 'CDEFGAB'.indexOf(match[1].toUpperCase());
   return {letter,step:letter+7*(Number(match[3])-4),alter:alteration(match[2] || '')};
@@ -80,7 +81,7 @@ function hand(tokens,topLine,duration,key,memory) {
     const old = memory.get(p.step) ?? (expected.includes(p.letter) ? Math.sign(key) : 0);
     if (p.alter===old && !notes.some(q=>q.step===p.step && q.alter!==p.alter)) continue;
     const top = y-(p.alter<0?1.82:1.45), bottom = y+(p.alter<0?.8:1.45);
-    const w = p.alter===3 ? 2.2 : p.alter===-2 ? 1.6 : p.alter===-1 ? .8 : 1;
+    const w = p.alter===-3 ? 2.4 : p.alter===3 ? 2.2 : p.alter===-2 ? 1.6 : p.alter===-1 ? .8 : 1;
     const lanes = accidentals.filter(a=>a.top<=bottom && a.bottom>=top).sort((a,b)=>a.start-b.start);
     let start = 1.34;
     for (const lane of lanes) {

@@ -1,7 +1,7 @@
-import {drawScore as engrave,markScore} from './score.js';
+import {drawScore as engrave,markScore} from './score.js?v=20261220.4';
 import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts} from './audio.js?v=20261217.3';
 import {mountBuilder} from './builder.js?v=20261220.2';
-import {mountModes,mountChords} from './modes.js?v=20261220.3';
+import {mountModes,mountChords} from './modes.js?v=20261220.4';
 import {labels} from './labels.js';
 import {icon} from './icons.js?v=20261217.1';
 
@@ -9,7 +9,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const root=$('#main'),rail=$('#rail'),languages=['ru','en','es','de'];
 const params=new URLSearchParams(location.search),init=new URLSearchParams(window.launchHash.slice(1));
-const dataFile=async name=>window.SQdata?.[name]??fetch('./data/'+name+'.json?v=20261220.3').then(r=>{if(!r.ok)throw Error(name);return r.json()});
+const dataFile=async name=>window.SQdata?.[name]??fetch('./data/'+name+'.json?v=20261220.4').then(r=>{if(!r.ok)throw Error(name);return r.json()});
 let tg,uid='',lang='ru',li=0,L={},seq,byID,reader,book,texts,allTranslations,mainList,groups,favorites,complete,played,homework,route='contents',backTo='contents',dispose=[],timer,theme,zoom=1,selectedKey=null,partBass=true,profile,repeat=false,seqFilters={type:'all',tag:'',query:''},topicSearch='',favSearch='',glossSearch='';
 let menuOpen=false,previousScroll=0;
 const t=(...strings)=>strings[li]??strings[0];
@@ -285,7 +285,7 @@ function glossary(){
 function music(value){
  return esc(value).replace(/(^|[\s(«“„–—])([A-H](?:[♯♭b#])?(?:m|maj|min|dim|sus|°)?(?:\d+)?(?:\/[A-G][♭♯]?)?(?:-dur|-moll|-Dur|-Moll)?)(?=$|[\s,.!?:…)–»])/gu,(a,b,c)=>b+'<em>'+c+'</em>')
 }
-function sections(arr){return arr.map(s=>`<section class="copy"><h3>${music(s.title)}</h3>${s.paragraphs.map(p=>`<p>${music(p)}</p>`).join('')}</section>`).join('')}
+function sections(arr){return arr.map(s=>`<section class="copy">${s.title?'<h3>'+music(s.title)+'</h3>':''}${s.paragraphs.map(p=>`<p>${music(p)}</p>`).join('')}</section>`).join('')}
 function toggleAllowed(item){
  return ![10,11,12].includes(item.topic)&&item.scores.every(events=>events.every(e=>e.notes.length>=4&&!e.name.includes('/')&&e.upperLength==null&&e.bassLength==null&&e.notes.slice(1).some(n=>n.slice(0,-1)===e.notes[0].slice(0,-1))))
 }
