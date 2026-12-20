@@ -130,7 +130,7 @@ function localNote(note,lang) {
 }
 
 // Test a spelling for the entire stack, rather than choosing an accidental
-// independently for each pitch. Degrees refer to the parallel major scale.
+// independently for each pitch. Label the chosen root against the key signature.
 function spell(pattern,distance,key) {
   const {tonic,root,signs,fifths} = key
   const {tokens,intervals} = pattern
@@ -156,7 +156,10 @@ function spell(pattern,distance,key) {
       if (Math.abs(p.sign) === 2) cost += 6
     }
     if (!best || cost < best.cost) {
-      const degree = pretty(accidental(delta)) + (minor ? romans[i].toLowerCase() : romans[i])
+      // As in the lessons, vii° denotes the diminished leading-tone chord.
+      const leading = i === 6 && distance === 11 && minor && tokens.includes('♭5')
+      const alteration = leading ? 0 : tones[0].sign - signs[step % 7]
+      const degree = pretty(accidental(alteration)) + (minor ? romans[i].toLowerCase() : romans[i])
       best = {tones,degree,cost}
     }
   })

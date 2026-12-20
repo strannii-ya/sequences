@@ -65,7 +65,7 @@
     {
       "title": "Tonleiterstufen, Akkorde und Funktionen",
       "paragraphs": [
-        "Arabische Ziffern von 1 bis 7 bezeichnen Tonleiterstufen, römische Ziffern die Akkorde auf diesen Stufen. Großbuchstaben stehen bei Dreiklängen für Dur (I, IV, V), Kleinbuchstaben für Moll (i, iv, v). Das Zeichen ° kennzeichnet einen verminderten Dreiklang. In C-Dur ist ii der d-Moll-Dreiklang und V7 der Dominantseptakkord auf G. Die Zeichen ♭ und ♯ vor einer Stufe beziehen sich auch in Moll auf die gleichnamige Durtonleiter. So ist ♭VI in a-Moll der F-Dur-Dreiklang, denn die sechste Stufe in A-Dur ist Fis.",
+        "Arabische Ziffern von 1 bis 7 bezeichnen Tonleiterstufen, römische Ziffern die Akkorde auf diesen Stufen. Großbuchstaben stehen bei Dreiklängen für Dur (I, IV, V), Kleinbuchstaben für Moll (i, iv, v). Das Zeichen ° kennzeichnet einen verminderten Dreiklang. In C-Dur ist ii der d-Moll-Dreiklang und V7 der Dominantseptakkord auf G. Für die Stufenbezeichnungen gehen wir in Dur von der Durtonleiter aus, in Moll von der natürlichen Molltonleiter. Ein ♭ vor der Ziffer senkt die Stufe um einen Halbton, ein ♯ erhöht sie. In a-Moll steht der F-Dur-Dreiklang auf der VI. Stufe. G ist die 7. Stufe, Gis die erhöhte 7. Stufe (♯7).",
         "In Dur stehen die Hauptdreiklänge I, IV und V für Tonika (T), Subdominante (S) und Dominante (D). In der Kadenz T–S–D–T bereitet die Subdominante die Dominante vor. Die Dominante führt zur Tonika zurück. Auch Nebendreiklänge können diese Aufgaben übernehmen. In Dur gehört ii meist zur Subdominantgruppe. Der verminderte Dreiklang auf dem Leitton (vii°) hat häufig Dominantfunktion. Bei iii und vi lohnt sich ein Blick auf die benachbarten Akkorde. Welche Töne haben die Dreiklänge gemeinsam? Welche verlangen Melodie und Bass?"
       ]
     },
@@ -256,8 +256,8 @@
         {
           "title": "Der Leitton in Moll",
           "paragraphs": [
-            "Im Notenbeispiel i–iv–V–i hören Sie Molltonika, Mollsubdominante, Durdominante und wieder Molltonika (t–s–D–t). In c-Moll ergibt das Cm–Fm–G–Cm. Für die Durdominante wird die 7. Stufe des natürlichen Molls um einen Halbton erhöht. Aus B wird H. Dieser Leitton steigt um einen Halbton zum C (7→1).",
-            "Ersetzen Sie G durch Gm. Beim Übergang v–i steigt B einen Ganzton zum C (♭7→1). Wie wirken beide Fassungen am Ende derselben Liedphrase? Die Wiedergabe und die MIDI-Übung verwenden die notierte Durdominante."
+            "Im Notenbeispiel i–iv–V–i hören Sie Molltonika, Mollsubdominante, Durdominante und wieder Molltonika (t–s–D–t). In c-Moll ergibt das Cm–Fm–G–Cm. Für die Durdominante wird die 7. Stufe des natürlichen Molls um einen Halbton erhöht. Aus B wird H. Dieser Leitton steigt um einen Halbton zum C (♯7→1).",
+            "Ersetzen Sie G durch Gm. Beim Übergang v–i steigt B einen Ganzton zum C (7→1). Wie wirken beide Fassungen am Ende derselben Liedphrase? Die Wiedergabe und die MIDI-Übung verwenden die notierte Durdominante."
           ]
         }
       ],
@@ -316,7 +316,7 @@
         {
           "title": "Ein Akkord zwischen Tonika und Subdominante",
           "paragraphs": [
-            "In c-Moll spielen Sie Cm–A♭–Fm–G–Cm. Die Stufenbezeichnung ♭VI für As-Dur bezieht sich auf die sechste Stufe A in C-Dur. Das As selbst gehört zum natürlichen c-Moll. Bei i–♭VI bleiben C und Es (1 und ♭3) liegen, bei ♭VI–iv die Töne C und As (1 und ♭6). Der Akkord iv bereitet die Durdominante V vor.",
+            "In c-Moll spielen Sie Cm–A♭–Fm–G–Cm. As ist die sechste Stufe von c-Moll. Der As-Dur-Dreiklang erhält daher die Bezeichnung VI. Bei i–VI bleiben C und Es (1 und 3) liegen, bei VI–iv die Töne C und As (1 und 6). Der Akkord iv bereitet die Durdominante V vor.",
             "Spielen Sie zunächst nur Cm–A♭ und hören Sie, wie die beiden gemeinsamen Töne den Tonikabereich verlängern können. Spielen Sie anschließend A♭–Fm. Hier können Sie den As-Dur-Dreiklang auch als Parallele der Mollsubdominante hören. Vergleichen Sie die ganze Folge mit der ersten Mollübung. Wie verändert der zusätzliche Takt den Verlauf der Phrase?"
           ]
         }
@@ -1450,7 +1450,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der Es-Dur-Dreiklang erhält mit Des eine kleine Septime und wird zur Dominante von As-Dur. Bei der Auflösung steigt G nach As und Des fällt nach C."
+            "Der Es-Dur-Dreiklang erhält mit Des eine kleine Septime und wird zur Dominante von As-Dur. In c-Moll ist E♭7 damit die Zwischendominante zur VI. Stufe (V7/VI). Bei der Auflösung steigt G nach As und Des fällt nach C."
           ]
         }
       ],
@@ -1505,7 +1505,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "E♭7 löst sich nach As-Dur auf. Der verminderte Sextakkord über F bereitet danach die Dominante von c-Moll vor. Der Sopran sinkt von As nach G und bleibt dort bis zum Schluss."
+            "In c-Moll führt E♭7 zum As-Dur-Dreiklang auf der VI. Stufe (V7/VI–VI). Der verminderte Sextakkord über F bereitet danach die Dominante von c-Moll vor. Der Sopran sinkt von As nach G und bleibt dort bis zum Schluss."
           ]
         }
       ],
@@ -1637,7 +1637,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Nach B♭7–E♭ folgt As-Dur. Als Subdominante von Es-Dur eröffnet dieser Akkord die zweite Kadenz in der Durparallele."
+            "In c-Moll steht der Es-Dur-Dreiklang auf der III. Stufe. B♭7 führt als V7/III zu diesem Dreiklang. Danach folgt As-Dur. Als Subdominante von Es-Dur eröffnet dieser Akkord die zweite Kadenz in der Durparallele."
           ]
         }
       ],
@@ -2055,7 +2055,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "C7 führt mit E–F und B–A nach F-Dur. Der anschließende d-Moll-Dreiklang steht vor der Kadenz Bm7♭5–E7–Am, die zur Molltonika zurückführt."
+            "C7 führt mit E–F und B–A zum F-Dur-Dreiklang auf der VI. Stufe von a-Moll (V7/VI–VI). Der anschließende d-Moll-Dreiklang steht vor der Kadenz Bm7♭5–E7–Am, die zur Molltonika zurückführt."
           ]
         }
       ],
@@ -2297,7 +2297,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Die Reihenfolge der Grundtöne A–E–F–D entspricht den Stufen 1–5–♭6–4. Die Mollterz G von Em führt hier abwärts zum F der sechsten Stufe."
+            "Die Reihenfolge der Grundtöne A–E–F–D entspricht den Stufen 1–5–6–4. Die Mollterz G von Em führt hier abwärts zum F der sechsten Stufe."
           ]
         }
       ],
@@ -3053,7 +3053,7 @@
         {
           "title": "Die Schlussarten",
           "paragraphs": [
-            "Beim authentischen Schluss führt die Dominante zur Tonika (D–T), beim Plagalschluss die Subdominante (S–T). Ein Halbschluss endet auf der Dominante. Beim Trugschluss folgt auf V ein anderer Akkord als die Tonika, meist vi in Dur oder ♭VI in Moll.",
+            "Beim authentischen Schluss führt die Dominante zur Tonika (D–T), beim Plagalschluss die Subdominante (S–T). Ein Halbschluss endet auf der Dominante. Beim Trugschluss folgt auf V ein anderer Akkord als die Tonika, meist vi in Dur oder VI in Moll.",
             "Die vollständige Kadenz enthält hier alle drei Funktionen S–D–T. Da die Fachbegriffe je nach Lehrbuch variieren, geben Sie am besten an, auf welchem Akkord die Phrase endet und welche Funktionen ihn vorbereiten."
           ]
         },
@@ -3100,7 +3100,7 @@
           "title": "Dreiklänge einer Tonart",
           "paragraphs": [
             "Aus den Tönen von C-Dur entstehen drei Durdreiklänge (C, F, G), drei Molldreiklänge (Dm, Em, Am) und ein verminderter Dreiklang (Bdim). Alle sieben sind leitereigen.",
-            "In natürlichem a-Moll stehen C, F und G auf ♭III, ♭VI und ♭VII. Die Vorzeichen beziehen sich auf die entsprechenden Stufen von A-Dur. Alle drei Akkorde gehören bereits zu natürlichem a-Moll."
+            "Im natürlichen a-Moll stehen die Durdreiklänge C, F und G auf den Stufen III, VI und VII. Ihre Grundtöne gehören zur natürlichen Molltonleiter. Daher steht vor den Stufenziffern kein Vorzeichen."
           ]
         },
         {
@@ -3152,15 +3152,15 @@
         {
           "title": "Ein Ton verändert die Dominante",
           "paragraphs": [
-            "In natürlichem a-Moll ist G die 7. Stufe. In harmonischem a-Moll liegt Gis einen Halbton unter A und wirkt als Leitton. Zwischen F und Gis (♭6–7) liegt eine übermäßige Sekunde.",
+            "In natürlichem a-Moll ist G die 7. Stufe. In harmonischem a-Moll liegt Gis einen Halbton unter A und wirkt als Leitton. Zwischen F und Gis (6–♯7) liegt eine übermäßige Sekunde.",
             "Aus E–G–H (Em) wird E–Gis–H (E). Mit dem zusätzlichen D entsteht E7. Die Tonika bleibt Am."
           ]
         },
         {
           "title": "Zwei Stimmen in E7–Am",
           "paragraphs": [
-            "Der Dominantseptakkord V7 steht auf der 5. Stufe. In a-Moll entsprechen E–Gis–H–D den Stufen 5–7–2–4. Zum Durdreiklang kommt die kleine Septime über dem Grundton hinzu.",
-            "Gis steigt nach A (7–1), D fällt nach C (4–♭3). Spielen Sie diese beiden Linien zunächst allein. Prüfen Sie im vierstimmigen Satz, welche Akkordtöne vorkommen und welche verdoppelt sind."
+            "Der Dominantseptakkord V7 steht auf der 5. Stufe. In a-Moll entsprechen E–Gis–H–D den Stufen 5–♯7–2–4. Zum Durdreiklang kommt die kleine Septime über dem Grundton hinzu.",
+            "Gis steigt nach A (♯7–1), D fällt nach C (4–3). Spielen Sie diese beiden Linien zunächst allein. Prüfen Sie im vierstimmigen Satz, welche Akkordtöne vorkommen und welche verdoppelt sind."
           ]
         },
         {
@@ -3312,15 +3312,15 @@
         {
           "title": "Der Dominantseptakkord",
           "paragraphs": [
-            "In C-Dur besteht G7 aus Grundton G, Terz H, Quinte D und Septime F (5–7–2–4). In Moll erhöht man für diesen Akkord die 7. Stufe. Der Akkord besteht aus einem Durdreiklang mit kleiner Septime und hat hier Dominantfunktion.",
+            "In C-Dur besteht G7 aus Grundton G, Terz H, Quinte D und Septime F (5–7–2–4). In c-Moll erhöht man für diesen Akkord die 7. Stufe von B zu H (5–♯7–2–4). Der Akkord besteht aus einem Durdreiklang mit kleiner Septime und hat hier Dominantfunktion.",
             "Spielen Sie H und F allein. Von H aufwärts nach F ist es eine verminderte Quinte, von F aufwärts nach H eine übermäßige Quarte. Beide Intervalle umfassen einen Tritonus. In G7–C steigt H nach C und F fällt nach E."
           ]
         },
         {
           "title": "Auflösung und Trugschluss",
           "paragraphs": [
-            "Der Leitton steigt meist zur 1. Stufe, die Septime fällt zur 3. Stufe (♭3 in Moll). Löst sich bei einem vollständigen V7 der Leitton aufwärts auf, folgt im klassischen vierstimmigen Satz meist eine Tonika mit dreifachem Grundton ohne Quinte. Lässt man bei V7 die Quinte weg und verdoppelt den Grundton, ist eine vollständige Tonika möglich.",
-            "Bei V7–vi in Dur oder V7–♭VI in Moll lösen sich Leitton und Septime wie gewohnt auf. Der Bass steigt zur 6. Stufe. Im vierstimmigen Satz verdoppelt man meist die Terz des Zielakkords. Nach diesem Trugschluss kann die Phrase weitergehen."
+            "Der Leitton steigt meist zur 1. Stufe, die Septime fällt zur 3. Stufe. Löst sich bei einem vollständigen V7 der Leitton aufwärts auf, folgt im klassischen vierstimmigen Satz meist eine Tonika mit dreifachem Grundton ohne Quinte. Lässt man bei V7 die Quinte weg und verdoppelt den Grundton, ist eine vollständige Tonika möglich.",
+            "Bei V7–vi in Dur oder V7–VI in Moll lösen sich Leitton und Septime wie gewohnt auf. Der Bass steigt zur 6. Stufe. Im vierstimmigen Satz verdoppelt man meist die Terz des Zielakkords. Nach diesem Trugschluss kann die Phrase weitergehen."
           ]
         },
         {
@@ -3367,7 +3367,7 @@
           "title": "Zwei Septakkorde auf der 2. Stufe",
           "paragraphs": [
             "In C-Dur ist Dm7 ein Molldreiklang mit kleiner Septime. Die Töne D–F–A–C entsprechen den Stufen 2–4–6–1. Das Stufensymbol lautet ii7.",
-            "In c-Moll tritt As an die Stelle von A. So entsteht der halbverminderte Septakkord Dm7♭5 (iiø7) mit den Stufen 2–4–♭6–1. Er kommt in natürlichem und harmonischem Moll sowie in harmonischem Dur vor. Beide Akkorde können G7 vorbereiten."
+            "In c-Moll ist As die 6. Stufe. Die Töne D–F–As–C (2–4–6–1) bilden den halbverminderten Septakkord Dm7♭5 (iiø7). Er kommt im natürlichen und im harmonischen Moll vor. In harmonischem C-Dur entspricht derselbe Akkord den Stufen 2–4–♭6–1. Sowohl Dm7 als auch Dm7♭5 können G7 vorbereiten."
           ]
         },
         {
@@ -3428,7 +3428,7 @@
           "title": "Auflösung des Leittonseptakkords",
           "paragraphs": [
             "In Bm7♭5–C steigt der Bass von H nach C und A fällt nach G. D und F erreichen das E in Gegenbewegung. Diese Verdopplung der Tonikaterz hilft, Quintparallelen zu vermeiden. In Bdim7–Cm gehen D und F nach Es, während As nach G fällt.",
-            "In a-Moll haben G♯dim7 und E7 die Töne Gis, H und D gemeinsam (7, 2, 4). F fällt nach E. Bleibt Gis im Bass, entsteht E7/G♯. Spielt die rechte Hand das Gis, kann der Bass zum E wechseln. Die dritte Übung zeigt beide Varianten."
+            "In a-Moll haben G♯dim7 und E7 die Töne Gis, H und D gemeinsam (♯7, 2, 4). F fällt nach E. Bleibt Gis im Bass, entsteht E7/G♯. Spielt die rechte Hand das Gis, kann der Bass zum E wechseln. Die dritte Übung zeigt beide Varianten."
           ]
         },
         {
@@ -3535,7 +3535,7 @@
           "title": "Schrittweise abwärts",
           "paragraphs": [
             "Der zweite Akkord in I–V–vi und I–V6–vi enthält jeweils G, H und D. Legen Sie die Terz der Dominante in den Bass, wird aus C–G–A die Linie C–H–A.",
-            "In a-Moll passen Em/G (v6) und C/E (♭III6) zur Basslinie A–G–F–E–D (1–♭7–♭6–5–4). Spielen Sie E/G♯ (V6) statt Em/G, entsteht zwischen Gis und F eine übermäßige Sekunde."
+            "In a-Moll passen Em/G (v6) und C/E (III6) zur Basslinie A–G–F–E–D (1–7–6–5–4). Spielen Sie E/G♯ (V6) statt Em/G, entsteht zwischen Gis und F eine übermäßige Sekunde."
           ]
         },
         {
@@ -4051,7 +4051,7 @@
         {
           "title": "Wie sich das neue Tongeschlecht festigt",
           "paragraphs": [
-            "Erniedrigen Sie im C-Dur-Dreiklang das E zum Es. Es entsteht Cm. Spielen Sie weiter A♭–Fm–G7–Cm. G7 ist derselbe Dominantseptakkord wie in C-Dur. Achten Sie in A♭ und Fm auf die erniedrigte VI. Stufe As.",
+            "Erniedrigen Sie im C-Dur-Dreiklang das E zum Es. Es entsteht Cm. Spielen Sie weiter A♭–Fm–G7–Cm. G7 ist derselbe Dominantseptakkord wie in C-Dur. Achten Sie in A♭ und Fm auf das As. Es ist die VI. Stufe von c-Moll. In C-Dur war die VI. Stufe A.",
             "Erhöhen Sie für den Rückweg nach Dur die Terz der Molltonika. Spielen Sie dann IV und ii7 in Dur. Beide Akkorde enthalten die VI. Stufe der Durtonleiter."
           ]
         },

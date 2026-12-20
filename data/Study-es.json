@@ -69,7 +69,7 @@
         "En do mayor, las tríadas principales son C (I), F (IV) y G (V). En C–F–G–C se oye el recorrido T–S–D–T. La subdominante (S) prepara la dominante (D), que tiende a resolver en la tónica (T).",
         "La tríada del segundo grado suele cumplir la función de subdominante y la tríada disminuida sobre la sensible, la de dominante. La función de las tríadas del tercer y del sexto grado depende especialmente del contexto. Compartir notas no basta para que dos acordes sean intercambiables.",
         "Las cifras del 1 al 7 designan grados de la escala. Los números romanos indican los acordes construidos sobre esos grados. Las mayúsculas indican tríadas mayores (I, IV, V) y las minúsculas, menores (i, ii, iv). El signo ° indica una tríada disminuida (ii°). El 7 de V7 indica que al acorde de dominante se le añade una séptima menor.",
-        "Al anteponer ♭ o ♯ a un grado o al número romano de un acorde, tomamos como referencia la escala mayor de la misma tónica. En do menor, ♭3 es mi♭ y ♭VI es la tríada de la♭ mayor. Ambas notas, mi♭ y la♭, pertenecen a la escala de do menor natural."
+        "Tomamos como referencia la escala natural de la tonalidad en la que estamos. Ante una cifra, ♭ indica que el grado baja un semitono y ♯ que sube un semitono. En do menor, mi♭ es el grado 3 y la♭ es el grado 6. La tríada de la♭ mayor se cifra VI."
       ]
     },
     {
@@ -260,7 +260,7 @@
           "title": "Sonoridad y aplicación práctica en el modo menor",
           "paragraphs": [
             "En i–iv–V–i, la tónica (T) y la subdominante (S) son menores. La dominante (D) es mayor porque el séptimo grado de la escala menor natural se eleva un semitono. En do menor, el si♭ pasa a ser si natural, la sensible.",
-            "En Cm–Fm–G–Cm, la sensible asciende un semitono hasta la tónica (7→1). Al sustituir G por Gm, el si♭ asciende un tono entero (♭7→1). Compare los dos finales de frase y elija cuál usaría para cerrar la melodía de una canción."
+            "En Cm–Fm–G–Cm, la sensible (si natural) asciende un semitono hasta la tónica (♯7→1). Al sustituir G por Gm, el si♭ asciende un tono entero (7→1). Compare los dos finales de frase y elija cuál usaría para cerrar la melodía de una canción."
           ]
         }
       ],
@@ -319,12 +319,12 @@
         {
           "title": "Sonoridad y aplicación práctica en el modo menor",
           "paragraphs": [
-            "En Cm–A♭–Fm, los dos primeros acordes comparten do y mi♭ (1 y ♭3), y los dos últimos, do y la♭ (1 y ♭6). El símbolo ♭VI toma como referencia do mayor. La nota la♭ ya pertenece a la escala de do menor natural.",
-            "Compare Cm–Fm–G–Cm con Cm–A♭–Fm–G–Cm. En este ejemplo, ♭VI prolonga la función de tónica antes de iv. La subdominante menor prepara la dominante mayor (V), que resuelve en i. Escuche cuánto se retrasa la cadencia si conserva la misma duración para cada acorde."
+            "En Cm–A♭–Fm, los dos primeros acordes comparten do y mi♭ (grados 1 y 3), y los dos últimos, do y la♭ (grados 1 y 6). La♭ es el sexto grado de do menor natural, por lo que la tríada de la♭ mayor se cifra VI.",
+            "Compare Cm–Fm–G–Cm con Cm–A♭–Fm–G–Cm. En este ejemplo, VI prolonga la función de tónica antes de iv. La subdominante menor prepara la dominante mayor (V), que resuelve en i. Escuche cuánto se retrasa la cadencia si conserva la misma duración para cada acorde."
           ]
         }
       ],
-      "discuss": "En do menor, toque i–♭VI–iv. ¿Qué dos notas de la tríada de tónica permanecen en el segundo acorde? Mantenga pulsadas esas teclas al cambiar de acorde. ¿Qué dos notas puede mantener en el enlace siguiente?"
+      "discuss": "En do menor, toque i–VI–iv. ¿Qué dos notas de la tríada de tónica permanecen en el segundo acorde? Mantenga pulsadas esas teclas al cambiar de acorde. ¿Qué dos notas puede mantener en el enlace siguiente?"
     },
     "201": {
       "sections": [
@@ -364,7 +364,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "La primera vez, el bajo sube de mi a fa. La sensible resuelve en la, tercera de ♭VI. Esta nota se duplica en otra voz. La segunda vez, ese mismo la es la fundamental de i."
+            "La primera vez, el bajo sube de mi a fa. La sensible resuelve en la, tercera del acorde de fa mayor (VI). Esta nota se duplica en otra voz. La segunda vez, ese mismo la es la fundamental de i."
           ]
         }
       ],
@@ -430,7 +430,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "El sol natural es la fundamental de ♭VII. Al final, el sol♯ de la dominante conduce a la y confirma la tonalidad menor."
+            "En el tercer compás, el sol natural es la fundamental de G (VII). Al final, el sol♯ de la dominante conduce a la y confirma la tonalidad menor."
           ]
         }
       ],
@@ -1508,7 +1508,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "E♭7 prepara la llegada a la♭ mayor. La tríada disminuida sobre re, con fa en el bajo, vuelve a orientar la frase hacia G7 y do menor."
+            "En do menor, la tríada de la♭ mayor se forma sobre el sexto grado (VI). E♭7 es su dominante secundaria (V7/VI). La tríada disminuida sobre re, con fa en el bajo, vuelve a orientar la frase hacia G7 y do menor."
           ]
         }
       ],
@@ -3056,7 +3056,7 @@
         {
           "title": "Cómo reconocer el tipo de cadencia",
           "paragraphs": [
-            "En la cadencia auténtica, la dominante conduce a la tónica (D–T). En la plagal, lo hace la subdominante (S–T). La semicadencia termina en la dominante. En la cadencia rota, V conduce a otro acorde, por lo general vi en mayor o ♭VI en menor.",
+            "En la cadencia auténtica, la dominante conduce a la tónica (D–T). En la plagal, lo hace la subdominante (S–T). La semicadencia termina en la dominante. En la cadencia rota, V conduce a otro acorde, por lo general vi en mayor o VI en menor.",
             "En la cadencia compuesta de este ejemplo intervienen las tres funciones S–D–T. Para describir el final, indique en qué acorde termina la frase y qué funciones lo preparan."
           ]
         },
@@ -3103,7 +3103,7 @@
           "title": "Tríadas de una misma tonalidad",
           "paragraphs": [
             "Con las notas de do mayor se forman tres tríadas mayores (C, F, G), tres menores (Dm, Em, Am) y una disminuida (Bdim). Las siete son diatónicas.",
-            "En la tonalidad de la menor, los acordes C, F y G se cifran ♭III, ♭VI y ♭VII. Los bemoles indican que sus fundamentales están un semitono por debajo de los grados correspondientes de la mayor. Los tres acordes pertenecen a la escala menor natural."
+            "En la menor natural, las tríadas mayores C, F y G se forman sobre do, fa y sol. Son los grados tercero, sexto y séptimo de la escala, por lo que los acordes se cifran III, VI y VII."
           ]
         },
         {
@@ -3155,15 +3155,15 @@
         {
           "title": "Una nota cambia la dominante",
           "paragraphs": [
-            "En la escala de la menor natural, el séptimo grado es sol. En la menor armónica, el sol♯ está a un semitono de la tónica y actúa como sensible. De fa a sol♯ (♭6–7) hay una segunda aumentada.",
+            "En la escala de la menor natural, el séptimo grado es sol. En la menor armónica, el sol♯ está a un semitono de la tónica y actúa como sensible. De fa a sol♯ (6–♯7) hay una segunda aumentada.",
             "Así, mi–sol–si (Em) pasa a ser mi–sol♯–si (E). Al añadir re se obtiene E7. La tónica sigue siendo Am."
           ]
         },
         {
           "title": "Dos voces en E7–Am",
           "paragraphs": [
-            "La séptima de dominante (V7) se forma sobre el quinto grado. En la menor, mi–sol♯–si–re corresponde a 5–7–2–4. A la tríada mayor se añade una séptima menor sobre la fundamental.",
-            "El sol♯ sube a la (7–1) y el re baja a do (4–♭3). Toque esas dos líneas antes de añadir las demás notas. A cuatro voces, compruebe qué notas del acorde aparecen y cuáles se duplican."
+            "La séptima de dominante (V7) se forma sobre el quinto grado. En la menor, mi–sol♯–si–re corresponde a 5–♯7–2–4. A la tríada mayor se añade una séptima menor sobre la fundamental.",
+            "El sol♯ sube a la (♯7–1) y el re baja a do (4–3). Toque esas dos líneas antes de añadir las demás notas. A cuatro voces, compruebe qué notas del acorde aparecen y cuáles se duplican."
           ]
         },
         {
@@ -3322,8 +3322,8 @@
         {
           "title": "Resolver V7 o prolongar la frase",
           "paragraphs": [
-            "La sensible suele subir a 1 y la séptima bajar a 3 (♭3 en menor). En la escritura clásica a cuatro voces, si V7 está completo y la sensible sube, la tónica suele quedar sin quinta y con la fundamental triplicada. Omitir la quinta de V7 y duplicar su fundamental permite llegar a una tónica completa.",
-            "En V7–vi en mayor o V7–♭VI en menor, la sensible y la séptima resuelven como de costumbre. El bajo sube al sexto grado de la escala mayor (5–6) o de la menor natural (5–♭6). A cuatro voces se suele duplicar la tercera del nuevo acorde. Esta resolución deja abierta la frase."
+            "La sensible suele subir a la tónica (grado 1) y la séptima del acorde suele bajar al grado 3. En la escritura clásica a cuatro voces, si V7 está completo y la sensible sube, la tónica suele quedar sin quinta y con la fundamental triplicada. Omitir la quinta de V7 y duplicar su fundamental permite llegar a una tónica completa.",
+            "En la cadencia rota, V7 resuelve en vi en modo mayor y en VI en modo menor. La sensible y la séptima resuelven como de costumbre. El bajo pasa del quinto al sexto grado (5–6), un tono en mayor y un semitono en menor. A cuatro voces se suele duplicar la tercera del nuevo acorde. Esta resolución deja abierta la frase."
           ]
         },
         {
@@ -3370,7 +3370,7 @@
           "title": "Dos acordes de séptima sobre el segundo grado",
           "paragraphs": [
             "En do mayor, Dm7 es un acorde menor con séptima menor. Sus notas re–fa–la–do corresponden a 2–4–6–1. Se cifra ii7.",
-            "En do menor, el la♭ sustituye al la. Se obtiene el acorde semidisminuido Dm7♭5 (iiø7), formado por 2–4–♭6–1. Aparece en las escalas menor natural, menor armónica y mayor armónica. Tanto Dm7 como Dm7♭5 pueden preparar G7."
+            "En do menor, el sexto grado es la♭. El acorde semidisminuido Dm7♭5 (iiø7) se forma con los grados 2–4–6–1 de la escala menor natural o armónica. En la escala de do mayor armónica, las mismas notas corresponden a 2–4–♭6–1. Tanto Dm7 como Dm7♭5 pueden preparar G7."
           ]
         },
         {
@@ -3431,7 +3431,7 @@
           "title": "Resolución de la séptima de sensible",
           "paragraphs": [
             "En Bm7♭5–C, el bajo sube de si a do y el la baja a sol. El re sube a mi y el fa baja a mi, en otra octava. Duplicar así la tercera de la tónica ayuda a evitar quintas paralelas. En Bdim7–Cm, re y fa van a mi♭ mientras la♭ baja a sol.",
-            "En la menor, G♯dim7 y E7 comparten sol♯, si y re (7, 2, 4). El fa baja a mi. Si el sol♯ permanece en el bajo, se obtiene E7/G♯. Si lo toca la mano derecha, el bajo puede ir a mi. El tercer ejercicio presenta ambas versiones."
+            "En la menor, G♯dim7 y E7 comparten sol♯, si y re (♯7, 2 y 4). El fa baja a mi. Si el sol♯ permanece en el bajo, se obtiene E7/G♯. Si lo toca la mano derecha, el bajo puede ir a mi. El tercer ejercicio presenta ambas versiones."
           ]
         },
         {
@@ -3538,7 +3538,7 @@
           "title": "Un descenso por grados conjuntos",
           "paragraphs": [
             "El segundo acorde de I–V–vi y de I–V6–vi contiene sol, si y re. Al llevar la tercera de la dominante al bajo, do–sol–la se convierte en do–si–la.",
-            "En la menor, Em/G (v6) y C/E (♭III6) encajan en el descenso la–sol–fa–mi–re (1–♭7–♭6–5–4). Si sustituye Em/G por E/G♯ (V6), entre sol♯ y fa aparece una segunda aumentada."
+            "En la menor, Em/G (v6) y C/E (III6) encajan en el descenso la–sol–fa–mi–re (1–7–6–5–4). Si sustituye Em/G por E/G♯ (V6), entre sol♯ y fa aparece una segunda aumentada."
           ]
         },
         {
@@ -4054,7 +4054,7 @@
         {
           "title": "Cómo afianzar el nuevo modo",
           "paragraphs": [
-            "Baje mi a mi♭ en la tríada de do mayor para obtener Cm. Continúe con A♭–Fm–G7–Cm. G7 es la misma séptima de dominante que en do mayor. Escuche el sexto grado rebajado, la♭, en A♭ y Fm.",
+            "Baje mi a mi♭ en la tríada de do mayor para obtener Cm. Continúe con A♭–Fm–G7–Cm. G7 es la misma séptima de dominante que en do mayor. Escuche en A♭ y Fm el la♭, sexto grado de do menor.",
             "Para volver al mayor, eleve la tercera de la tríada de tónica menor. Toque después IV y ii7 del modo mayor. Ambos contienen el sexto grado de la escala mayor."
           ]
         },

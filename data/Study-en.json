@@ -69,7 +69,7 @@
       "paragraphs": [
         "In C major the primary triads are C, F and G (I, IV and V). In C–F–G–C the tonic (T) establishes the key, the subdominant (S) prepares the dominant (D), and the dominant leads back to the tonic. The functional pattern is T–S–D–T.",
         "Replace F with Dm. Both IV and ii can prepare V, so both can serve a predominant function. In the T–S–D system they belong to the subdominant group. The leading-tone triad (vii°) often has dominant function. To decide what iii or vi does, listen to what precedes and follows it.",
-        "Numbers from 1 to 7 label scale degrees. The reference is the major scale on the same tonic. A ♭ lowers a degree by a semitone and a ♯ raises it. In C minor, ♭3 means E♭.",
+        "Numbers from 1 to 7 label scale degrees. Count from the tonic using the major scale in a major key and the natural minor scale in a minor key. A ♭ lowers a degree by a semitone and a ♯ raises it. In C minor, E♭ is 3, A♭ is 6 and B♭ is 7. B natural is the leading tone, ♯7.",
         "Roman numerals label chords. A major triad takes an uppercase numeral (I), a minor triad a lowercase one (ii). The ° in vii° marks a diminished triad. A 7 after a numeral indicates a seventh chord. In C major, V7 is G7."
       ]
     },
@@ -262,7 +262,7 @@
           "title": "Two ways to end a phrase in minor",
           "paragraphs": [
             "In i–iv–V–i the tonic and subdominant triads are minor. Raising the seventh degree of natural minor creates a leading tone and gives V a major third. In C minor, B♭ becomes B natural, so G–B♭–D becomes G–B–D.",
-            "Over G–Cm the inner voice rises by semitone, B–C (7→1). Over Gm–Cm it rises a whole step, B♭–C (♭7→1). Keep G on top to hear the difference underneath."
+            "Over G–Cm the inner voice rises by a semitone, B–C (♯7→1). Over Gm–Cm it rises a whole step, B♭–C (7→1). Keep G on top to hear the difference underneath."
           ]
         }
       ],
@@ -321,8 +321,8 @@
         {
           "title": "Extending a phrase in minor",
           "paragraphs": [
-            "In C minor, Cm and A♭ share C and E♭ (1 and ♭3). A♭ and Fm share C and A♭ (1 and ♭6). The flat in ♭VI refers to A in the parallel major. A♭ already belongs to C natural minor.",
-            "Play i–iv–V–i, then i–♭VI–iv–V–i, with the same number of beats per chord. Here ♭VI prolongs the opening tonic harmony. The minor subdominant prepares the major dominant, which leads back to i."
+            "In C minor, Cm and A♭ share C and E♭ (1 and 3). A♭ and Fm share C and A♭ (1 and 6). A♭ is the sixth degree of C natural minor, so the A♭ major triad is VI.",
+            "Play i–iv–V–i, then i–VI–iv–V–i, with the same number of beats per chord. Here VI prolongs the opening tonic harmony. The minor subdominant prepares the major dominant, which leads back to i."
           ]
         }
       ],
@@ -344,7 +344,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "Both phrases open with i and ♭VI. The first ends on the major dominant. In the second, the leading tone climbs to the tonic in the top voice as the bass moves from 5 to 1."
+            "Both phrases open with i and VI. The first ends on the major dominant. In the second, the leading tone climbs to the tonic in the top voice as the bass moves from 5 to 1."
           ]
         }
       ],
@@ -366,7 +366,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The leading tone rises to 1 while the seventh of V7 falls to ♭3. Both notes belong to ♭VI as well as i. When the bass goes to ♭6, two voices land on the third of ♭VI."
+            "The leading tone rises to 1 while the seventh of V7 falls to 3. Both notes belong to VI as well as i. When the bass goes to 6, two voices land on the third of VI."
           ]
         }
       ],
@@ -410,7 +410,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The bass takes one unusual step on its way from ♭III to i. From ♭VI up to ii° it spans an augmented fourth, F to B in A minor. V then brings in the leading tone."
+            "The bass takes one unusual step on its way from III to i. From VI up to ii° it spans an augmented fourth, F to B in A minor. V then brings in the leading tone."
           ]
         }
       ],
@@ -432,7 +432,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The first part of the circle uses ♭7, the root of ♭VII. At the end, 7 appears as the third of V. In A minor you hear G natural first, then G♯ just before Am."
+            "The first part of the circle uses 7, the root of VII. At the end, ♯7 appears as the third of V. In A minor you hear G natural first, then G♯ just before Am."
           ]
         }
       ],
@@ -454,7 +454,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The minor v contains ♭7. The loop can therefore run on the notes of natural minor throughout. At the repeat, iv and i share the tonic note."
+            "The minor v contains 7. The loop can therefore run on the notes of natural minor throughout. At the repeat, iv and i share the tonic note."
           ]
         }
       ],
@@ -476,7 +476,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The tonic chord appears third. Its root has already sounded as the third of ♭VI and the fifth of iv, so that one note can run through the first three chords."
+            "The tonic chord appears third. Its root has already sounded as the third of VI and the fifth of iv, so that one note can run through the first three chords."
           ]
         }
       ],
@@ -509,7 +509,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The move to ♭VI keeps the root and third of i in place. The next chord, iv, shares two notes with ♭VI. The bass can travel quite far while the upper parts barely move."
+            "The move to VI keeps the root and third of i in place. The next chord, iv, shares two notes with VI. The bass can travel quite far while the upper parts barely move."
           ]
         }
       ],
@@ -586,7 +586,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The major IV gives away the Dorian sixth. In A Dorian the F♯ in D major rises to G, the root of ♭VII. The tonic chord is still minor."
+            "The major IV contains the raised sixth (♯6). In A Dorian the F♯ in D major rises to G, the root of VII. The tonic chord is still minor."
           ]
         }
       ],
@@ -597,7 +597,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In Dorian, 6 is the fifth of ii and the third of IV. In A Dorian the same F♯ sounds in both Bm and D. Lower it and both chords change quality."
+            "The Dorian sixth (♯6 relative to natural minor) is the fifth of ii and the third of IV. In A Dorian the same F♯ sounds in both Bm and D. Lower it and both chords change quality."
           ]
         }
       ],
@@ -630,7 +630,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "After iiø7–V7 the bass rises by a semitone to ♭6. The top voice also rises by a semitone, landing on 1. The second V7 finally brings those two voices to the same scale degree."
+            "After iiø7–V7 the bass rises by a semitone to 6. The top voice also rises by a semitone, landing on 1. The second V7 finally brings those two voices to the same scale degree."
           ]
         }
       ],
@@ -652,7 +652,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The bass descends 1–♭7–♭6–5. The top voice takes a different route at the cadence, moving down from 1 to the leading tone and back up to 1."
+            "The bass descends 1–7–6–5. The top voice takes a different route at the cadence, moving down from 1 to the leading tone and back up to 1."
           ]
         }
       ],
@@ -711,7 +711,7 @@
           ]
         }
       ],
-      "discuss": "Sing 1–7–1 and ♭6–5–5 in turn over the last three chords. Which line comes to rest first?"
+      "discuss": "Sing 1–♯7–1 and 6–5–5 in turn over the last three chords. Which line comes to rest first?"
     },
     "802": {
       "sections": [
@@ -773,7 +773,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The diminished fifth of iiø7 becomes the root of ♭VImaj7. In A minor, F moves from the top of Bm7♭5 to the bass of Fmaj7."
+            "The diminished fifth of iiø7 becomes the root of VImaj7. In A minor, F moves from the top of Bm7♭5 to the bass of Fmaj7."
           ]
         }
       ],
@@ -828,7 +828,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "While the bass climbs 1–2–♭3, the leading tone resolves upward in an inner voice. The top voice moves 5–♭6–5 in contrary motion to that inner part."
+            "While the bass climbs 1–2–3, the leading tone resolves upward in an inner voice. The top voice moves 5–6–5 in contrary motion to that inner part."
           ]
         }
       ],
@@ -872,11 +872,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "♭VI and ii°6 share scale degree ♭6. In A minor, F remains in the same inner voice over F major and Bdim/D, then falls to E as the bass reaches the cadential six-four."
+            "VI and ii°6 share scale degree 6. In A minor, F remains in the same inner voice over F major and Bdim/D, then falls to E as the bass reaches the cadential six-four."
           ]
         }
       ],
-      "discuss": "Play ♭VI–ii°6–K64. Can you hear the two outer parts meet on D two octaves apart in the middle chord?"
+      "discuss": "Play VI–ii°6–K64. Can you hear the two outer parts meet on D two octaves apart in the middle chord?"
     },
     "1003": {
       "sections": [
@@ -916,7 +916,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "Over a stationary bass, all three upper voices move down from iv to V42. The bass then falls to ♭3 as the leading tone in an inner voice rises to 1."
+            "Over a stationary bass, all three upper voices move down from iv to V42. The bass then falls to 3 as the leading tone in an inner voice rises to 1."
           ]
         }
       ],
@@ -938,7 +938,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The bass descends ♭3–2–1 while a right-hand voice climbs the same three notes in reverse. The fifth of i stays in place and becomes the root of V64."
+            "The bass descends 3–2–1 while a right-hand voice climbs the same three notes in reverse. The fifth of i stays in place and becomes the root of V64."
           ]
         }
       ],
@@ -982,7 +982,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The first cadence breaks off at ♭VI. On the way back to K64 the supertonic chord gains a seventh, scale degree 1, but its bass stays on 4."
+            "The first cadence breaks off at VI. On the way back to K64 the supertonic chord gains a seventh, scale degree 1, but its bass stays on 4."
           ]
         }
       ],
@@ -1026,7 +1026,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The third of v gives the bass ♭7. In A minor that lets it descend A–G–F. With V6 the middle note would be G♯, an augmented second above F."
+            "The third of v gives the bass 7. In A minor that lets it descend A–G–F. With V6 the middle note would be G♯, an augmented second above F."
           ]
         }
       ],
@@ -1070,7 +1070,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The leading tone still rises by a semitone to 1. In minor the third of i is lower, so the bass now rises a whole step from ♭3 to 4, just as it does from 4 to 5."
+            "The leading tone still rises by a semitone to 1. In minor the third of i is lower, so the bass now rises a whole step from 3 to 4, just as it does from 4 to 5."
           ]
         }
       ],
@@ -1136,7 +1136,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "On the second pass the first inversion of v gives the bass a stepwise descent. Then the bass holds ♭6 while the upper voices change from ♭VI to iv."
+            "On the second pass the first inversion of v gives the bass a stepwise descent. Then the bass holds 6 while the upper voices change from VI to iv."
           ]
         }
       ],
@@ -1202,7 +1202,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The first phrase holds 1 in the bass. The second repeats the four-note pattern 1–5–♭7–1. Its second pass starts under V7, so the very same bass notes meet different chords."
+            "The first phrase holds 1 in the bass. The second repeats the four-note pattern 1–5–7–1. Its second pass starts under V7, so the very same bass notes meet different chords."
           ]
         }
       ],
@@ -1283,7 +1283,7 @@
           ]
         }
       ],
-      "discuss": "Play i–♭VI–iv–V7, then add the two sevenths as written. Which notes can now carry over?"
+      "discuss": "Play i–VI–iv–V7, then add the two sevenths as written. Which notes can now carry over?"
     },
     "1204": {
       "sections": [
@@ -1455,7 +1455,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor, G already belongs to the scale. E♭7 gives it a new role as the leading tone to A♭. The added D♭, the seventh of E♭7, falls to C."
+            "In C minor, G already belongs to the scale. E♭7 (V7/VI) gives it a new role as the leading tone to A♭ (VI). The added D♭, the seventh of E♭7, falls to C."
           ]
         }
       ],
@@ -1510,7 +1510,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor, E♭7 points to A♭, then Ddim/F prepares G7. The two dominants have different leading tones, G for A♭ and B natural for C."
+            "In C minor, E♭7 points to A♭ (V7/VI–VI), then Ddim/F prepares G7. The two dominants have different leading tones, G for A♭ and B natural for C."
           ]
         }
       ],
@@ -1565,7 +1565,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "F major is IV in C major and ♭VI in A minor. G♯ in E7 leads to A, and the second cadence starts on Dm, the subdominant of the new key."
+            "F major is IV in C major and VI in A minor. G♯ in E7 leads to A, and the second cadence starts on Dm, the subdominant of the new key."
           ]
         }
       ],
@@ -1598,7 +1598,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "A♭ major is ♭VI in C minor and ♭III in F minor. The D♭ in Gm7♭5 belongs to the new minor scale, and E natural in C7 leads to F."
+            "A♭ major is VI in C minor and III in F minor. The D♭ in Gm7♭5 belongs to the new minor scale, and E natural in C7 leads to F."
           ]
         }
       ],
@@ -1642,7 +1642,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor the first B♭7–E♭ can still sound like a visit to ♭III. A♭–B♭7–E♭ repeats the arrival, this time with a full IV–V7–I cadence in the relative major."
+            "In C minor the first B♭7–E♭ (V7/III–III) can still sound like a brief tonicization of III. A♭–B♭7–E♭ repeats the arrival, this time with a full IV–V7–I cadence in the relative major."
           ]
         }
       ],
@@ -1983,7 +1983,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In A minor, F is ♭VI. In the middle section it becomes IV in C major. The return to A minor begins with a half-diminished seventh on B and leads to E7."
+            "In A minor, F is VI. In the middle section it becomes IV in C major. The return to A minor begins with a half-diminished seventh on B and leads to E7."
           ]
         }
       ],
@@ -2060,7 +2060,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In A minor, C7 adds B♭ to the harmony and points to F. The top note F can stay through Dm and Bm7♭5 before falling to E over E7."
+            "In A minor, C7 (V7/VI) adds B♭ to the harmony and points to F (VI). The top note F can stay through Dm and Bm7♭5 before falling to E over E7."
           ]
         }
       ],
@@ -2104,7 +2104,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The first eight bars use minor sevenths on i and iv. Bar 9 brings in ♭VI, then the bass descends by semitone to V7. The last V7 sets up another chorus."
+            "The first eight bars use minor sevenths on i and iv. Bar 9 brings in VI, then the bass descends by semitone to V7. The last V7 sets up another chorus."
           ]
         }
       ],
@@ -2302,7 +2302,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The third of v is ♭7, a whole step below the tonic. On the way from v to ♭VI, the bass rises by semitone while the notes above it move down."
+            "The third of v is 7, a whole step below the tonic. On the way from v to VI, the bass rises by semitone while the notes above it move down."
           ]
         }
       ],
@@ -2324,7 +2324,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The first three chords can use natural minor throughout. In the last chord, 7 replaces ♭7. The leading tone sits in the lowest right-hand voice, ready to rise to 1 on the repeat."
+            "The first three chords can use natural minor throughout. In the last chord, ♯7 replaces 7. The leading tone sits in the lowest right-hand voice, ready to rise to 1 on the repeat."
           ]
         }
       ],
@@ -2346,7 +2346,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The bass climbs 4–5–♭6, then moves to 1. In A minor, A can stay in the melody over F and Am, first as the third of F and then as the tonic."
+            "The bass climbs 4–5–6, then moves to 1. In A minor, A can stay in the melody over F and Am, first as the third of F and then as the tonic."
           ]
         }
       ],
@@ -2401,7 +2401,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The second four bars begin on ♭VI. That chord shares two notes with i and two with iv, so the upper voices can move by step while the bass gives the phrase a new start."
+            "The second four bars begin on VI. That chord shares two notes with i and two with iv, so the upper voices can move by step while the bass gives the phrase a new start."
           ]
         }
       ],
@@ -2493,7 +2493,7 @@
           ]
         }
       ],
-      "discuss": "What if your melody stopped on 7 in the first phrase and reached 1 in the second?"
+      "discuss": "What if your melody stopped on the leading tone (♯7) in the first phrase and reached 1 in the second?"
     },
     "10023": {
       "sections": [
@@ -2687,7 +2687,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The final v keeps ♭7 in the harmony. In A minor, G natural can rise a whole step to A on the repeat. Changing Em to E gives the same line a semitone ending."
+            "The final v keeps 7 in the harmony. In A minor, G natural can rise a whole step to A on the repeat. Changing Em to E gives the same line a semitone ending."
           ]
         }
       ],
@@ -2698,7 +2698,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The roots move down a whole step and back. In this voicing the top voice goes the other way, from 5 up to ♭7 and back to 5."
+            "The roots move down a whole step and back. In this voicing the top voice goes the other way, from 5 up to 7 and back to 5."
           ]
         }
       ],
@@ -3058,7 +3058,7 @@
         {
           "title": "Recognizing the ending",
           "paragraphs": [
-            "An authentic cadence moves from dominant to tonic (D–T). A plagal cadence moves from subdominant to tonic (S–T). A half cadence ends on V. In a deceptive resolution, V goes to a chord other than the expected tonic, most often vi in major or ♭VI in minor.",
+            "An authentic cadence moves from dominant to tonic (D–T). A plagal cadence moves from subdominant to tonic (S–T). A half cadence ends on V. In a deceptive resolution, V goes to a chord other than the expected tonic, most often vi in major or VI in minor.",
             "Here a full cadential progression uses all three functions, S–D–T. Terminology varies. To describe an ending clearly, name both the chord it lands on and the functions that lead to it."
           ]
         },
@@ -3105,7 +3105,7 @@
           "title": "Triads in a single key",
           "paragraphs": [
             "The C major scale supplies three major triads (C, F, G), three minor triads (Dm, Em, Am) and one diminished triad (Bdim). All seven are diatonic.",
-            "In A natural minor, C, F and G are ♭III, ♭VI and ♭VII. The flats refer to the corresponding degrees of A major. All three chords belong to A natural minor, so no borrowing is involved."
+            "In A natural minor, the major triads C, F and G stand on degrees 3, 6 and 7. We label them III, VI and VII. All three triads belong to the key."
           ]
         },
         {
@@ -3157,15 +3157,15 @@
         {
           "title": "One note changes the dominant",
           "paragraphs": [
-            "A natural minor has G as its seventh degree. In A harmonic minor, G♯ lies a half step below A and acts as a leading tone. From F to G♯ (♭6 to 7) the interval is an augmented second.",
+            "A natural minor has G as its seventh degree. In A harmonic minor, G♯ lies a half step below A and acts as a leading tone. From F to G♯ (6 to ♯7) the interval is an augmented second.",
             "The change turns E–G–B (Em) into E–G♯–B (E). Adding D gives E7. The tonic is still Am."
           ]
         },
         {
           "title": "Two voices in E7–Am",
           "paragraphs": [
-            "V7 is built on degree 5. In A minor, E–G♯–B–D gives degrees 5–7–2–4. The chord consists of a major triad with a minor seventh above the root.",
-            "G♯ rises to A (7–1) while D falls to C (4–♭3). Play those two lines alone before adding the other notes. In four parts, check which chord tones are present and which are doubled."
+            "V7 is built on degree 5. In A minor, E–G♯–B–D gives degrees 5–♯7–2–4. The chord consists of a major triad with a minor seventh above the root.",
+            "G♯ rises to A (♯7–1) while D falls to C (4–3). Play those two lines alone before adding the other notes. In four parts, check which chord tones are present and which are doubled."
           ]
         },
         {
@@ -3317,15 +3317,15 @@
         {
           "title": "Inside the dominant seventh",
           "paragraphs": [
-            "In C major, G7 contains G, B, D and F (5–7–2–4). These are the root, third, fifth and seventh of the chord. The major triad and minor seventh give G7 its chord quality. Its role in G7–C is dominant. In C minor, raising B♭ to B natural gives the same G7.",
+            "In C major, G7 contains G, B, D and F (5–7–2–4). These are the root, third, fifth and seventh of the chord. The major triad and minor seventh give G7 its chord quality. Its role in G7–C is dominant. In C minor, raising B♭ to B natural gives the same G7 (5–♯7–2–4).",
             "Play B and F alone. From B up to F is a diminished fifth. From F up to B is an augmented fourth. Both span a tritone. In G7–C, B rises to C while F falls to E."
           ]
         },
         {
           "title": "Resolving V7 or extending the phrase",
           "paragraphs": [
-            "The leading tone normally rises to 1 and the chordal seventh falls to 3 (♭3 in minor). In classical four-part writing, a complete root-position V7 with a rising leading tone often resolves to a tonic with a tripled root and no fifth. Omitting the fifth of V7 and doubling its root makes room for all three notes of the tonic triad.",
-            "In V7–vi in major or V7–♭VI in minor, the leading tone and chordal seventh resolve as usual. The bass rises from 5 to 6 in major or from 5 to ♭6 in minor. In classical four-part writing the third of the new triad is usually doubled. This deceptive motion leaves room for another cadence."
+            "The leading tone normally rises to 1 and the chordal seventh falls to scale degree 3. In classical four-part writing, a complete root-position V7 with a rising leading tone often resolves to a tonic with a tripled root and no fifth. Omitting the fifth of V7 and doubling its root makes room for all three notes of the tonic triad.",
+            "In V7–vi in major or V7–VI in minor, the leading tone and chordal seventh resolve as usual. The bass rises from 5 to 6 by a whole step in major and a half step in minor. In classical four-part writing the third of the new triad is usually doubled. This deceptive motion leaves room for another cadence."
           ]
         },
         {
@@ -3372,7 +3372,7 @@
           "title": "Two kinds of supertonic seventh",
           "paragraphs": [
             "In C major, Dm7 is a minor seventh chord. D–F–A–C corresponds to 2–4–6–1. Its Roman numeral is ii7.",
-            "In C minor, A♭ replaces A. The result is Dm7♭5 (iiø7), a half-diminished seventh chord, 2–4–♭6–1. It occurs in natural and harmonic minor and in harmonic major. Both forms can prepare G7."
+            "In C minor, A♭ replaces A. D–F–A♭–C (2–4–6–1) forms the half-diminished seventh chord Dm7♭5 (iiø7). It belongs to both natural and harmonic minor. In C harmonic major, the same notes are 2–4–♭6–1. Both Dm7 and Dm7♭5 can prepare G7."
           ]
         },
         {
@@ -3426,14 +3426,14 @@
           "title": "Half-diminished and fully diminished",
           "paragraphs": [
             "In C major, B–D–F–A (7–2–4–6) forms a half-diminished leading-tone seventh, viiø7. The same notes in A minor form iiø7, which typically prepares the dominant.",
-            "Harmonic major lowers 6. Harmonic minor raises ♭7 to 7. With C as tonic, both scales include B–D–F–A♭, a fully diminished seventh chord (vii°7). In this order each adjacent pair spans a minor third. That symmetry makes it possible to reinterpret the chord in several keys."
+            "Harmonic major lowers the sixth degree (6 to ♭6). Harmonic minor raises the seventh (7 to ♯7). With C as tonic, both scales include B–D–F–A♭, a fully diminished seventh chord (vii°7). In this order each adjacent pair spans a minor third. That symmetry makes it possible to reinterpret the chord in several keys."
           ]
         },
         {
           "title": "Resolving a leading-tone seventh",
           "paragraphs": [
             "In Bm7♭5–C the bass rises from B to C and A falls to G. D and F approach E from opposite directions. Doubling the third of the tonic this way helps avoid parallel fifths. In Bdim7–Cm, D and F move to E♭ while A♭ falls to G.",
-            "In A minor, G♯dim7 and E7 share G♯, B and D (7, 2, 4). F falls to E. Keeping G♯ in the bass gives E7/G♯. With G♯ in the right hand, the bass can move to E. Exercise 3 shows both versions."
+            "In A minor, G♯dim7 and E7 share G♯, B and D (♯7, 2, 4). F falls to E. Keeping G♯ in the bass gives E7/G♯. With G♯ in the right hand, the bass can move to E. Exercise 3 shows both versions."
           ]
         },
         {
@@ -3540,7 +3540,7 @@
           "title": "A smoother descent",
           "paragraphs": [
             "In C major the second chord of I–V–vi and I–V6–vi contains G, B and D. Put the third of the dominant triad in the bass and C–G–A becomes C–B–A.",
-            "In A minor, Em/G (v6) and C/E (♭III6) fit the descending line A–G–F–E–D (1–♭7–♭6–5–4). Change Em/G to E/G♯ (V6) and the bass descends an augmented second from G♯ to F."
+            "In A minor, Em/G (v6) and C/E (III6) fit the descending line A–G–F–E–D (1–7–6–5–4). Change Em/G to E/G♯ (V6) and the bass descends an augmented second from G♯ to F."
           ]
         },
         {
@@ -3722,7 +3722,7 @@
           "title": "Two voices that lead to the dominant",
           "paragraphs": [
             "In D7–G7, the third of D7 rises from F♯ to G (♯4→5) while its seventh falls from C to B (1→7). Play both lines together. B in G7 then resolves to C.",
-            "In A natural minor, Bm7♭5 (iiø7) contains B–D–F–A. To get B7 (DD7), raise D to D♯ (4→♯4) and F to F♯ (♭6→6). In B7–E7–Am, D♯ leads to E and G♯ to A."
+            "In A natural minor, Bm7♭5 (iiø7) contains B–D–F–A. To get B7 (DD7), raise D to D♯ (4→♯4) and F to F♯ (6→♯6). In B7–E7–Am, D♯ leads to E and G♯ to A."
           ]
         },
         {
@@ -4056,7 +4056,7 @@
         {
           "title": "Establishing the change",
           "paragraphs": [
-            "Lower E to E♭ in the C triad to make Cm. Continue with A♭–Fm–G7–Cm. G7 is the same dominant seventh as in C major. Listen for the lowered sixth degree, A♭, in A♭ and Fm.",
+            "Lower E to E♭ in the C triad to make Cm. Continue with A♭–Fm–G7–Cm. G7 is the same dominant seventh as in C major. Listen for A♭, the sixth degree of C minor, in both A♭ and Fm.",
             "To return to major, raise the third of the minor tonic triad. Then play IV and ii7 in major. Both contain the major scale’s sixth degree."
           ]
         },
