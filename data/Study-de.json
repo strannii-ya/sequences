@@ -257,7 +257,7 @@
           "title": "Der Leitton in Moll",
           "paragraphs": [
             "Im Notenbeispiel i–iv–V–i hören Sie Molltonika, Mollsubdominante, Durdominante und wieder Molltonika (t–s–D–t). In c-Moll ergibt das Cm–Fm–G–Cm. Für die Durdominante wird die 7. Stufe des natürlichen Molls um einen Halbton erhöht. Aus B wird H. Dieser Leitton steigt um einen Halbton zum C (♯7→1).",
-            "Ersetzen Sie G durch Gm. Beim Übergang v–i steigt B einen Ganzton zum C (7→1). Wie wirken beide Fassungen am Ende derselben Liedphrase? Die Wiedergabe und die MIDI-Übung verwenden die notierte Durdominante."
+            "Ersetzen Sie G durch Gm. Beim Übergang v–i steigt B einen Ganzton zum C (7→1). Wie wirken beide Fassungen am Ende derselben Liedphrase?"
           ]
         }
       ],
@@ -320,7 +320,7 @@
           ]
         }
       ],
-      "discuss": "Spielen Sie die ersten drei Akkorde in c-Moll zunächst ohne MIDI-Prüfung. Halten Sie beim ersten Wechsel C und Es, beim zweiten C und As. Welcher Ton bleibt über alle drei Akkorde hinweg liegen? Lassen Sie bei der anschließenden MIDI-Prüfung zwischen den Akkorden alle Tasten los."
+      "discuss": "Spielen Sie die ersten drei Akkorde in c-Moll. Halten Sie beim ersten Wechsel C und Es, beim zweiten C und As. Welcher Ton bleibt in allen drei Akkorden liegen?"
     },
     "201": {
       "sections": [
@@ -349,7 +349,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Beide Male steigt der Sopran von H nach C. Beim ersten Mal geht der Bass von G nach A und lenkt den Schluss nach a-Moll. Erst beim zweiten Mal erreicht auch der Bass das C."
+            "Beide Male steigt der Sopran von H nach C. Beim ersten Mal geht der Bass von G nach A. Es entsteht ein Trugschluss auf der VI. Stufe von C-Dur. Erst beim zweiten Mal erreicht auch der Bass das C."
           ]
         }
       ],
@@ -393,7 +393,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "In Em–Am/C–Dm–G/B–C folgen die Grundtöne dem Quintfall. Durch die beiden Sextakkorde ergibt sich im Bass die Linie E–C–D–H–C. Am Ende steigt H um einen Halbton nach C, während G in derselben Oberstimme liegen bleibt."
+            "Die Grundtöne von Em–Am/C–Dm–G/B–C folgen dem Quintfall. Durch die beiden Sextakkorde ergibt sich im Bass die Linie E–C–D–H–C. Am Ende steigt H um einen Halbton nach C, während G in der untersten Stimme der rechten Hand liegen bleibt."
           ]
         }
       ],
@@ -2419,7 +2419,7 @@
           ]
         }
       ],
-      "discuss": "Wie wirkt es, wenn für die beiden letzten Halbtonschritte nur noch ein Takt zur Verfügung steht?"
+      "discuss": "Lassen Sie das Fis auf der dritten Zählzeit weg. Wie erreicht der Bass jetzt das G in Takt 7?"
     },
     "10019m": {
       "sections": [

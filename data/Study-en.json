@@ -398,7 +398,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The roots of Em–Am/C–Dm–G/B–C follow the circle of fifths. Two first inversions give the bass a different line, E–C–D–B–C. At the end B rises a semitone to C while G stays in the same upper voice."
+            "The roots of Em–Am/C–Dm–G/B–C follow the circle of fifths. Two first inversions give the bass a different line, E–C–D–B–C. At the end B rises a semitone to C while G stays in the lowest voice of the right hand."
           ]
         }
       ],
@@ -497,7 +497,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In iv–V7 the fifth of iv falls by a semitone to the root of V7. The root of iv stays in place, becomes the seventh of V7 and then falls to the third of i."
+            "As Dm moves to E7, F, the third of Dm, falls a semitone to E. A falls to G♯. D stays in place, becoming the seventh of E7, then falls to C in Am."
           ]
         }
       ],
@@ -763,7 +763,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "Here ii7 goes to vi7. The two chords share the tonic note and scale degree 6, so both can stay in place while the bass moves."
+            "Dm7 and Am7 share C and A. In the written voicing the right hand holds C while F and A fall to E and G. A moves to the bass. In a cadence through G7, C would fall to B instead."
           ]
         }
       ],
@@ -1227,7 +1227,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The right hand plays i–iv twice. First it rests over the tonic, then over the dominant. Only the second iv has a bass note outside its triad."
+            "The right hand plays the same D minor triad in bars 3 and 6. The bass A in bar 3 is the fifth of Dm. In bar 6, E lies outside that triad and continues as the root of E7."
           ]
         }
       ],
@@ -1288,7 +1288,7 @@
           ]
         }
       ],
-      "discuss": "Play i–VI–iv–V7, then add the two sevenths as written. Which notes can now carry over?"
+      "discuss": "Play A–D–F over D in the bass, then over B. Which right-hand note becomes the seventh when the bass moves to B?"
     },
     "1204": {
       "sections": [
@@ -1752,7 +1752,7 @@
           ]
         }
       ],
-      "discuss": "How does the first change of bass direction prepare you to hear a new tonic?"
+      "discuss": "In which bar does the bass first change its spelling without changing pitch? When does it actually move to another key on the piano?"
     },
     "1903": {
       "sections": [
@@ -2134,7 +2134,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In A minor the early Dm7 shares A and C with Am7. Holding those two notes makes room for E to rise to F and back as the bass goes A–D–A."
+            "In bar 2, Dm7 shares A and C with Am7. In the two upper voices E and G drop to D and F, then return in bar 3. The second visit to Dm7 lasts for bars 5 and 6."
           ]
         }
       ],
@@ -2376,7 +2376,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In A minor, the added ninth of Am is B. Over Em it becomes the fifth. At the end, E can stay on top through Fmaj7 and Dm(add9), first as a seventh and then as a ninth."
+            "In Am(add9), B is the added ninth. It becomes the fifth of Em. Hold E just below the top F through Fmaj7 and Dm(add9). This E is first a major seventh, then a ninth."
           ]
         }
       ],
@@ -2424,7 +2424,7 @@
           ]
         }
       ],
-      "discuss": "What changes when the last two semitone steps fit into a single bar?"
+      "discuss": "Play bars 6 and 7 again without the F♯ on beat 3. How does the bass now approach G?"
     },
     "10019m": {
       "sections": [
@@ -2453,7 +2453,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The first cadence takes iiø7 to V7. The second uses iv in the same position. In A minor the right hand can keep D, F and A for either chord."
+            "In the first phrase Bm7♭5 leads to E7 at the start of bar 4. In the second phrase Dm leads to E7 in bar 7, leaving bar 8 for Am. D, F and A belong to both Bm7♭5 and Dm."
           ]
         }
       ],
@@ -2585,7 +2585,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In A minor, F stays on top through Fmaj7, Bm7♭5 and E7(♭9). It changes from root to diminished fifth to flat ninth. At the repeat it can fall to E, the fifth of Am9."
+            "F stays on top through Fmaj7, Bm7♭5 and E7(♭9). It changes from root to diminished fifth to flat ninth. The written top line rises to G at the repeat. To hear the ninth resolve down, bring out the E just below G in Am9."
           ]
         }
       ],
@@ -2673,7 +2673,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The first return to i7 comes from iv7. On the repeat V7 brings in the leading tone instead. In A minor, G♯ on top of E7 can rise to A as the bass returns to A."
+            "Am7 returns from Dm7 in bar 3. On the repeat E7 leads back to Am7. The written melody goes from G♯ to G natural. Try singing G♯–A instead as the bass returns to A."
           ]
         }
       ],
@@ -2761,7 +2761,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In A minor the middle three chords all contain A, C and F. Dm7 and Fmaj7 differ by a single note, D or E. The written bass moves with that change."
+            "Bars 2–4 share A, C and F. In the right hand only one voice moves, D–E–D, while the bass goes D–F–D."
           ]
         }
       ],
