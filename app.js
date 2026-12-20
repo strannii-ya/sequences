@@ -584,21 +584,36 @@ document.addEventListener('keydown',e=>{
  document.body.classList.remove('touch-input');
  if(e.key==='Escape'&&!$('dialog[open]')){if(menuOpen||detail())back();else stop()}
 });
+function swipeExample(step){
+ // Follow the numbered buttons, including the minor variant and any queued turn.
+ const buttons=$$('.numbers button',root);
+ const index=buttons.findIndex(b=>turn?.pending?b.dataset.to===turn.pending:b.classList.contains('current'));
+ if(index<0)return false;
+ const next=buttons[index+step];
+ if(next)go(next.dataset.to);
+ return true
+}
 let start;
 document.addEventListener('touchstart',e=>{
  document.body.classList.add('touch-input');
+ start=null;
+ if(e.touches.length!==1||e.target.closest('input,textarea,select,.picker,.bld,dialog,.numbers,summary'))return;
+ if(!menuOpen&&e.target.closest('#rail'))return;
  const p=e.touches[0];
- start=e.touches.length===1&&!e.target.closest('input,textarea,select,.bld,dialog,.numbers,summary')?[p.clientX,p.clientY]:null
+ start={x:p.clientX,y:p.clientY,scroll:window.scrollY,route,menuOpen}
 },{passive:true});
+document.addEventListener('touchcancel',()=>{start=null},{passive:true});
 document.addEventListener('touchend',e=>{
- if(!start||e.touches.length)return;
- const x=e.changedTouches[0].clientX-start[0],y=e.changedTouches[0].clientY-start[1];
- if(Math.abs(x)>Math.max(76,Math.abs(y)*1.8)){
-  if(menuOpen&&x<0)menu(false);
-  else if(detail()&&(x<0||start[0]<26))back();
-  else if(!detail()&&start[0]<26&&x>0&&innerWidth<930)menu(true)
- }
- start=null
+ const origin=start;
+ start=null;
+ if(!origin||e.touches.length||route!==origin.route||menuOpen!==origin.menuOpen)return;
+ const x=e.changedTouches[0].clientX-origin.x,y=e.changedTouches[0].clientY-origin.y;
+ if(Math.abs(x)<=Math.max(56,Math.abs(y)*1.8))return;
+ if(menuOpen){if(x<0)menu(false);return}
+ if(Math.abs(window.scrollY-origin.scroll)>12||window.visualViewport?.scale>1.01)return;
+ if(detail()&&swipeExample(x<0?1:-1))return;
+ if(detail()&&(x<0||origin.x<26))back();
+ else if(!detail()&&origin.x<26&&x>0&&innerWidth<930)menu(true)
 },{passive:true});
 function telegramInsets(){
  if(!window.telegramLaunch)return;
