@@ -874,7 +874,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The bass holds D in Dm–Bm7♭5/D. A changes from the fifth of Dm to the seventh of Bm7♭5. It stays as a fourth above the bass E in Am/E. On beat three of the last bar A falls to G♯ and C to B.",
+            "The bass holds D through Dm and Bm7♭5/D. A changes from the fifth of Dm to the seventh of Bm7♭5. In bar 5 it forms a fourth above the bass E. As bar 6 begins, A falls to G♯ and C to B.",
             "The cadential six-four resolves to the dominant. The phrase stops there, leaving the return to the tonic for later."
           ]
         }
@@ -2288,7 +2288,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The first four chords share C–E–G over a descending bass. In bar 3 the third of the subdominant is in the bass. A falls to A♭ as F/A becomes Fm/A♭. The next semitone leads to C/G, then the bass reaches C on beat 3."
+            "The first four chords share C–E–G over a descending bass. In bars 5 and 6 the third of the subdominant is in the bass. A falls to A♭ as F/A becomes Fm/A♭. The next semitone leads to C/G in bar 7. The bass returns to C in bar 8."
           ]
         }
       ],
@@ -2299,18 +2299,18 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In bar 2, the bass moves from the root of Am7 to its seventh. G falls to F while the right hand keeps E–A–C, giving Fmaj7. In Gsus4 the C delays the third B, which rises back to C as the loop repeats."
+            "From bar 3 to bar 4 the bass moves from the root of Am7 to its seventh. G falls to F while the right hand keeps E–A–C, giving Fmaj7. In bar 6 the C of Gsus4 delays the third B by a full bar. B rises back to C as the loop repeats."
           ]
         }
       ],
-      "discuss": "Play G for the entire last bar. How does the melody change across the repeat?"
+      "discuss": "Play G instead of Gsus4 in bar 6. How much earlier does the melody reach B?"
     },
     "10013m": {
       "sections": [
         {
           "title": "In the score",
           "paragraphs": [
-            "The bass descends from A to D through the natural minor scale. In Fmaj7/E, E is the seventh and resolves down to D. In the last bar A over E falls to G♯. The leading tone rises back to A as the loop repeats."
+            "The bass descends from A to D through the natural minor scale. In Fmaj7/E, E is the seventh and resolves down to D. Over the bass E, the top A of Esus4 in bar 6 falls to G♯ in bar 7. This leading tone rises back to A as the loop repeats."
           ]
         }
       ],
@@ -2409,7 +2409,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "G7/B leads to C major, III of A minor. B rises to C in the bass. Keep G–C–E in the right hand and move the bass to B♭. The result is C7/B♭, the dominant of VI. Its seventh falls to A in F/A. In bar 7 give Am/E two beats and E one beat. G♯ rises to A in the last bar."
+            "G7/B leads to C major, III of A minor. B rises to C in the bass. Keep G–C–E in the right hand and move the bass to B♭. The result is C7/B♭, the dominant of VI. Its seventh falls to A in F/A. Hold the bass E through bars 7 and 8 as Am/E resolves to E. G♯ rises to A in the last bar."
           ]
         }
       ],
@@ -2420,11 +2420,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "C♯ in A7/C♯ leads to D and D♯ in B7/D♯ leads to E. In both cases the third of the applied dominant rises by a semitone. In bar 6 hold C–D–A in the right hand. On beat 3 the bass rises from F to F♯, turning Dm7/F into D7/F♯. F♯ leads to G."
+            "C♯ in A7/C♯ leads to D and D♯ in B7/D♯ leads to E. In both cases the third of the applied dominant rises by a semitone. Hold C–D–A in the right hand through bars 6 and 7. The bass rises from F to F♯, turning Dm7/F into D7/F♯. F♯ leads to G in bar 8."
           ]
         }
       ],
-      "discuss": "Play bars 6 and 7 again without the F♯ on beat 3. How does the bass now approach G?"
+      "discuss": "Play bars 6–8 again, keeping F natural in bar 7. How does the bass now approach G?"
     },
     "10019m": {
       "sections": [
@@ -2486,22 +2486,22 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "Both phrases begin with C–E–F in the bass. G fills bar 4. In bar 7, F and G7 share the bar equally, leaving bar 8 for C."
+            "Both phrases begin with C–E–F in the bass. The first stops on G in bar 4. In the answer the same bass G supports G7 in bar 8. Its seventh F falls to E as the tonic arrives in bar 9."
           ]
         }
       ],
-      "discuss": "Sing A–B at the end of the question and A–B–C at the end of the answer. How does the rhythm change?"
+      "discuss": "Sing A–B at the end of the question and A–B–C at the end of the answer. Which note takes the melody back to the tonic?"
     },
     "10022m": {
       "sections": [
         {
           "title": "In the score",
           "paragraphs": [
-            "A–C–D in the bass opens both phrases. Over E in bar 4 the melody stops on G♯. In bar 7, F and G♯ are half notes over Dm and E7. A arrives on the next downbeat."
+            "A–C–D in the bass opens both phrases. Over E in bar 4 the melody stops on G♯. In the answer, sing F over Dm in bar 7 and G♯ over E7 in bar 8. A arrives on the downbeat of bar 9."
           ]
         }
       ],
-      "discuss": "Replace E7 in bar 7 with Em. How does the final step of the melody change?"
+      "discuss": "Replace E7 in bar 8 with Em. How does the final step of the melody change?"
     },
     "10023": {
       "sections": [
@@ -2530,11 +2530,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In bar 2 the right hand keeps A–C–D. The bass moves from F to F♯, changing Dm7/F into D7/F♯, the dominant of G. F♯ rises to G. On the way back F natural in G7/F falls to E in C/E."
+            "The right hand holds A–C–D through bars 3 and 4. The bass moves from F to F♯, changing Dm7/F into D7/F♯, the dominant of G. F♯ rises to G. On the way back F natural in G7/F falls to E in C/E."
           ]
         }
       ],
-      "discuss": "Keep F natural throughout bar 2. How does the approach to G change?"
+      "discuss": "Keep F natural in bar 4. How does the approach to G change?"
     },
     "10024m": {
       "sections": [

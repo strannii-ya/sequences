@@ -869,7 +869,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Bei Dm–Bm7♭5/D bleibt D im Bass liegen. A, die Quinte von Dm, wird zur Septime von Bm7♭5. Über dem Basston E bleibt es als Quarte in Am/E liegen. Auf Zählzeit drei im letzten Takt fällt A nach Gis und C nach H.",
+            "Bei Dm–Bm7♭5/D bleibt D im Bass liegen. A, die Quinte von Dm, wird zur Septime von Bm7♭5. In Takt 5 liegt es als Quarte über dem Basston E. Erst in Takt 6 fällt A nach Gis und C nach H.",
             "Der kadenzierende Quartsextakkord löst sich in die Dominante auf. Hier endet die Phrase, die Rückkehr zur Tonika steht noch aus."
           ]
         }
@@ -2283,7 +2283,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Die rechte Hand wiederholt C–E–G über dem fallenden Bass. In Takt 3 liegt die Terz der Subdominante im Bass. Mit dem Schritt A–As wird F/A zu Fm/A♭. Ein weiterer Halbton führt zu C/G. Auf Zählzeit drei erreicht der Bass das C."
+            "In den ersten vier Takten wiederholt die rechte Hand C–E–G über dem fallenden Bass. In den Takten 5 und 6 liegt die Terz der Subdominante im Bass. Mit dem Schritt A–As wird F/A zu Fm/A♭. Ein weiterer Halbton führt zu C/G. In Takt 8 erreicht der Bass das C."
           ]
         }
       ],
@@ -2294,18 +2294,18 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Im zweiten Takt führt der Bass vom Grundton des Am7 zu seiner Septime. Das G fällt zum F, während rechts E–A–C liegen bleibt. So entsteht Fmaj7. In Gsus4 verzögert das C den Eintritt der Terz H. Beim Wiederholen steigt das H zurück zum C."
+            "Von Takt 3 zu Takt 4 wechselt der Bass vom Grundton des Am7 zu seiner Septime. Das G fällt zum F, während rechts E, A und C liegen bleiben. So entsteht Fmaj7. In Gsus4 verzögert das C den Eintritt der Terz H. Beim Wiederholen steigt H zurück zum C."
           ]
         }
       ],
-      "discuss": "Spielen Sie im letzten Takt durchgehend G. Wie verändert sich die Melodie beim Übergang zum Anfang?"
+      "discuss": "Ersetzen Sie Gsus4 in Takt 6 durch G. Wie verändert sich die Melodie beim Übergang zum Anfang?"
     },
     "10013m": {
       "sections": [
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der Bass fällt in natürlichem a-Moll von A nach D. Im Fmaj7/E ist das E die Septime und löst sich nach D auf. Im letzten Takt fällt das A über dem Bass E zum Gis. Beim Wiederholen steigt der Leitton zum A."
+            "Der Bass fällt in natürlichem a-Moll von A nach D. Im Fmaj7/E ist das E die Septime und löst sich nach D auf. Über dem Basston E in den Takten 6 und 7 fällt A nach Gis. Beim Wiederholen steigt der Leitton zum A."
           ]
         }
       ],
@@ -2404,7 +2404,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "G7/B führt nach C-Dur, zur III. Stufe von a-Moll. Im Bass steigt H zum C. Halten Sie rechts G–C–E und gehen Sie im Bass zum B. So entsteht C7/B♭, die Dominante zur VI. Stufe. Ihre Septime fällt zum A in F/A. Spielen Sie in Takt 7 Am/E zwei Schläge lang und E einen Schlag lang. Das Gis steigt im Schlusstakt zum A."
+            "G7/B führt nach C-Dur, zur III. Stufe von a-Moll. Im Bass steigt H zum C. Halten Sie rechts G–C–E und gehen Sie im Bass zum B. So entsteht C7/B♭, die Dominante zur VI. Stufe. Ihre Septime fällt zum A in F/A. In den Takten 7 und 8 bleibt E im Bass liegen. Über diesem E löst sich Am/E in den E-Dur-Dreiklang auf. Im Schlusstakt steigt Gis zum A."
           ]
         }
       ],
@@ -2415,11 +2415,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Cis in A7/C♯ führt nach D, Dis in B7/D♯ nach E. Beide Male steigt die Terz der Zwischendominante im Bass um einen Halbton. Halten Sie in Takt 6 rechts C–D–A. Auf der dritten Zählzeit steigt F nach Fis und aus Dm7/F wird D7/F♯. Fis führt zum G."
+            "Cis in A7/C♯ führt nach D, Dis in B7/D♯ nach E. Beide Male steigt die Terz der Zwischendominante im Bass um einen Halbton. Halten Sie in den Takten 6 und 7 rechts C–D–A. Im Bass steigt F nach Fis und aus Dm7/F wird D7/F♯. Fis führt zum G."
           ]
         }
       ],
-      "discuss": "Lassen Sie das Fis auf der dritten Zählzeit weg. Wie erreicht der Bass jetzt das G in Takt 7?"
+      "discuss": "Halten Sie das F im Bass bis zum Ende von Takt 7. Wie groß ist jetzt der Schritt zum G in Takt 8?"
     },
     "10019m": {
       "sections": [
@@ -2481,22 +2481,22 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Beide Phrasen beginnen mit C–E–F im Bass. G füllt Takt 4. In Takt 7 teilen sich F und G7 den Takt zu gleichen Teilen. Takt 8 gehört der Tonika C."
+            "Beide Phrasen beginnen mit C–E–F im Bass. Die erste endet in Takt 4 auf dem G-Dur-Dreiklang. In Takt 8 tritt beim zweiten Anlauf die Septime F hinzu. Sie fällt in Takt 9 nach E, während die Melodie von H nach C steigt."
           ]
         }
       ],
-      "discuss": "Singen Sie A–H am Ende der Frage und A–H–C am Ende der Antwort. Wie ändert sich der Rhythmus?"
+      "discuss": "Singen Sie A–H am Ende der Frage und A–H–C am Ende der Antwort. Spielen Sie dazu nur den Bass."
     },
     "10022m": {
       "sections": [
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Beide Phrasen beginnen mit A–C–D im Bass. In Takt 4 bleibt die Melodie über E auf Gis stehen. In Takt 7 erklingen F und Gis als halbe Noten über Dm und E7. Auf der nächsten Eins folgt das A."
+            "Beide Phrasen beginnen mit A–C–D im Bass. In Takt 4 bleibt die Melodie über E auf Gis stehen. In den Takten 7 bis 9 singt die Oberstimme F–Gis–A. Die Septime D von E7 fällt beim Schluss nach C."
           ]
         }
       ],
-      "discuss": "Ersetzen Sie E7 in Takt 7 durch Em. Wie ändert sich der letzte Schritt der Melodie?"
+      "discuss": "Ersetzen Sie E7 in Takt 8 durch Em. Wie ändert sich der letzte Schritt der Melodie?"
     },
     "10023": {
       "sections": [
@@ -2525,11 +2525,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "In Takt 2 bleibt rechts A–C–D liegen. Allein der Bassschritt von F nach Fis macht aus Dm7/F die Doppeldominante D7/F♯. Fis steigt nach G. Auf dem Rückweg fällt das F von G7/F zum E von C/E."
+            "In den Takten 3 und 4 bleiben A, C und D in der rechten Hand liegen. Allein der Bassschritt von F nach Fis macht aus Dm7/F die Doppeldominante D7/F♯. Fis steigt nach G. Auf dem Rückweg fällt das F von G7/F zum E von C/E."
           ]
         }
       ],
-      "discuss": "Behalten Sie in Takt 2 durchgehend das F bei. Wie ändert sich der Weg nach G?"
+      "discuss": "Halten Sie das F im Bass bis zum Ende von Takt 4. Wie ändert sich der Weg nach G?"
     },
     "10024m": {
       "sections": [
@@ -3500,7 +3500,7 @@
           "title": "Basslinie und Taktposition",
           "paragraphs": [
             "Bei I–V64–I6 steigt der Bass über die Stufen 1–2–3. Umgekehrt geht es wie in C/E–G/D–C abwärts. Bei I–IV64–I bleibt der Grundton der Tonika im Bass liegen. Zwei Oberstimmen gehen zum Nachbarton und zurück.",
-            "Vor K64 steht häufig der Sextakkord der II. Stufe (ii6 in Dur, ii°6 in Moll). Der Bass geht von der IV. zur V. Stufe. Im ersten Beispiel steht K64 auf der Eins, V7 auf der Drei. Wo könnten beide Akkorde in den übrigen Beispielen in einem Takt stehen?"
+            "Vor K64 steht häufig der Sextakkord der II. Stufe (ii6 in Dur, ii°6 in Moll). Der Bass geht von der IV. zur V. Stufe. Spielen Sie Am/E und E wie im zweiten Beispiel je einen Takt lang. Vergleichen Sie die Auflösung mit der Kadenz im ersten Beispiel. Wann hören Sie jeweils den Leitton?"
           ]
         }
       ],
