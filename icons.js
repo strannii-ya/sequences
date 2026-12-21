@@ -1,4 +1,5 @@
 const d={
+ bluetooth:'M5 6l13 12-6 4V2l6 4L5 18',
  more:'M12 5h.01M12 12h.01M12 19h.01',
  share:'M12 15V2m-4 4 4-4 4 4M8 9H5q-1 0-1 1v10q0 1 1 1h14q1 0 1-1V10q0-1-1-1h-3',
  addSquare:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM12 7v10M7 12h10',

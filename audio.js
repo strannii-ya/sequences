@@ -62,9 +62,10 @@ async function ready(notes) {
     const session=navigator.audioSession;
     if(session && session.type!=='playback')session.type='playback';
   } catch { /* Older WebViews can restrict the session type. */ }
-  if(!ac){
+  if(!ac || ac.state==='closed'){
     const Context=window.AudioContext||window.webkitAudioContext;
     ac=new Context({latencyHint:'interactive'});
+    ac.addEventListener?.('statechange',()=>{if(ac.state!=='running')releaseMidi()});
     output=ac.createDynamicsCompressor();output.threshold.value=-12;output.knee.value=9;output.ratio.value=5;output.connect(ac.destination)
   }
   if(ac.state!=='running')await ac.resume();
@@ -82,6 +83,27 @@ async function ready(notes) {
     await cache.get(k);
   }))
 }
+function makeVoice(bank,n,time,buffer){
+  const source=ac.createBufferSource(), gain=ac.createGain();
+  source.buffer=buffer;source.playbackRate.value=2**((n-base(n))/12);
+  source.connect(gain);gain.connect(output);
+  const voice={source,gain,n,time};bank.add(voice);
+  source.onended=()=>{bank.delete(voice);source.disconnect();gain.disconnect()};
+  return voice
+}
+function fade(voice,seconds){
+  const {source,gain,time}=voice,t=ac.currentTime;
+  if(t<time){source.stop(t);return}
+  const level=gain.gain;
+  if(level.cancelAndHoldAtTime)level.cancelAndHoldAtTime(t);
+  else{
+    const current=level.value;
+    level.cancelScheduledValues(t);
+    level.setValueAtTime(current,t);
+  }
+  level.setTargetAtTime(0,t,seconds/5);
+  source.stop(t+seconds)
+}
 function noteOn(n,time,duration,volume,attack=null){
   const k=base(n), buf=cache.get(k),stamp=generation;
   buf.then(buffer=>{
@@ -90,11 +112,7 @@ function noteOn(n,time,duration,volume,attack=null){
       if(pendingKeys.get(n)!==attack)return;
       pendingKeys.delete(n);
     }
-    const source=ac.createBufferSource(), gain=ac.createGain();
-    source.buffer=buffer;source.playbackRate.value=2**((n-k)/12);
-    source.connect(gain);gain.connect(output);
-    const v={source,gain,n,time};voices.add(v);
-    source.onended=()=>{voices.delete(v);source.disconnect();gain.disconnect()};
+    const {source,gain}=makeVoice(voices,n,time,buffer);
     if(attack?.piano){
       // Let the recorded piano ring out, tapering before the sample ends.
       const length=Math.min(3,buffer.duration/source.playbackRate.value);
@@ -117,18 +135,7 @@ function quiet(pitch){
   for(const voice of voices){
     if(voice.releasing || (pitch!==undefined && pitch!==voice.n))continue;
     voice.releasing=true;
-    const {source,gain,time}=voice;
-    const t=ac.currentTime;
-    if(t<time){source.stop(t);continue}
-    const level=gain.gain;
-    if(level.cancelAndHoldAtTime)level.cancelAndHoldAtTime(t);
-    else{
-      const current=level.value;
-      level.cancelScheduledValues(t);
-      level.setValueAtTime(current,t);
-    }
-    level.setTargetAtTime(0,t,.012);
-    source.stop(t+.06)
+    fade(voice,.06)
   }
 }
 export function stop(){
@@ -156,6 +163,79 @@ export async function setPianoKey(n,selected){
   if(live)stop();
   if(!selected){quiet(n);return}
   await preview([n],true)
+}
+// Share the decoded piano and output, but give the instrument its own voices.
+// Navigating the site or stopping a lesson must never stop the player's hands.
+const midiSamples=new Map(), midiVoices=new Set(), pedals=new Set();
+const sampleKeys=Array.from({length:26},(_,i)=>21+3*i);
+function attackOffset(buffer){
+  // Skip codec padding and leading silence, keeping the hammer transient.
+  const data=buffer.getChannelData(0),rate=buffer.sampleRate;
+  for(let i=0;i<rate*.06;i++)if(Math.abs(data[i])>.01)return Math.max(0,i/rate-.003);
+  return 0
+}
+export async function prepareMidiPiano(){
+  // Call from a user gesture. A warm instrument only needs the audio session.
+  if(midiSamples.size===sampleKeys.length)return ready([]);
+  await ready(sampleKeys);
+  for(const k of sampleKeys){
+    if(midiSamples.has(k))continue;
+    const buffer=await cache.get(k);
+    midiSamples.set(k,{buffer,offset:attackOffset(buffer)})
+  }
+}
+export function midiPianoReady(){
+  return ac?.state==='running' && midiSamples.size===sampleKeys.length
+}
+function damp(v,seconds=.19){
+  v.releasing=true;
+  fade(v,seconds)
+}
+export function midiNoteOn(channel,note,velocity){
+  if(!velocity){midiNoteOff(channel,note);return true}
+  if(!midiPianoReady()||document.hidden)return false;
+  const {buffer,offset}=midiSamples.get(base(note)),now=ac.currentTime;
+  for(const v of midiVoices){
+    if(v.channel===channel&&v.n===note&&!v.releasing)damp(v,.045)
+  }
+  if(midiVoices.size>=48){
+    // Steal a fading voice first, then a pedalled one, then the oldest key.
+    const all=[...midiVoices],v=all.find(v=>v.releasing)||all.find(v=>!v.held)||all[0];
+    midiVoices.delete(v);
+    damp(v,.014)
+  }
+  const v=makeVoice(midiVoices,note,now,buffer);
+  v.channel=channel;v.held=true;
+  const length=(buffer.duration-offset)/v.source.playbackRate.value;
+  const volume=.035+1.18*(velocity/127)**1.15;
+  const level=v.gain.gain;
+  level.setValueAtTime(0,now);
+  level.linearRampToValueAtTime(volume,now+.001);
+  level.setValueAtTime(volume,now+length-Math.min(.35,length/2));
+  level.linearRampToValueAtTime(0,now+length);
+  v.source.start(now,offset);
+  return true
+}
+export function midiNoteOff(channel,note){
+  for(const v of midiVoices){
+    if(v.channel!==channel||v.n!==note||v.releasing||!v.held)continue;
+    v.held=false;
+    if(!pedals.has(channel))damp(v)
+  }
+}
+export function midiSustain(channel,down){
+  if(down){pedals.add(channel);return}
+  pedals.delete(channel);
+  for(const v of midiVoices)if(v.channel===channel&&!v.held&&!v.releasing)damp(v)
+}
+export function releaseMidi(channel){
+  if(channel===undefined)pedals.clear();else pedals.delete(channel);
+  for(const v of midiVoices){
+    if(channel!==undefined&&channel!==v.channel)continue;
+    midiVoices.delete(v);
+    if(ac.state==='running')damp(v,.024);
+    else {v.gain.disconnect();v.source.stop()}
+  }
 }
 // Schedule both hands against the audio clock. Independent durations avoid
 // re-striking pedal notes when only one staff changes.
@@ -199,6 +279,7 @@ export async function perform(events,opt){
     if(live===session){stop();throw err}
   }
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-window.addEventListener('pagehide',stop);
+function silence(){releaseMidi();stop()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
+window.addEventListener('pagehide',silence);
 

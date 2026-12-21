@@ -1,16 +1,17 @@
 import {drawScore as engrave,markScore} from './score.js?v=20261220.7';
-import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts} from './audio.js?v=20261217.3';
+import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts,prepareMidiPiano,midiPianoReady,midiNoteOn,midiNoteOff,midiSustain,releaseMidi} from './audio.js?v=20261221.1';
+import {createMidi} from './midi.js?v=20261221.1';
 import {mountBuilder} from './builder.js?v=20261220.2';
 import {mountModes,mountChords} from './modes.js?v=20261220.5';
 import {labels} from './labels.js';
-import {icon} from './icons.js?v=20261217.1';
+import {icon} from './icons.js?v=20261221.1';
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const root=$('#main'),rail=$('#rail'),languages=['ru','en','es','de'];
 const params=new URLSearchParams(location.search),init=new URLSearchParams(window.launchHash.slice(1));
 const dataFile=async name=>window.SQdata?.[name]??fetch('./data/'+name+'.json?v=20261220.7').then(r=>{if(!r.ok)throw Error(name);return r.json()});
-let tg,uid='',lang='ru',li=0,L={},seq,byID,reader,book,texts,allTranslations,mainList,groups,favorites,complete,played,homework,route='contents',backTo='contents',dispose=[],timer,theme,zoom=1,selectedKey=null,partBass=true,profile,repeat=false,seqFilters={type:'all',tag:'',query:''},topicSearch='',favSearch='',glossSearch='';
+let tg,midi,uid='',lang='ru',li=0,L={},seq,byID,reader,book,texts,allTranslations,mainList,groups,favorites,complete,played,homework,route='contents',backTo='contents',dispose=[],timer,theme,zoom=1,selectedKey=null,partBass=true,profile,repeat=false,seqFilters={type:'all',tag:'',query:''},topicSearch='',favSearch='',glossSearch='';
 let menuOpen=false,previousScroll=0;
 const t=(...strings)=>strings[li]??strings[0];
 function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('show'),2750)}
@@ -584,6 +585,7 @@ function settings(){
  <section class="rows">
  <div class="setting spread">${L.language}${picker('language',L.language,[['auto',L.automatic],['ru','Русский'],['en','English'],['es','Español'],['de','Deutsch']],profile)}</div>
  <div class="setting"><div class="spread">${L.scoreSize}<button id="resetZoom" class="chip">${L.resetSize}</button></div><div class="row"><input type="range" min="65" max="125" id="zoom" aria-label="${L.scoreSize}" value="${Math.round(zoom*100)}"><output id="percentage"></output></div><div id="sample"></div></div></section>
+ <section id="midi" aria-labelledby="midi-title"></section>
  <section><h2 class="theme-label" id="theme-label">${L.appearance}</h2>
  <div class="rows" id="theme" role="group" aria-labelledby="theme-label">
  ${themes.map(([id,name])=>`<button type="button" class="theme-choice" value="${id}" aria-pressed="${id===document.documentElement.dataset.theme}"><span class="swatch" data-theme="${id}" aria-hidden="true"></span>${name}${icon('check')}</button>`).join('')}
@@ -592,6 +594,7 @@ function settings(){
  <p>${t('В приложении использованы звуки рояля Yamaha C5 из библиотеки','This app uses Yamaha C5 grand piano sounds from','La aplicación utiliza sonidos del piano de cola Yamaha C5 de la biblioteca','Die App verwendet Klänge des Yamaha C5-Flügels aus der Bibliothek')} <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano V3</a>.</p>
  <p class="credits">${t('Автор записей —','Recordings by','Grabaciones de','Aufnahmen von')} Alexander Holm · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a><br>${t('В отдельных фрагментах изменены высота и длительность звука.','Pitch and duration have been adjusted in the excerpts.','Se han ajustado el tono y la duración de los fragmentos.','Tonhöhe und Dauer der Ausschnitte wurden angepasst.')}</p>
  <p>${t('Особая благодарность С.А.','Special thanks to S.A.','Un agradecimiento especial a S.A.','Besonderer Dank gilt S.A.')}</p></div></div>`;
+ dispose.push(midi.mount($('#midi')));
  homeShortcut();
  $('#language').onchange=e=>{profile=e.target.value;save('lang',profile);setLanguage();render()};
  for(const choice of $$('#theme button'))choice.onclick=()=>{theme=choice.value;save('theme',theme);setTheme()};
@@ -710,6 +713,9 @@ async function launch(){
  groups=Object.fromEntries(bookNumbers().map(n=>[n,mainList.filter(e=>e.topic===n)]));
  favorites=new Set(load('favorites',[]));complete=new Set(load('complete',[]));played=new Set(load('played',[]));homework=new Set(load('homework',[]));
  setLanguage();
+ midi=createMidi({t,icon,load,save,toast,prepareMidiPiano,midiPianoReady,midiNoteOn,midiNoteOff,midiSustain,releaseMidi});
+ tg?.onEvent?.('deactivated',midi.pause);
+ tg?.onEvent?.('activated',midi.resume);
  const startParam=tg?.initDataUnsafe?.start_param||init.get('tgWebAppStartParam')||params.get('tgWebAppStartParam')||'';
  const ex=/^ex_(\d+m?)(?:_(\d{1,2}))?$/.exec(startParam),lesson=/^lesson_(\d+)$/.exec(startParam);
  const item=byID.get(ex?.[1]||params.get('ex'))||(lesson&&examples(+lesson[1])[0]);
