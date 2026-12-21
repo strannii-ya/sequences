@@ -404,16 +404,19 @@ function mountCatalog(root,ctx,isMode) {
     render();
     cleanups.set(card,dispose);
   }
-  function cardMarkup(item) {
-    const reference = item.minor
+  function referenceLabel(item) {
+    if (item.id==='ionian' || item.id==='aeolian') return local(item.feature);
+    return item.minor
       ? t('Относительно натурального минора','Relative to natural minor','Respecto a la menor natural','Bezug auf natürliches Moll')
       : t('Относительно натурального мажора','Relative to major','Respecto a la escala mayor','Bezug auf Dur');
+  }
+  function cardMarkup(item) {
     const notation = item.suffix === '' ? t('maj / без суффикса','maj / no suffix','maj / sin sufijo','maj / ohne Zusatz')
                      : [item.suffix,item.aliases].filter(Boolean).join(' / ');
     return '<article class="card modes-entry" data-id="'+item.id+'">'+
       (isMode ? '' : '<div class="modes-symbols">'+esc(notation)+'</div>')+
       '<h3>'+esc(local(item.title))+'</h3>'+
-      (isMode ? '<small class="modes-reference">'+esc(reference)+'</small>'
+      (isMode ? '<small class="modes-reference">'+esc(referenceLabel(item))+'</small>'
               : '<div class="modes-formula">'+esc(item.formula.split(' ').join(' – '))+'</div>')+
       '<div class="modes-score'+(isMode?'':' modes-chord')+'"></div>'+
       '<div class="modes-controls"></div><div class="modes-player"></div>'+
