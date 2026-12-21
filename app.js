@@ -1,8 +1,8 @@
 import {drawScore as engrave,markScore} from './score.js?v=20261221.3';
-import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts,prepareMidiPiano,midiPianoReady,midiNoteOn,midiNoteOff,midiSustain,releaseMidi} from './audio.js?v=20261221.1';
+import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts,pausePiano,wakePiano,prepareMidiPiano,midiPianoReady,midiNoteOn,midiNoteOff,midiSustain,releaseMidi} from './audio.js?v=20261221.8';
 import {createMidi} from './midi.js?v=20261221.2';
 import {mountBuilder} from './builder.js?v=20261221.2';
-import {mountModes,mountChords} from './modes.js?v=20261221.6';
+import {mountModes,mountChords} from './modes.js?v=20261221.8';
 import {labels} from './labels.js';
 import {icon} from './icons.js?v=20261221.1';
 
@@ -704,7 +704,7 @@ async function launch(){
  telegramInsets();
  if(tg){
   uid='tg.'+(String(tg.initDataUnsafe?.user?.id||'local').replace(/\D/g,'')||'local')+'.';
-  try{tg.ready();tg.expand();tg.BackButton?.onClick?.(back);tg.onEvent('themeChanged',setTheme);tg.onEvent('deactivated',stop);tg.onEvent('settingsButtonClicked',()=>go('settings'));if(tg.isVersionAtLeast?.('7.0'))tg.SettingsButton?.show()}catch{}
+  try{tg.ready();tg.expand();tg.BackButton?.onClick?.(back);tg.onEvent('themeChanged',setTheme);tg.onEvent('deactivated',pausePiano);tg.onEvent('activated',wakePiano);tg.onEvent('settingsButtonClicked',()=>go('settings'));if(tg.isVersionAtLeast?.('7.0'))tg.SettingsButton?.show()}catch{}
   // Request once at launch. Respect a later exit from fullscreen.
   if(!tg.isFullscreen&&['ios','android','android_x'].includes(tg.platform)&&tg.isVersionAtLeast?.('8.0')){
    try{tg.requestFullscreen?.()}catch{/* The expanded view remains usable. */}

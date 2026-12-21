@@ -14,17 +14,30 @@ export function eventParts(e){
   return [e.notes.slice(1),e.notes.slice(0,1)]
 }
 function base(n){return Math.min(96,Math.max(21,3*Math.round(n/3)))}
-// Fetch the visible keys when the builder opens. No audio session or
-// playback is started until the first gesture.
+// Warm the keyboard without claiming an audio session before a gesture.
 const samples=new Map();
+async function within(promise,ms){
+  let timer;
+  try{
+    return await Promise.race([promise,new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(Error('Piano timeout')),ms)
+    })])
+  }finally{clearTimeout(timer)}
+}
+async function download(url){
+  const controller=new AbortController();
+  const request=fetch(url,{signal:controller.signal}).then(response=>{
+    if(!response.ok)throw Error('Missing audio '+url);
+    return response.arrayBuffer()
+  });
+  try{return await within(request,6500)}
+  catch(error){controller.abort();throw error}
+}
 function sampleBytes(k){
   if(!samples.has(k)){
-    const bytes=fetch('./Piano/'+k+'.mp3').then(r=>{
-      if(!r.ok)throw Error('Piano '+k);
-      return r.arrayBuffer()
-    });
+    const bytes=download('./Piano/'+k+'.mp3');
     samples.set(k,bytes);
-    bytes.catch(()=>samples.delete(k));
+    bytes.catch(()=>{if(samples.get(k)===bytes)samples.delete(k)});
   }
   return samples.get(k)
 }
@@ -36,12 +49,12 @@ export function preparePiano(start,end){
 // decoder. This secondary bank keeps both channels of the original piano.
 const imaSteps=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];
 const imaDelta=[-1,-1,-1,-1,2,4,6,8];
-async function fallback(k){
+async function fallback(k,ctx){
   let bytes;
   if(window.pianoIMA)bytes=Uint8Array.from(atob(window.pianoIMA[k]),c=>c.charCodeAt(0));
-  else {const r=await fetch('./Piano/ima/'+k+'.bin');if(!r.ok)throw Error('Missing audio');bytes=new Uint8Array(await r.arrayBuffer())}
+  else bytes=new Uint8Array(await download('./Piano/ima/'+k+'.bin'));
   if(bytes.length!==138914)throw Error('Bad piano data');
-  const buffer=ac.createBuffer(2,bytes.length,44100);
+  const buffer=ctx.createBuffer(2,bytes.length,44100);
   for(let ch=0;ch<2;ch++){
     const channel=buffer.getChannelData(ch);
     let value=0,index=0;
@@ -56,32 +69,79 @@ async function fallback(k){
   }
   return buffer
 }
+function loadSample(k,ctx){
+  if(!cache.has(k)){
+    const sample=(async()=>{
+      let bytes;
+      if(window.pianoMP3) bytes=Uint8Array.from(atob(window.pianoMP3[k]), b=>b.charCodeAt(0)).buffer;
+      else {bytes=await sampleBytes(k);samples.delete(k)}
+      return within(ctx.decodeAudioData(bytes),3500)
+    })().catch(()=>fallback(k,ctx));
+    cache.set(k,sample);
+    sample.catch(()=>{if(cache.get(k)===sample)cache.delete(k)})
+  }
+  return cache.get(k)
+}
+// Decoded buffers can be reused when the browser drops the output device.
+function closeOutput(){
+  const ctx=ac;
+  if(!ctx)return;
+  output.disconnect();
+  voices.clear();midiVoices.clear();pedals.clear();
+  ac=output=null;
+  if(ctx.state!=='closed')ctx.close().catch(()=>{})
+}
+function openOutput(){
+  const Context=window.AudioContext||window.webkitAudioContext;
+  const ctx=ac=new Context({latencyHint:'interactive'});
+  ctx.addEventListener('statechange',()=>{
+    if(ac===ctx && ctx.state!=='running')releaseMidi()
+  });
+  output=ctx.createDynamicsCompressor();
+  output.threshold.value=-12;output.knee.value=9;output.ratio.value=5;
+  output.connect(ctx.destination);
+  return ctx
+}
+async function checkOutput(ctx){
+  if(ctx.state!=='running'){
+    try{await within(ctx.resume(),850)}
+    catch(error){
+      // A later touch can unlock the context before this resume settles.
+      if(ctx.state!=='running')throw error
+    }
+  }
+  // WebKit can report "running" while the audio clock is still frozen.
+  const start=performance.now(),time=ctx.currentTime;
+  while(ctx.currentTime===time){
+    if(ctx!==ac || ctx.state!=='running' || performance.now()-start>250)
+      throw Error('Piano clock stopped');
+    await new Promise(resolve=>setTimeout(resolve,6))
+  }
+  if(ctx!==ac || ctx.state!=='running')throw Error('Piano interrupted')
+}
+async function ensureOutput(){
+  if(ac?.state==='closed')closeOutput();
+  const ctx=ac||openOutput();
+  try{await checkOutput(ctx)}
+  catch(error){
+    // Another key may already have replaced this context. Retry only once.
+    if(!ac || document.hidden)throw error;
+    if(ac===ctx)closeOutput();
+    const retry=ac||openOutput();
+    try{await checkOutput(retry)}
+    catch(err){if(ac===retry)closeOutput();throw err}
+  }
+}
 async function ready(notes) {
   // Only claim media playback on a user-initiated sound, never at launch.
   try {
     const session=navigator.audioSession;
     if(session && session.type!=='playback')session.type='playback';
   } catch { /* Older WebViews can restrict the session type. */ }
-  if(!ac || ac.state==='closed'){
-    const Context=window.AudioContext||window.webkitAudioContext;
-    ac=new Context({latencyHint:'interactive'});
-    ac.addEventListener?.('statechange',()=>{if(ac.state!=='running')releaseMidi()});
-    output=ac.createDynamicsCompressor();output.threshold.value=-12;output.knee.value=9;output.ratio.value=5;output.connect(ac.destination)
-  }
-  if(ac.state!=='running')await ac.resume();
-  await Promise.all([...new Set(notes.map(n=>base(pitch(n))))].map(async k=>{
-    if(!cache.has(k)){
-      const sample=(async()=>{
-        let bytes;
-        if(window.pianoMP3) bytes=Uint8Array.from(atob(window.pianoMP3[k]), b=>b.charCodeAt(0)).buffer;
-        else {bytes=await sampleBytes(k);samples.delete(k)}
-        return ac.decodeAudioData(bytes)
-      })().catch(()=>fallback(k));
-      cache.set(k,sample);
-      sample.catch(()=>cache.delete(k))
-    }
-    await cache.get(k);
-  }))
+  const keys=[...new Set(notes.map(n=>base(pitch(n))))];
+  const outputReady=ensureOutput();
+  await Promise.all([outputReady,...keys.map(k=>loadSample(k,ac))]);
+  if(ac?.state!=='running')throw Error('Piano unavailable')
 }
 function makeVoice(bank,n,time,buffer){
   const source=ac.createBufferSource(), gain=ac.createGain();
@@ -92,7 +152,7 @@ function makeVoice(bank,n,time,buffer){
   return voice
 }
 function fade(voice,seconds){
-  const {source,gain,time}=voice,t=ac.currentTime;
+  const {source,gain,time}=voice,t=gain.context.currentTime;
   if(t<time){source.stop(t);return}
   const level=gain.gain;
   if(level.cancelAndHoldAtTime)level.cancelAndHoldAtTime(t);
@@ -105,9 +165,9 @@ function fade(voice,seconds){
   source.stop(t+seconds)
 }
 function noteOn(n,time,duration,volume,attack=null){
-  const k=base(n), buf=cache.get(k),stamp=generation;
+  const k=base(n), buf=cache.get(k),stamp=generation,ctx=ac;
   buf.then(buffer=>{
-    if(stamp!==generation)return;
+    if(stamp!==generation||ctx!==ac)return;
     if(attack){
       if(pendingKeys.get(n)!==attack)return;
       pendingKeys.delete(n);
@@ -247,10 +307,12 @@ export async function perform(events,opt){
   try{
     await ready(events.flatMap(e=>eventParts(e).flat()));
     if(generation!==token)return;
+    const ctx=ac;
     let next=ac.currentTime+.043,i=0,pass=0;
     const queue=[];
     function tick(){
       if(live!==session)return;
+      if(ctx!==ac || ctx.state==='closed'){stop();return}
       const now=ac.currentTime;
       if(next<now-.3)next=now+.018;
       while(next<now+.12){
@@ -279,7 +341,20 @@ export async function perform(events,opt){
     if(live===session){stop();throw err}
   }
 }
-function silence(){releaseMidi();stop()}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
-window.addEventListener('pagehide',silence);
+export function pausePiano(){
+  releaseMidi();stop();
+  // Start with a fresh output on the next tap. Keep a connected MIDI
+  // instrument playable without an extra tap when switching apps.
+  if(!midiSamples.size)closeOutput()
+}
+export function wakePiano(){
+  if(ac&&!document.hidden)ensureOutput().catch(()=>{})
+}
+document.addEventListener('visibilitychange',()=>document.hidden?pausePiano():wakePiano());
+window.addEventListener('pagehide',pausePiano);
+window.addEventListener('pageshow',wakePiano);
+// Touch pointerdown in the builder can precede browser user activation.
+document.addEventListener('touchend',()=>{
+  if(ac && ac.state!=='running' && ac.state!=='closed')ac.resume().catch(()=>{})
+},{capture:true,passive:true});
 

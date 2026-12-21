@@ -480,7 +480,7 @@ export function mountModes(root,ctx) { return mountCatalog(root,ctx,true); }
 
 // The same order as the Stagecharts keypad. Every quality uses a catalogue
 // entry so spelling, figures and playback all come from one interval formula.
-const padKeys = [...letters,'♭','♯','m','7','maj7','sus4','/','6','9','dim','add9','aug','ø7','⌫'];
+const padKeys = [...letters,'♭','♯','m','7','maj7','sus4','/','6','9','dim','add9','aug','ø7'];
 const qualities = {
   m:'minor', '7':'seventh', maj7:'major7', sus4:'sus4', '6':'sixth', '9':'ninth',
   dim:'diminished', add9:'add9', aug:'augmented', 'ø7':'halfDiminished7'
@@ -531,17 +531,18 @@ function padVoicing(item,state) {
 }
 export function mountChords(root,ctx) {
   const {lang,t,icon,stop,keyboardSound,drawScore,markScore} = ctx;
+  // Preload the range of the seven main triads, just as in the builder.
+  ctx.preparePiano(60,78);
   const label = {
     pad:t('Собрать аккорд','Build a chord','Armar un acorde','Akkord bilden'),
     catalog:t('Справочник','Reference','Catálogo','Nachschlagen'),
     play:t('Послушать','Play','Escuchar','Anhören'),
-    clear:t('Сбросить','Reset','Restablecer','Zurücksetzen'),
     bass:t('Бас','Bass','Bajo','Bass'),
     pending:t('Выберите ноту баса','Choose a bass note','Elige la nota del bajo','Basston wählen'),
     all:t('Другие аккорды','More chords','Más acordes','Weitere Akkorde'),
     info:t('Подробнее','Details','Detalles','Details')
   };
-  const names = {'/':label.bass,'⌫':t('Шаг назад','Undo','Deshacer','Rückgängig'),
+  const names = {'/':label.bass,
     '♭':t('Бемоль','Flat','Bemol','Be'),'♯':t('Диез','Sharp','Sostenido','Kreuz')};
   const get = selector => root.querySelector(selector);
   const groupButtons = group => chords.filter(c=>c.group===group.id).map(c=>
@@ -550,9 +551,8 @@ export function mountChords(root,ctx) {
     '<button type="button" data-view="'+id+'">'+label[id]+'</button>').join('')+'</div>'+
     '<div class="chord-pad modes-catalog card">'+
       '<div class="pad-result">'+
-        '<div class="spread"><button type="button" class="icon-btn round-play" aria-label="'+label.play+'">'+icon('play')+'</button>'+
-          '<output class="pad-symbol" aria-live="polite"></output>'+
-          '<button type="button" data-key="clear" class="icon-btn" aria-label="'+label.clear+'">'+icon('reset')+'</button></div>'+
+        '<div class="pad-header"><button type="button" class="icon-btn round-play" aria-label="'+label.play+'">'+icon('play')+'</button>'+
+          '<output class="pad-symbol" aria-live="polite"></output></div>'+
         '<div class="pad-title"></div><div class="pad-score"></div>'+
         '<div class="pad-tones"></div><div class="pad-position"></div>'+
       '</div>'+
@@ -567,14 +567,13 @@ export function mountChords(root,ctx) {
       '</div>'+
     '</div><div class="chord-catalog" hidden></div>';
   const pad=get('.chord-pad'), library=get('.chord-catalog'), score=get('.pad-score');
-  const history=[];
   let state=freshChord(),disposeCatalog,timer;
   function resetPlayback() {
     stop();
     clearTimeout(timer);
     markScore(score,-1);
   }
-  function render() {
+  function render(preview=false) {
     const item=chords.find(c=>c.id===state.quality);
     const model=padVoicing(item,state);
     const {events,pitches,original,inversion,tertian}=model;
@@ -604,11 +603,8 @@ export function mountChords(root,ctx) {
       k==='9' ? item.group==='ninths'||item.id.endsWith('Nine')||item.id==='ninthSus4' : qualities[k]===item.id;
     for(const key of pad.querySelectorAll('.pad-keys button')) {
       const k=key.dataset.key;
-      if(k==='⌫') key.disabled=!history.length;
-      else {
-        key.disabled=pending && !letters.includes(k) && k!=='/';
-        key.setAttribute('aria-pressed',String(isActive(k)));
-      }
+      key.disabled=pending && !letters.includes(k) && k!=='/';
+      key.setAttribute('aria-pressed',String(isActive(k)));
     }
     const bassRow=get('.pad-bass div');
     if(bassRow.dataset.chord!==state.root+item.id) {
@@ -619,34 +615,22 @@ export function mountChords(root,ctx) {
     for(const key of pad.querySelectorAll('[data-quality]')) key.setAttribute('aria-pressed',String(key.dataset.quality===item.id));
     get('.modes-info > div').innerHTML='<div class="modes-formula">'+esc(item.formula.split(' ').join(' – '))+'</div><dl>'+
       details(model,false,lang,t)+'</dl>'+esc(t(...item.explanation)).split('\n\n').map(p=>'<p>'+p+'</p>').join('');
+    if(preview) play();
   }
   pad.onclick=e=>{
-    const button=e.target.closest('button');
-    if(!button || button.classList.contains('round-play')) return;
+    const button=e.target.closest('button[data-key],button[data-quality],button[data-bass]');
+    if(!button || button.disabled) return;
     const {key,quality,bass}=button.dataset;
-    resetPlayback();
-    if(key==='clear') {
-      state=freshChord();
-      history.length=0;
-    } else if(key==='⌫') state=history.pop() || freshChord();
-    else {
-      let next;
-      if(quality) {
-        next={...state,quality,bass:state.bass||null};
-        get('.pad-all').open=false;
-        get('.pad-all summary').focus({preventScroll:true});
-      } else if(bass!==undefined) {
-        const item=chords.find(c=>c.id===state.quality);
-        const p=harmony(item,state.root,0).original[+bass];
-        next={...state,bass:+bass ? letters[letter(p.step)]+symbol(p.alt,true) : null};
-      } else next=enterKey(state,key);
-      if(next.root!==state.root || next.quality!==state.quality || next.bass!==state.bass) {
-        history.push(state);
-        if(history.length>64) history.shift();
-        state=next;
-      }
-    }
-    render();
+    if(quality) {
+      state={...state,quality,bass:state.bass||null};
+      get('.pad-all').open=false;
+      get('.pad-all summary').focus({preventScroll:true});
+    } else if(bass!==undefined) {
+      const item=chords.find(c=>c.id===state.quality);
+      const p=harmony(item,state.root,0).original[+bass];
+      state={...state,bass:+bass ? letters[letter(p.step)]+symbol(p.alt,true) : null};
+    } else state=enterKey(state,key);
+    render(true);
   };
   const tabs=[...root.querySelectorAll('[data-view]')];
   function switchTo(id) {
