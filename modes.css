@@ -43,6 +43,9 @@
 .modes-symbols { margin-bottom: .25rem; }
 .modes-formula { margin: .37rem 0 .55rem; text-wrap: balance; }
 .modes-symbols ~ .modes-formula { color: var(--muted); }
+.modes .modes-entry { container-type: inline-size; }
+.modes .modes-formula { white-space: nowrap; font-size: min(1rem, 5cqi); }
+.modes .modes-formula.dense { word-spacing: -.12em; font-size: min(1rem, 4.5cqi); }
 .modes-score { margin-block: .5rem .7rem; min-width: 0; }
 .modes-chord { margin-inline: auto; max-width: 260px; }
 .modes-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .6rem; padding-bottom: .55rem; }

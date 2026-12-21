@@ -1,8 +1,8 @@
-import {drawScore as engrave,markScore} from './score.js?v=20261220.7';
+import {drawScore as engrave,markScore} from './score.js?v=20261221.3';
 import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts,prepareMidiPiano,midiPianoReady,midiNoteOn,midiNoteOff,midiSustain,releaseMidi} from './audio.js?v=20261221.1';
 import {createMidi} from './midi.js?v=20261221.2';
 import {mountBuilder} from './builder.js?v=20261221.2';
-import {mountModes,mountChords} from './modes.js?v=20261220.5';
+import {mountModes,mountChords} from './modes.js?v=20261221.3';
 import {labels} from './labels.js';
 import {icon} from './icons.js?v=20261221.1';
 
@@ -290,6 +290,11 @@ function genres(){return {blues:t('Блюз','Blues','Blues','Blues'),jazz:t('Д
 function options(items,selected){return items.map(([id,label])=>`<option value="${esc(id)}" ${String(id)===String(selected)?'selected':''}>${esc(label)}</option>`).join('')}
 function picker(id,label,items,selected){return `<label class="picker"><select aria-label="${esc(label)}" id="${id}">${options(items,selected)}</select>${icon('chevron')}</label>`}
 function segments(items,selected,action){return `<div class="segmented">${items.map(([id,label])=>`<button data-${action}="${id}" aria-pressed="${selected===id}" class="${selected===id?'active':''}">${esc(label)}</button>`).join('')}</div>`}
+function degreePreview(item){
+ const line=item.scores[shiftIndex(item.initialShift)];
+ const steps=line.filter(e=>e.upperLength!==0).map(e=>degree(e.degree));
+ return (item.genre?steps.filter((step,i)=>step!==steps[i-1]):steps).join(' – ')
+}
 function progressions(){
  const f=seqFilters,gen=genres();
  const all=t('Все','All','Todo','Alle'),source=t('По темам','By topic','Por tema','Themen'),kind=t('По жанрам','By genre','Por género','Genres');
@@ -306,14 +311,14 @@ function progressions(){
      if(!x)return false;
      const ev=x.scores[shiftIndex(x.initialShift)];
      return !q||fold([x.titles[li],title,li?x.goals[li-1]:x.goal,ev.map(v=>degree(v.degree)).join(' '),ev.map(v=>v.name).join(' ')].join(' ')).includes(q)
+       ||(x.genre&&fold(degreePreview(x)).includes(q))
    });
    if(!item)continue;
    if(!titles.has(title))titles.set(title,[]);
    titles.get(title).push(item)
  }
  $('#results').innerHTML=[...titles].map(([title,items])=>`<section class="chapter"><h2>${esc(title)}</h2><div class="rows">${items.map(a=>{
-   const line=a.scores[shiftIndex(a.initialShift)].filter(v=>v.upperLength!==0);
-   return `<button class="seq-item" data-to="e/${a.id}"><span>${esc(a.titles[li])}${played.has(a.id)?icon('target'):''}</span><small>${esc(line.map(v=>degree(v.degree)).join(' – '))}</small></button>`
+   return `<button class="seq-item" data-to="e/${a.id}"><span>${esc(a.titles[li])}${played.has(a.id)?icon('target'):''}</span><small>${esc(degreePreview(a))}</small></button>`
  }).join('')}</div></section>`).join('')||empty(t('Ничего не найдено','No results','Sin resultados','Keine Treffer'))
  }
  $('#find').oninput=e=>{f.query=e.target.value;list()};

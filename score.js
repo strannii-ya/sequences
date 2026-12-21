@@ -118,7 +118,7 @@ function hand(tokens,topLine,duration,key,memory) {
   return h;
 }
 
-function columns(events,{bass,key}) {
+function columns(events,{bass,key,singleLine}) {
   const high = new Map(), low = new Map();
   let current=signature(key);
   return events.map((e,i)=>{
@@ -134,7 +134,7 @@ function columns(events,{bass,key}) {
     if (end) { high.clear(); low.clear(); }
     const name=String(e.upperLength===0?'':e.name??''), degree=String(e.upperLength===0?'':e.degree??'');
     const left=Math.max(treblePart.left,bassPart.left), right=Math.max(treblePart.right,bassPart.right);
-    const minWidth=Math.max(4.4,Math.min(14,name.length*.74+.66),Math.min(11,degree.length*.72+.66),left+right+.65);
+    const minWidth=singleLine ? left+right+.35 : Math.max(4.4,Math.min(14,name.length*.74+.66),Math.min(11,degree.length*.72+.66),left+right+.65);
     const start=signatureMarks(i?prev:current,current,true), middle=signatureMarks(i?prev:current,current,false);
     return {i,end,treblePart,bassPart,name,degree,left,right,minWidth,start,middle,
       spoken:[e.name,e.degree,...(bass?lower:[]),...upper].filter(Boolean).join(', ')};
@@ -165,17 +165,18 @@ function layout(cols,width,initial) {
   for(let i=0;i<n;i=next[i]) lines.push(cols.slice(i,next[i]));
   return lines;
 }
-function label(text,x,y,width,isDegree) {
+function label(text,x,y,width,isDegree,scale) {
   if(!text) return '';
   // Work in typographic units to avoid subpixel font-size limits in WebKit.
-  const nominal = isDegree?14:16, available = Math.max(1,width*10-4);
+  const nominal = (isDegree?14:16)*(scale ?? 1), available = Math.max(1,width*10-4);
   const approx=Array.from(text).reduce((sum,c)=>sum+(/[IWMW@]/.test(c)? .93 : /[il1.(),\s]/.test(c)? .38 : .68),0);
-  const size=Math.max(11, Math.min(nominal,available/approx));
+  const size=scale ? nominal : Math.max(11, Math.min(nominal,available/approx));
   const squeeze=size*approx>available+.01?` textLength="${num(available)}" lengthAdjust="spacingAndGlyphs"`:'';
   const face=isDegree ? 'Georgia,Times New Roman,serif' : '-apple-system,BlinkMacSystemFont,Arial,sans-serif';
   return `<text x="${num(x*10)}" y="${num(y*10)}" transform="scale(.1)" font-family="${face}" font-weight="${isDegree?500:600}" font-size="${num(size)}"${squeeze} text-anchor="middle">${clean(text)}</text>`;
 }
-function system(line,width,initial,options) {
+function system(line,width,initial,options,uniformScale) {
+  const labelScale=uniformScale ?? 1;
   const {bass,onTap,active}=options;
   const showNames=line.some(c=>c.name), showDegrees=line.some(c=>c.degree);
   const marks=line.map((c,i)=>i?c.middle:c.start);
@@ -185,9 +186,9 @@ function system(line,width,initial,options) {
   const distance=bass?Math.max(7.5,upperBottom-bassTop+1):0;
   const lastBottom=bass?Math.max(...line.map(c=>c.bassPart.bottom)):upperBottom;
   const above=Math.max(showNames?.78:2.22,hasSigns?2.06:0,...line.map(c=>.45-c.treblePart.top));
-  const top=(showNames?2.65:0)+above;
+  const top=(showNames?2.65*labelScale:0)+above;
   const bottom=Math.max(!bass && !showDegrees?6:4.5,hasSigns?5.03:0,lastBottom+.45);
-  const height=top+distance+bottom+(showDegrees?2.34:.42);
+  const height=top+distance+bottom+(showDegrees?2.34*labelScale:.42);
   const first=bass?1.05:.06, clef=first+1.86;
   const end=width-.06;
   const totalMarks=marks.reduce((total,m)=>total+marksWidth(m),0);
@@ -217,17 +218,18 @@ function system(line,width,initial,options) {
       x+=.34;
     }
     const w=extra>=0 ? c.minWidth+extra : available*c.minWidth/request;
-    const squeeze=Math.max(.1,Math.min(1,(w-.52)/(c.left+c.right)));
-    const cx=Math.min(w-.26-squeeze*c.right,Math.max(w/2,.26+squeeze*c.left));
+    const pad=options.singleLine ? .15 : .26;
+    const squeeze=Math.max(.1,Math.min(1,(w-2*pad)/(c.left+c.right)));
+    const cx=Math.min(w-pad-squeeze*c.right,Math.max(w/2,pad+squeeze*c.left));
     const selected=c.i===active;
     const hit=canTap?'role="button" tabindex="0" style="cursor:pointer;touch-action:manipulation"':'role="img"';
     let part=`<g data-score-index="${c.i}" ${hit} aria-label="${clean(c.spoken)}" aria-current="${selected}" class="score-chord${selected?' is-active':''}" color="${selected?accent:ink}" fill="currentColor">`;
     const box=Math.min(9.8,w-.16);
     part+=`<rect data-score-highlight="" x="${num((w-box)/2)}" y=".05" width="${num(box)}" height="${num(height-.1)}" rx=".95" opacity="${selected?.14:0}"/>`;
-    part+=label(c.name,w/2,1.9,w,false);
+    part+=label(c.name,w/2,1.9*labelScale,w,false,uniformScale);
     const notes=c.treblePart.svg+(bass && c.bassPart.svg?at(0,distance,c.bassPart.svg):'');
     part+=at(cx,top,`<g transform="scale(${num(squeeze)} 1)">${notes}</g>`);
-    part+=label(c.degree,w/2,height-.64,w,true);
+    part+=label(c.degree,w/2,height-.64*labelScale,w,true,uniformScale);
     if(canTap) part+=`<rect data-score-focus="" x=".18" y=".18" width="${num(w-.36)}" height="${num(height-.36)}" rx=".8" fill="none" pointer-events="none" aria-hidden="true"/>`;
     if(canTap) part+=`<rect width="${num(w)}" height="${num(height)}" fill="transparent" pointer-events="all"/>`;
     part+='</g>';
@@ -251,12 +253,19 @@ function paint(root,state,pixels) {
   if (!cols.length) { root.replaceChildren(); return; }
   const compact=root.id==='score' && matchMedia('(orientation:landscape) and (max-height:520px)').matches;
   const space=(compact?Math.max(8,Math.min(10,innerHeight/48)):pixels>=640?11.5:pixels>=480?10.6:10)*options.zoom;
-  const width=Math.max(22,pixels/space);
   const initial=options.bass?4.65:3.66;
-  const lines=layout(cols,width,initial);
+  let width=Math.max(22,pixels/space), labelScale;
+  if (options.singleLine) {
+    // Fit a complete scale, preserving measures and room for each accidental.
+    const fixed=cols.reduce((sum,c,i)=>sum+marksWidth(i?c.middle:c.start),initial+.06);
+    width=Math.max(width, fixed+.9*cols.reduce((sum,c)=>sum+c.minWidth,0));
+    // Keep a consistent letter height across a run, even for double accidentals.
+    labelScale=Math.min(width*space/pixels,.42*(width-fixed)/cols.length);
+  }
+  const lines=options.singleLine?[cols]:layout(cols,width,initial);
   let body='',height=0;
   for (const line of lines) {
-    const row=system(line,width,initial,options);
+    const row=system(line,width,initial,options,labelScale);
     if (height) height+=1.2;
     body+=at(0,height,row.svg);
     height+=row.height;
@@ -277,8 +286,8 @@ function handleTap(event) {
  * written pitches such as C4, Eb3 and F##5. Lengths are quarter-note units,
  * 0 means the hand continues to hold a note from the preceding event.
  */
-export function drawScore(root,events,{bass=true,onTap=null,active=-1,key='C',zoom=1}={}) {
-  const options={bass,onTap,active,key,zoom:Math.min(1.8,Math.max(.65,Number(zoom)||1))};
+export function drawScore(root,events,{bass=true,onTap=null,active=-1,key='C',zoom=1,singleLine=false}={}) {
+  const options={bass,onTap,active,key,singleLine,zoom:Math.min(1.8,Math.max(.65,Number(zoom)||1))};
   const state={options,cols:columns(events,options)};
   scores.set(root,state);
   root.addEventListener('click',handleTap);
