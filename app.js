@@ -2,7 +2,7 @@ import {drawScore as engrave,markScore} from './score.js?v=20261221.3';
 import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts,prepareMidiPiano,midiPianoReady,midiNoteOn,midiNoteOff,midiSustain,releaseMidi} from './audio.js?v=20261221.1';
 import {createMidi} from './midi.js?v=20261221.2';
 import {mountBuilder} from './builder.js?v=20261221.2';
-import {mountModes,mountChords} from './modes.js?v=20261221.3';
+import {mountModes,mountChords} from './modes.js?v=20261221.4';
 import {labels} from './labels.js';
 import {icon} from './icons.js?v=20261221.1';
 
