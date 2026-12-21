@@ -51,7 +51,8 @@ const major = [0,2,4,5,7,9,11]
 const romans = ['I','II','III','IV','V','VI','VII']
 const letters = 'CDEFGAB'
 const pc = n => ((n % 12) + 12) % 12
-const natural = step => 12 * Math.floor(step / 7) + major[step % 7]
+const letterIndex = step => (step % 7 + 7) % 7
+const natural = step => 12 * Math.floor(step / 7) + major[letterIndex(step)]
 const accidental = n => (n < 0 ? 'b' : '#').repeat(Math.abs(n))
 const pretty = s => s.replaceAll('#', '♯').replaceAll('b', '♭')
 const byPitch = (a,b) => a - b
@@ -117,7 +118,7 @@ function figures({id,suffix}, inversion) {
 
 function tone(step, pitch) {
   const sign = pitch - natural(step)
-  return {step,pitch,sign,letter:letters[step % 7] + accidental(sign)}
+  return {step,pitch,sign,letter:letters[letterIndex(step)] + accidental(sign)}
 }
 const written = ({step,letter}) => letter + (Math.floor(step / 7) - 1)
 function localNote(note,lang) {
@@ -205,7 +206,7 @@ function plainNotes(notes,key) {
     for (let step = start - 1; step <= start + 7; step++) {
       if (Math.abs(n - natural(step)) > 1) continue
       const candidate = tone(step,n)
-      if (key.signs[step % 7] === candidate.sign) return candidate
+      if (key.signs[letterIndex(step)] === candidate.sign) return candidate
       if (!fallback || !candidate.sign || (fallback.sign && key.fifths < 0)) fallback = candidate
     }
     return fallback
@@ -260,7 +261,7 @@ function validBook(d) {
   return d && typeof d.id === 'string' && typeof d.title === 'string' && typeof d.minor === 'boolean' &&
     Number.isInteger(d.root) && d.root >= 0 && d.root < 12 && Array.isArray(d.steps) && d.steps.length &&
     d.steps.every(chord => chord && Array.isArray(chord.notes) && chord.notes.length &&
-      chord.notes.every((n,i) => Number.isInteger(n) && n >= 24 && n <= 108 && (!i || n > chord.notes[i-1])))
+      chord.notes.every((n,i) => Number.isInteger(n) && n >= 0 && n <= 127 && (!i || n > chord.notes[i-1])))
 }
 const blackKeys = {1:.94,3:2.06,6:3.9,8:5,10:6.1}
 const naturalKeys = 'C C# D D# E F F# G G# A A# B'.split(' ')
@@ -269,14 +270,14 @@ function keyRange(width, anchor, notes) {
   const octaves = Math.min(6, Math.floor((Math.floor(width / 30)-1)/7))
   const span = octaves < 2 ? 19 : 12 * octaves
   const extra = octaves < 2 ? 0 : 12 * Math.floor(octaves/2)
-  const min = 24, max = 12 * Math.ceil((108-span)/12)
+  const min = 0, max = 12 * Math.ceil((127-span)/12)
   let start = Math.max(min, Math.min(max, anchor - extra))
   if (notes.length && (notes[0] < start || notes[notes.length-1] > start + span)) {
     const low = Math.floor(notes[0] / 12)*12
     const high = Math.ceil((notes[notes.length-1] - span) / 12)*12
     start = Math.min(low,max,Math.max(start,high))
   }
-  return {start,end:Math.min(start+span,108),anchor:start+extra,min,max}
+  return {start,end:Math.min(start+span,127),anchor:start+extra,min,max}
 }
 
 export function mountBuilder(root,ctx) {
@@ -326,6 +327,7 @@ export function mountBuilder(root,ctx) {
         button('higher','right',t('Октавой выше','Octave up','Una octava arriba','Oktave höher')) +
         '<button type="button" class="primary" data-bld="next"></button>' +
       '</div>' +
+      '<div class="bld-midi" hidden>'+icon('piano')+'<span></span></div>' +
     '</div>' +
     '<div class="card bld-sheet">' +
       '<div class="bld-status"><span></span><button type="button" data-bld="cancel">'+cancel+'</button></div>' +
@@ -347,7 +349,8 @@ export function mountBuilder(root,ctx) {
   let draft = working
   let docs = readLibrary() || []
   let currentRange, currentReadout, playerCleanup, onConfirm, resizeTimer, lastWidth = 0, destroyed = false
-  let repeat = false
+  let repeat = false, midiRefresh = 0
+  const down = new Map()
   const activeIdx = () => draft.edit?.position ?? draft.steps.length
   const selected = () => draft.edit?.chord ?? draft.entry
   const replaceSelected = next => {
@@ -398,6 +401,7 @@ export function mountBuilder(root,ctx) {
   }
 
   function showDialog(title) {
+    down.clear()
     stop()
     dialog.replaceChildren()
     const heading = document.createElement('div')
@@ -483,7 +487,7 @@ export function mountBuilder(root,ctx) {
         const label = localNote(noteAt(n),lang)
         html += '<button type="button" class="bld-key '+(dark ? 'bld-black' : 'bld-white')+
           '" data-pitch="'+n+'" aria-label="'+label+'" style="left:'+(100*x/whites)+'%;width:'+
-          (100*(dark ? .61 : 1)/whites)+'%">'+(dark ? '' : label.slice(0,-1))+'</button>'
+          (100*(dark ? .61 : 1)/whites)+'%">'+(dark ? '' : label.replace(/-?\d+$/, ''))+'</button>'
       }
       piano.innerHTML = html
       $('.bld-range').textContent = noteAt(start)+'–'+noteAt(end)
@@ -542,6 +546,11 @@ export function mountBuilder(root,ctx) {
   }
 
   function render(reveal=false) {
+    if (midiRefresh) {
+      clearTimeout(midiRefresh)
+      midiRefresh = 0
+      reveal = true
+    }
     playerCleanup?.()
     playerCleanup = null
     const key = getKey(draft.root,draft.minor)
@@ -612,6 +621,37 @@ export function mountBuilder(root,ctx) {
     }
   }
 
+  // Mirror the iOS builder. A new attack captures the whole grip. Lifting
+  // a key changes only the physical state, never the displayed draft.
+  const unwatch = ctx.watchMidi?.({
+    source(name) {
+      const row = $('.bld-midi')
+      row.hidden = !name
+      row.querySelector('span').textContent = name ? 'MIDI · ' + name : ''
+    },
+    reset(channel) {
+      if (channel === undefined) down.clear()
+      else for (const id of down.keys()) if ((id >> 7) === channel) down.delete(id)
+    },
+    key(channel,n,pressed) {
+      if (destroyed || dialog.open || document.body.classList.contains('menu-open')) return
+      const id = (channel << 7) | n
+      if (!pressed) { down.delete(id); return }
+      const notes = new Set(down.values())
+      down.set(id,n)
+      if (notes.has(n)) return
+      notes.add(n)
+      // The audio engine has already sounded the key. Redrawing a chord
+      // must not replay its other notes or call the touchscreen toggle.
+      replaceSelected({notes:Array.from(notes).sort(byPitch),preferred:''})
+      if (!midiRefresh) {
+        stop()
+        // Group near-simultaneous USB and Bluetooth arrivals in one redraw.
+        midiRefresh = setTimeout(() => { midiRefresh = 0; render(true) }, 8)
+      }
+    }
+  })
+
   function press(n) {
     const notes = new Set(selected().notes)
     const added = !notes.delete(n)
@@ -622,6 +662,7 @@ export function mountBuilder(root,ctx) {
   }
   function advance() {
     if (!selected().notes.length) return
+    if (midiRefresh) render(true)
     replaceSelected({...selected(),preferred:currentReadout.event.name})
     if (draft.edit) {
       draft.steps = measures(draft).slice(0,-1)
@@ -734,6 +775,8 @@ export function mountBuilder(root,ctx) {
   window.addEventListener('resize',resize)
   return function unmount() {
     destroyed = true
+    unwatch?.()
+    if (midiRefresh) clearTimeout(midiRefresh)
     observer?.disconnect()
     clearTimeout(resizeTimer)
     window.removeEventListener('resize',resize)

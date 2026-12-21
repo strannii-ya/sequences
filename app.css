@@ -204,6 +204,9 @@ details[open]>summary>.icon{transform:rotate(180deg)}
 .theme-choice .swatch{flex:none;width:23px;height:23px;border:4px solid var(--bg);background:var(--accent);border-radius:50%}
 .theme-choice .icon{margin-left:auto;color:var(--accent);opacity:0;transition:opacity .15s}
 .theme-choice[aria-pressed=true] .icon{opacity:1}
+.bld-midi{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--muted);font-size:.875rem}
+.bld-midi .icon{width:17px;height:17px}
+.bld-midi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #midi-controls{display:grid;gap:14px;padding:16px 18px}
 #midi-controls .midi-top>div{min-width:0;margin:0;color:var(--ink);font-size:1rem;overflow-wrap:anywhere}
 #midi-device{gap:8px;margin-bottom:3px}

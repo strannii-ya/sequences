@@ -45,9 +45,20 @@ export function createMidi({t,icon,load,save,toast,prepareMidiPiano,midiPianoRea
  let view=null,active=null,access=null,knownBle=null,busy=false,attempt=0,notice='';
  let waitingForGesture=!!choice,paused=false,needsAudio=false,retryTimer,retries=0;
 
+ // Observe physical keys separately from the sustained audio voices.
+ // Only the open editor subscribes, so an earlier screen cannot seed a chord.
+ let observer=null;
+ function watchKeys(listener){
+  observer=listener;
+  listener.source(active?choice.name:'');
+  return ()=>{if(observer===listener)observer=null}
+ }
+ function resetKeys(channel){observer?.reset(channel)}
+ function silence(channel){releaseMidi(channel);resetKeys(channel)}
+
  function input(status,n,v){
   if(paused||document.hidden)return;
-  if(status===255){releaseMidi();return}
+  if(status===255){silence();return}
   if(!Number.isInteger(n)||!Number.isInteger(v)||n<0||v<0||n>127||v>127)return;
   const channel=status&15;
   switch(status&240){
@@ -56,14 +67,15 @@ export function createMidi({t,icon,load,save,toast,prepareMidiPiano,midiPianoRea
      if(!midiNoteOn(channel,n,v)&&!needsAudio){
       needsAudio=true;update();toast(message('resume'))
      }
+     observer?.key(channel,n,true);
      return
     }
     // A Note On with zero velocity is a Note Off.
-   case 128: midiNoteOff(channel,n);break;
+   case 128: midiNoteOff(channel,n);observer?.key(channel,n,false);break;
    case 176:
     if(n===64)midiSustain(channel,v>=64);
     if(n===121)midiSustain(channel,false);
-    if(n===120||n===123)releaseMidi(channel);
+    if(n===120||n>=123)silence(channel);
     break
   }
  }
@@ -75,7 +87,8 @@ export function createMidi({t,icon,load,save,toast,prepareMidiPiano,midiPianoRea
  }
  function detach(){
   const old=active;active=null;
-  releaseMidi();
+  silence();
+  observer?.source('');
   old?.close()
  }
  function off(){
@@ -94,7 +107,8 @@ export function createMidi({t,icon,load,save,toast,prepareMidiPiano,midiPianoRea
   choice={type,id:device.id,name:device.name||'MIDI'};
   knownBle=type==='ble'?device:null;
   clearTimeout(retryTimer);retries=0;
-  needsAudio=false;notice='';save('midiInput',choice)
+  needsAudio=false;notice='';save('midiInput',choice);
+  observer?.source(choice.name)
  }
  function portChanged(){
   const list=ports();
@@ -236,8 +250,10 @@ export function createMidi({t,icon,load,save,toast,prepareMidiPiano,midiPianoRea
  if(system||bluetooth){
   document.addEventListener('click',gesture,true);
   document.addEventListener('keydown',gesture,true);
+  window.addEventListener('pagehide',()=>resetKeys());
   document.addEventListener('visibilitychange',()=>{
-   if(!document.hidden&&!active&&knownBle){retries=0;retryBle()}
+   if(document.hidden)resetKeys();
+   else if(!active&&knownBle){retries=0;retryBle()}
   });
  }
 
@@ -313,5 +329,5 @@ export function createMidi({t,icon,load,save,toast,prepareMidiPiano,midiPianoRea
   update();
   return ()=>{view=null}
  }
- return {mount,pause(){paused=true;releaseMidi()},resume(){paused=false;if(!active)retryBle()}}
+ return {mount,watchKeys,resetKeys,pause(){paused=true;silence()},resume(){paused=false;if(!active)retryBle()}}
 }

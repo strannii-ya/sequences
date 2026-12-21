@@ -1,7 +1,7 @@
 import {drawScore as engrave,markScore} from './score.js?v=20261220.7';
 import {stop,perform,playKeys,preparePiano,setPianoKey,eventParts,prepareMidiPiano,midiPianoReady,midiNoteOn,midiNoteOff,midiSustain,releaseMidi} from './audio.js?v=20261221.1';
-import {createMidi} from './midi.js?v=20261221.1';
-import {mountBuilder} from './builder.js?v=20261220.2';
+import {createMidi} from './midi.js?v=20261221.2';
+import {mountBuilder} from './builder.js?v=20261221.2';
 import {mountModes,mountChords} from './modes.js?v=20261220.5';
 import {labels} from './labels.js';
 import {icon} from './icons.js?v=20261221.1';
@@ -22,7 +22,7 @@ function drawScore(node,events,opt={}){engrave(node,events,{zoom,...opt})}
 function soundError(){toast(t('Не удалось загрузить рояль. Повторите попытку.','Unable to load piano. Please retry.','No se pudo cargar el piano. Vuelva a intentarlo.','Klavier konnte nicht geladen werden. Bitte erneut versuchen.'))}
 function keyboardSound(notes){playKeys(notes).catch(soundError)}
 function pianoKey(n,selected){setPianoKey(n,selected).catch(soundError)}
-function context(){return {lang,t,icon,drawScore,markScore,keyboardSound,preparePiano,pianoKey,mountPlayer,stop,toast,load,save}}
+function context(){return {lang,t,icon,watchMidi:midi.watchKeys,drawScore,markScore,keyboardSound,preparePiano,pianoKey,mountPlayer,stop,toast,load,save}}
 function button(name,label,attr='',cls=''){return `<button type="button" class="icon-btn ${cls}" title="${esc(label)}" aria-label="${esc(label)}" ${attr}>${icon(name)}</button>`}
 function keyLabel(k){
   const m=k.endsWith('m'),letter=k[0],sign=k.slice(1,m?-1:undefined),alt=sign.replace(/b/g,'♭').replace(/#/g,'♯');
@@ -124,6 +124,7 @@ const menuItems=()=>[
 ];
 const sectionName=id=>menuItems().find(e=>e[0]===id)?.[2]||L.contents;
 function menu(open){
+  if(open)midi?.resetKeys();
   menuOpen=open;document.body.classList.toggle('menu-open',open);
   if(innerWidth<930){rail.inert=!open;root.inert=open}
   if(!window.telegramLaunch&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)){
