@@ -10,7 +10,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const root=$('#main'),rail=$('#rail'),languages=['ru','en','es','de'];
 const params=new URLSearchParams(location.search),init=new URLSearchParams(window.launchHash.slice(1));
-const dataFile=async name=>window.SQdata?.[name]??fetch('./data/'+name+'.json?v=20261220.7').then(r=>{if(!r.ok)throw Error(name);return r.json()});
+const dataFile=async name=>window.SQdata?.[name]??fetch('./data/'+name+'.json?v=20261221.7').then(r=>{if(!r.ok)throw Error(name);return r.json()});
 let tg,midi,uid='',lang='ru',li=0,L={},seq,byID,reader,book,texts,allTranslations,mainList,groups,favorites,complete,played,homework,route='contents',backTo='contents',dispose=[],timer,theme,zoom=1,selectedKey=null,partBass=true,profile,repeat=false,seqFilters={type:'all',tag:'',query:''},topicSearch='',favSearch='',glossSearch='';
 let menuOpen=false,previousScroll=0;
 const t=(...strings)=>strings[li]??strings[0];

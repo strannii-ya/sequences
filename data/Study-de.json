@@ -256,12 +256,12 @@
         {
           "title": "Der Leitton in Moll",
           "paragraphs": [
-            "Im Notenbeispiel i–iv–V–i hören Sie Molltonika, Mollsubdominante, Durdominante und wieder Molltonika (t–s–D–t). In c-Moll ergibt das Cm–Fm–G–Cm. Für die Durdominante wird die 7. Stufe des natürlichen Molls um einen Halbton erhöht. Aus B wird H. Dieser Leitton steigt um einen Halbton zum C (♯7→1).",
-            "Ersetzen Sie G durch Gm. Beim Übergang v–i steigt B einen Ganzton zum C (7→1). Wie wirken beide Fassungen am Ende derselben Liedphrase?"
+            "Im Notenbeispiel i–iv–V–i hören Sie Molltonika, Mollsubdominante, Durdominante und wieder Molltonika (t–s–D–t). In a-Moll ergibt das Am–Dm–E–Am. Für die Durdominante wird die 7. Stufe des natürlichen Molls um einen Halbton erhöht. Aus G wird Gis. Dieser Leitton steigt um einen Halbton zum A (♯7→1).",
+            "Ersetzen Sie E durch Em. Beim Übergang v–i steigt G einen Ganzton zum A (7→1). Wie wirken beide Fassungen am Ende derselben Liedphrase?"
           ]
         }
       ],
-      "discuss": "Spielen Sie in c-Moll am Klavier zuerst G–Cm und dann Gm–Cm. Erniedrigen Sie dazu das H der rechten Hand zum B. Singen Sie jeweils die Terz des ersten Akkords und führen Sie sie zum C. Bei welcher Fassung spüren Sie den stärkeren Zug zur Tonika?"
+      "discuss": "Spielen Sie in a-Moll zuerst E–Am und dann Em–Am. Erniedrigen Sie dazu das Gis der rechten Hand zum G. Singen Sie jeweils die Terz des ersten Akkords und führen Sie sie zum A. Bei welcher Fassung spüren Sie den stärkeren Zug zur Tonika?"
     },
     "102": {
       "sections": [
@@ -286,11 +286,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "In Takt 2 und 3 bleiben F und As in der rechten Hand liegen. Die unterste Stimme dieser Hand steigt von C nach D. So entsteht der verminderte Dreiklang D–F–As. Mit seiner Terz F im Bass steht er in der ersten Umkehrung (ii°6)."
+            "In Takt 2 und 3 bleiben D und F in der rechten Hand liegen. Die unterste Stimme dieser Hand steigt von A nach H. So entsteht der verminderte Dreiklang H–D–F. Mit seiner Terz D im Bass steht er in der ersten Umkehrung (ii°6)."
           ]
         }
       ],
-      "discuss": "Welcher Basston wird vom Grundton von Fm zur Terz von Ddim/F? Wohin führt er weiter?"
+      "discuss": "Welcher Basston wird vom Grundton von Dm zur Terz von Bdim/D? Wohin führt er weiter?"
     },
     "103": {
       "sections": [
@@ -315,12 +315,12 @@
         {
           "title": "Ein Akkord zwischen Tonika und Subdominante",
           "paragraphs": [
-            "In c-Moll spielen Sie Cm–A♭–Fm–G–Cm. As ist die sechste Stufe von c-Moll. Der As-Dur-Dreiklang erhält daher die Bezeichnung VI. Bei i–VI bleiben C und Es (1 und 3) liegen, bei VI–iv die Töne C und As (1 und 6). Der Akkord iv bereitet die Durdominante V vor.",
-            "Spielen Sie zunächst nur Cm–A♭ und hören Sie, wie die beiden gemeinsamen Töne den Tonikabereich verlängern können. Spielen Sie anschließend A♭–Fm. Hier können Sie den As-Dur-Dreiklang auch als Parallele der Mollsubdominante hören. Vergleichen Sie die ganze Folge mit der ersten Mollübung. Wie verändert der zusätzliche Takt den Verlauf der Phrase?"
+            "In a-Moll spielen Sie Am–F–Dm–E–Am. F ist die sechste Stufe von a-Moll. Der F-Dur-Dreiklang erhält daher die Bezeichnung VI. Bei i–VI bleiben A und C (1 und 3) liegen, bei VI–iv die Töne A und F (1 und 6). Der Akkord iv bereitet die Durdominante V vor.",
+            "Spielen Sie zunächst nur Am–F und hören Sie, wie die beiden gemeinsamen Töne den Tonikabereich verlängern können. Spielen Sie anschließend F–Dm. Hier können Sie den F-Dur-Dreiklang auch als Parallele der Mollsubdominante hören. Vergleichen Sie die ganze Folge mit der ersten Mollübung. Wie verändert der zusätzliche Takt den Verlauf der Phrase?"
           ]
         }
       ],
-      "discuss": "Spielen Sie die ersten drei Akkorde in c-Moll. Halten Sie beim ersten Wechsel C und Es, beim zweiten C und As. Welcher Ton bleibt in allen drei Akkorden liegen?"
+      "discuss": "Spielen Sie die ersten drei Akkorde in a-Moll. Halten Sie beim ersten Wechsel A und C, beim zweiten A und F. Welcher Ton bleibt in allen drei Akkorden liegen?"
     },
     "201": {
       "sections": [
@@ -958,11 +958,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Fm/C steht zwischen zwei Molltoniken über demselben Basston. Gegen Ende liegt G im Bass. Darüber lösen sich C und Es nach H und D auf."
+            "Dm/A steht zwischen zwei Molltoniken über demselben Basston A. Im fünften Takt liegt E im Bass. Darüber lösen sich A und C nach Gis und H auf."
           ]
         }
       ],
-      "discuss": "Welche Töne der rechten Hand kehren bei Fm/C zur Ausgangslage zurück? Wohin führen sie bei Cm/G?"
+      "discuss": "Welche beiden Stimmen kehren nach Dm/A zu ihren Ausgangstönen zurück? Wohin führen die Quarte und die Sexte über dem Bass bei Am/E?"
     },
     "1007": {
       "sections": [
@@ -1046,11 +1046,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Zunächst geht das D im Bass unter dem unveränderten c-Moll-Dreiklang zum Es weiter. Beim zweiten Mal steht darüber G-Dur. D ist jetzt die Quinte des Dominantdreiklangs."
+            "Zunächst geht das H im Bass unter dem unveränderten a-Moll-Dreiklang zum C weiter. Beim zweiten Mal steht darüber E-Dur. H ist jetzt die Quinte des Dominantdreiklangs."
           ]
         }
       ],
-      "discuss": "Wo erscheint der Leitton H, und welchen Ton erreicht er über dem Es im Bass?"
+      "discuss": "Wo erscheint der Leitton Gis, und welchen Ton erreicht er über dem C im Bass?"
     },
     "1054": {
       "sections": [
@@ -1090,11 +1090,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der Bass sinkt von As nach G. Über diesem G lösen sich C und Es jeweils um einen Halbton nach H und D auf. Bis zum Eintritt der Tonika bleibt G der Basston."
+            "Der Bass sinkt von F nach E. Über diesem E lösen sich A und C jeweils um einen Halbton nach Gis und H auf. Bis zum Eintritt der Tonika bleibt E der Basston."
           ]
         }
       ],
-      "discuss": "Welcher der beiden Halbtonschritte in Cm/G–G7 führt zum Leitton von c-Moll?"
+      "discuss": "Welcher der beiden Halbtonschritte in Am/E–E7 führt zum Leitton von a-Moll?"
     },
     "1056": {
       "sections": [
@@ -1112,7 +1112,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Über C steigt der Sopran von G nach As. Dadurch wird aus dem c-Moll-Dreiklang der Sextakkord von As-Dur. Beim folgenden Fm/A♭ übernimmt der Bass das As."
+            "Über A steigt der Sopran von E nach F. Dadurch wird aus dem a-Moll-Dreiklang der Sextakkord von F-Dur. Beim folgenden Dm/F übernimmt der Bass das F."
           ]
         }
       ],
@@ -1244,11 +1244,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Über F bildet die rechte Hand mit As und C einen f-Moll-Dreiklang. Steht darunter D, ergeben dieselben Töne den halbverminderten Septakkord D–F–As–C."
+            "Über D spielt die rechte Hand F–A–D. So entsteht ein d-Moll-Dreiklang. Steht darunter H, ergeben dieselben Töne den halbverminderten Septakkord H–D–F–A."
           ]
         }
       ],
-      "discuss": "Welches Intervall bildet das As mit jedem der beiden Basstöne?"
+      "discuss": "Welches Intervall bildet das F mit jedem der beiden Basstöne, wenn Sie den Oktavabstand abziehen?"
     },
     "1202": {
       "sections": [
@@ -1456,11 +1456,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der Es-Dur-Dreiklang erhält mit Des eine kleine Septime und wird zur Dominante von As-Dur. In c-Moll ist E♭7 damit die Zwischendominante zur VI. Stufe (V7/VI). Bei der Auflösung steigt G nach As und Des fällt nach C."
+            "Das E ist zunächst die Quinte von Am. In C7 wird es zur Terz und führt als Leitton zum F. Gleichzeitig fällt die kleine Septime B nach A. C7 ist hier die Zwischendominante zur VI. Stufe von a-Moll (V7/VI)."
           ]
         }
       ],
-      "discuss": "Welche Funktion hat das G zuerst in c-Moll und dann in E♭7?"
+      "discuss": "Welche Funktion hat das E zuerst im a-Moll-Dreiklang und dann in C7?"
     },
     "1402": {
       "sections": [
@@ -1511,11 +1511,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "As ist die VI. Stufe von c-Moll. Die Zwischendominante E♭7/G steht in der ersten Umkehrung. Der Bass steigt von G nach As, die Melodie sinkt von Des nach C. Von den Tönen des natürlichen c-Moll wird hier nur D verändert. In Dm7♭5/F erklingt wieder D. Zum Schluss steigt der Leitton H in der Melodie nach C."
+            "F ist die VI. Stufe von a-Moll. Die Zwischendominante C7/E steht in der ersten Umkehrung. Der Bass steigt von E nach F, die Melodie sinkt von B nach A. Für diese Ausweichung wird nur das H zum B erniedrigt. In Bm7♭5/D erklingt wieder H. Zum Schluss steigt der Leitton Gis in der Melodie nach A."
           ]
         }
       ],
-      "discuss": "Welche der Töne Des, D und H brauchen in c-Moll ein zusätzliches Vorzeichen?"
+      "discuss": "Bei welchen der drei Töne B, H und Gis steht im Notenbeispiel ein Versetzungszeichen?"
     },
     "1502": {
       "sections": [
@@ -1578,11 +1578,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der f-Moll-Dreiklang verbindet beide Tonarten. Als zweite Stufe in Es-Dur führt er über B♭7 zur neuen Tonika. Die folgende Kadenz beginnt bereits auf deren Subdominante As-Dur."
+            "Der d-Moll-Dreiklang verbindet beide Tonarten. Als zweite Stufe in C-Dur führt er über G7 zur neuen Tonika. Die folgende Kadenz beginnt bereits auf deren Subdominante F-Dur."
           ]
         }
       ],
-      "discuss": "Wie lösen sich Terz und Septime von B♭7 nach Es-Dur auf?"
+      "discuss": "Wie lösen sich Terz und Septime von G7 nach C-Dur auf?"
     },
     "1603": {
       "sections": [
@@ -1600,11 +1600,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "As-Dur steht in c-Moll auf der sechsten und in f-Moll auf der dritten Stufe. Das Des in Gm7♭5 und der Leitton E in C7 gehören bereits zur Kadenz in f-Moll."
+            "F-Dur steht in a-Moll auf der sechsten und in d-Moll auf der dritten Stufe. Das B in Em7♭5 und der Leitton Cis in A7 gehören bereits zur Kadenz in d-Moll."
           ]
         }
       ],
-      "discuss": "Welche beiden Töne unterscheiden diese Kadenz von einer Rückkehr nach c-Moll?"
+      "discuss": "Welche beiden Töne unterscheiden diese Kadenz von einer Rückkehr nach a-Moll?"
     },
     "1604": {
       "sections": [
@@ -1644,11 +1644,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "G7 löst sich zunächst in die Tonika von c-Moll auf. Nach B♭7 steigt der Bass von b nach c. Das kann wie eine Rückkehr zur ersten Tonika wirken. Spielen Sie Fm/A♭–B♭7–E♭ dazu. Nun hören Sie in Takt 4–5 einen Trugschluss V7–vi in Es-Dur."
+            "E7 löst sich zunächst in die Tonika von a-Moll auf. Nach G7 steigt der Bass von G nach A. Das kann wie eine Rückkehr zur ersten Tonika wirken. Spielen Sie Dm/F–G7–C dazu. Nun hören Sie in den Takten 4 und 5 einen Trugschluss V7–vi in C-Dur."
           ]
         }
       ],
-      "discuss": "Ersetzen Sie Cm in Takt 5 durch E♭. In welcher Fassung erklingt die neue Tonika früher?"
+      "discuss": "Ersetzen Sie Am in Takt 5 durch C. In welcher Fassung erklingt die neue Tonika früher?"
     },
     "1703": {
       "sections": [
@@ -1666,11 +1666,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Bei D7/F♯ liegt die Terz des Dominantseptakkords im Bass. Sie steigt zum g, während die Septime c zum b sinkt, der Terz von Gm. Später gehört der Basston c zum halbverminderten Septakkord der II. Stufe von g-Moll."
+            "Bei B7/D♯ liegt die Terz des Dominantseptakkords im Bass. Sie steigt zum E, während die Septime A zum G sinkt, der Terz von Em. Später gehört der Basston A zum halbverminderten Septakkord der II. Stufe von e-Moll."
           ]
         }
       ],
-      "discuss": "Vergleichen Sie D7/C im Durbeispiel mit D7/F♯. Wie verändert die Umkehrung die Richtung der Basslinie?"
+      "discuss": "Vergleichen Sie D7/C–G/B im Durbeispiel mit B7/D♯–Em. In welchem Fall liegt die Septime der Dominante im Bass, in welchem die Terz? Wie bewegt sich der Bass jeweils?"
     },
     "1801": {
       "sections": [
@@ -1721,11 +1721,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der verminderte Septakkord auf H enthält das As von c-Moll. Bei der Auflösung sinkt As nach G und F nach Es. Der Bass führt in beiden Fällen vom Leitton zur Tonika."
+            "Der verminderte Septakkord auf Gis enthält das F von a-Moll. Bei der Auflösung sinkt F nach E und D nach C. Der Bass führt in beiden Fällen vom Leitton zur Tonika."
           ]
         }
       ],
-      "discuss": "Was ändert sich in der rechten Hand, wenn vor dem Septakkord Fm statt Cm steht?"
+      "discuss": "Was ändert sich in der rechten Hand, wenn vor dem Septakkord Dm statt Am steht?"
     },
     "1902": {
       "sections": [
@@ -1743,11 +1743,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der Basston H erhält den Namen Ces und ist nun die Septime des Akkords D–F–As–Ces. Er sinkt zum B. Die drei übrigen Töne bleiben als Bestandteile von B♭7 liegen."
+            "Der Basston Gis erhält den Namen As und ist nun die Septime des Akkords H–D–F–As. Er sinkt zum G. Die drei übrigen Töne bleiben als Bestandteile von G7 liegen."
           ]
         }
       ],
-      "discuss": "Welche Stimme führt anschließend den neuen Leitton D nach Es?"
+      "discuss": "Welche Stimme führt anschließend den neuen Leitton H nach C?"
     },
     "1903": {
       "sections": [
@@ -1765,11 +1765,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Der Bass ist die Septime von Bdim7/A♭. Deuten wir das H in der Mittelstimme der rechten Hand als Ces um, entsteht Ddim7/A♭, der Leittonseptakkord von es-Moll in zweiter Umkehrung. As ist jetzt die Quinte. Wenn Ces zum B sinkt, wird der Bass zur Septime von B♭7 und löst sich nach unten zum Ges auf."
+            "In Dm/F ist F die Terz, in G♯dim7/F die Septime. In der Mittelstimme der rechten Hand wird Gis zu As umgedeutet. So entsteht Bdim7/F, der verminderte Leittonseptakkord von c-Moll in zweiter Umkehrung. F ist jetzt die Quinte. Wenn As zum G sinkt, wird F zur Septime von G7/F und löst sich nach unten zum Es auf."
           ]
         }
       ],
-      "discuss": "Vergleichen Sie die Fassung mit Beginn in Dur. Welche Hand spielt jeweils Ces? Welcher Finger kann bei der Umdeutung liegen bleiben?"
+      "discuss": "Vergleichen Sie die beiden Fassungen. Im Beispiel von C-Dur nach es-Moll wird H zu Ces, hier Gis zu As. In welcher Hand liegt jeweils der umgedeutete Ton? Welcher Finger kann auf der Taste bleiben?"
     },
     "1951": {
       "sections": [
@@ -1931,11 +1931,11 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "A7/E, der Dominantterzquartakkord von d-Moll, verbindet Cm/E♭ mit Dm/F. Im Bass steigt es zum e, in der Mittelstimme c zum cis. In Takt 2–4 folgen drei große Sexten aufeinander. A7/E löst sich in die neue Tonika mit der Terz im Bass auf. Am Ende steht der Grundton d im Bass."
+            "F♯7/C♯, der Dominantterzquartakkord von h-Moll, verbindet Am/C mit Bm/D. Im Bass steigt C zum Cis, in der Mittelstimme A zum Ais. In den Takten 2 bis 4 folgen drei große Sexten aufeinander. F♯7/C♯ löst sich in die neue Tonika mit der Terz im Bass auf. Am Ende steht der Grundton H im Bass."
           ]
         }
       ],
-      "discuss": "Vergleichen Sie die Bassführung bei beiden Auflösungen von A7. Wie bewegt sich jeweils die Septime g?"
+      "discuss": "Vergleichen Sie die Bassführung bei beiden Auflösungen von F♯7. Wie bewegt sich jeweils die Septime E?"
     },
     "2103": {
       "sections": [
@@ -2371,7 +2371,7 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "In Am(add9) steht H neben der Terz C. Bei Dm(add9) liegt E neben F. Dieses E ist zugleich die große Septime des vorangehenden Fmaj7."
+            "In Am(add9) steht H neben der Terz C. Bei Dm(add9) liegt die None E eine große Septime über der Terz F. Dieses E ist zugleich die große Septime des vorangehenden Fmaj7."
           ]
         }
       ],
@@ -2779,12 +2779,12 @@
         {
           "title": "Im Notenbild",
           "paragraphs": [
-            "Die römischen Ziffern bezeichnen die Akkorde der rechten Hand über dem Orgelpunkt auf der Tonika. Der Bass bleibt auf C.",
-            "Bei Fm7/C und A♭maj7/C bleibt das C Bestandteil der Harmonie. Über dem gleichen Bass führt G-Dur den Leitton H ein. Beim Schritt nach Cm(add9) bleibt D als None erhalten."
+            "Die römischen Ziffern bezeichnen die Akkorde der rechten Hand über dem Orgelpunkt auf der Tonika. Der Bass bleibt auf A.",
+            "Bei Dm7/A und Fmaj7/A bleibt das A Bestandteil der Harmonie. Über dem gleichen Bass führt E-Dur den Leitton Gis ein. Beim Schritt nach Am(add9) bleibt H als None erhalten."
           ]
         }
       ],
-      "discuss": "Welche Töne von G-Dur können in der rechten Hand liegen bleiben, während H zum C steigt?"
+      "discuss": "Welche Töne von E-Dur können in der rechten Hand liegen bleiben, während Gis zum A steigt?"
     },
     "10039": {
       "sections": [

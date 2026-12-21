@@ -261,12 +261,12 @@
         {
           "title": "Two ways to end a phrase in minor",
           "paragraphs": [
-            "In i–iv–V–i the tonic and subdominant triads are minor. Raising the seventh degree of natural minor creates a leading tone and gives V a major third. In C minor, B♭ becomes B natural, so G–B♭–D becomes G–B–D.",
-            "Over G–Cm the inner voice rises by a semitone, B–C (♯7→1). Over Gm–Cm it rises a whole step, B♭–C (7→1). Keep G on top to hear the difference underneath."
+            "In i–iv–V–i the tonic and subdominant triads are minor. Raising the seventh degree of natural minor creates a leading tone and gives V a major third. In A minor, G becomes G♯, so E–G–B becomes E–G♯–B.",
+            "Over E–Am the lowest voice in the right hand rises by a semitone, G♯–A (♯7→1). Over Em–Am it rises a whole step, G–A (7→1). Keep E on top to hear the difference underneath."
           ]
         }
       ],
-      "discuss": "Play G–Cm as written, then Gm–Cm on your instrument. Sing the third of each dominant up to C. Which ending sounds more conclusive?"
+      "discuss": "Play E–Am as written, then Em–Am. Sing the third of each dominant up to A. Which ending sounds more conclusive?"
     },
     "102": {
       "sections": [
@@ -291,11 +291,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In bars 2 and 3 the right hand keeps F and A♭. The lowest note of that hand rises from C to D, producing the diminished triad D–F–A♭. With its third F in the bass, the triad is in first inversion (ii°6)."
+            "In bars 2 and 3 the right hand keeps D and F. The lowest note of that hand rises from A to B, producing the diminished triad B–D–F. With its third D in the bass, the triad is in first inversion (ii°6)."
           ]
         }
       ],
-      "discuss": "Which bass note changes from the root of Fm to the third of Ddim/F? Where does it go next?"
+      "discuss": "Which bass note changes from the root of Dm to the third of Bdim/D? Where does it go next?"
     },
     "103": {
       "sections": [
@@ -320,12 +320,12 @@
         {
           "title": "Extending a phrase in minor",
           "paragraphs": [
-            "In C minor, Cm and A♭ share C and E♭ (1 and 3). A♭ and Fm share C and A♭ (1 and 6). A♭ is the sixth degree of C natural minor, so the A♭ major triad is VI.",
+            "In A minor, Am and F share A and C (1 and 3). F and Dm share A and F (1 and 6). F is the sixth degree of A natural minor, so the F major triad is VI.",
             "Play i–iv–V–i, then i–VI–iv–V–i, with the same number of beats per chord. Here VI prolongs the opening tonic harmony. The minor subdominant prepares the major dominant, which leads back to i."
           ]
         }
       ],
-      "discuss": "Play Cm–A♭–Fm. Hold the two common notes in the right hand at each change. Which note stays in place through all three chords?"
+      "discuss": "Play Am–F–Dm. Hold the two common notes in the right hand at each change. Which note stays in place through all three chords?"
     },
     "201": {
       "sections": [
@@ -963,7 +963,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In the opening figure, iv64 decorates i over a tonic bass. At the cadence, K64 shares its bass with V7. In C minor, the upper C and E♭ then descend to B and D."
+            "In the opening figure, iv64 decorates i over a tonic bass. At the cadence, K64 shares its bass E with V7. Above it, A and C descend to G♯ and B."
           ]
         }
       ],
@@ -1051,11 +1051,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor, the first D in the bass passes beneath Cm. On the second D, B natural enters above it and turns the harmony into G/D. That B then resolves up to C."
+            "In the first bar, B passes between A and C in the bass while the right hand holds Am. In bar 3 the same passing B supports E/B. Listen for the G♯ in the right hand resolving up to A."
           ]
         }
       ],
-      "discuss": "Play the two middle sonorities over D. Which one contains a leading tone?"
+      "discuss": "Play the two sonorities over B. Which one contains a leading tone?"
     },
     "1054": {
       "sections": [
@@ -1095,11 +1095,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor, A♭ in the bass falls to G. That G supports both Cm/G and G7. Above it, the fourth and sixth each resolve down by a semitone."
+            "In A minor, F in the bass falls to E. That E supports both Am/E and E7. Above it, the fourth and sixth each resolve down by a semitone."
           ]
         }
       ],
-      "discuss": "Keep G in the bass and play the two descending lines separately. Which one carries the leading tone into the final Cm?"
+      "discuss": "Keep E in the bass and play the two descending lines separately. Which one carries the leading tone into the final Am?"
     },
     "1056": {
       "sections": [
@@ -1117,7 +1117,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor the top voice rises from G to A♭ as the bass holds C. The new note is the root of A♭ major. It stays on top as the bass moves down to A♭ under Fm."
+            "In A minor the top voice rises from E to F as the bass holds A. The new note is the root of F major. It stays on top as the bass moves down to F under Dm."
           ]
         }
       ],
@@ -1249,11 +1249,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor the right hand plays F, A♭ and C in both versions, with F on top. Changing the bass from F to D turns the minor triad into a half-diminished seventh chord."
+            "In bars 3 and 7 the right hand plays F, A and D, with D on top. Changing the bass from D to B turns the minor triad Dm into the half-diminished seventh chord Bm7♭5."
           ]
         }
       ],
-      "discuss": "Which note of Fm forms a diminished fifth above D, ignoring the extra octaves?"
+      "discuss": "Which note of Dm forms a diminished fifth above B, ignoring the extra octaves?"
     },
     "1202": {
       "sections": [
@@ -1461,11 +1461,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor, G already belongs to the scale. E♭7 (V7/VI) gives it a new role as the leading tone to A♭ (VI). The added D♭, the seventh of E♭7, falls to C."
+            "In A minor, E already belongs to the scale. C7 (V7/VI) gives it a new role as the leading tone to F (VI). The added B♭, the seventh of C7, falls to A."
           ]
         }
       ],
-      "discuss": "What interval do G and D♭ form, and what interval do they reach in A♭?"
+      "discuss": "What interval do B♭ and E form, and what interval do they reach in F major?"
     },
     "1402": {
       "sections": [
@@ -1516,11 +1516,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "A♭ is VI in C minor. E♭7/G, a secondary dominant in first inversion, leads to it. The bass G rises to A♭ as D♭ in the melody falls to C. D♭ is the only alteration to the natural minor scale needed here. D natural returns in Dm7♭5/F. The final leading tone B rises to C in the melody."
+            "F is VI in A minor. C7/E, a secondary dominant in first inversion, leads to it. The bass E rises to F as B♭ in the melody falls to A. B♭ is the only alteration to A natural minor needed for this turn. B natural returns in Bm7♭5/D. The final leading tone G♯ rises to A in the melody."
           ]
         }
       ],
-      "discuss": "Which of D♭, D natural and B natural need accidentals in C minor?"
+      "discuss": "Which of the notes B♭ in bar 3, B in bar 5 and G♯ in bar 6 need accidentals in A minor?"
     },
     "1502": {
       "sections": [
@@ -1583,7 +1583,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor, Fm is iv. In E♭ major the same triad is ii. The D in B♭7 rises to E♭ while A♭ descends to G, the third of the new tonic."
+            "In A minor, Dm is iv. In C major the same triad is ii. The B in G7 rises to C while F descends to E, the third of the new tonic."
           ]
         }
       ],
@@ -1605,11 +1605,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "A♭ major is VI in C minor and III in F minor. The D♭ in Gm7♭5 belongs to the new minor scale, and E natural in C7 leads to F."
+            "F major is VI in A minor and III in D minor. The B♭ in Em7♭5 belongs to the new minor scale, and C♯ in A7 leads to D."
           ]
         }
       ],
-      "discuss": "How would you spell the supertonic seventh of C minor? Which pitches distinguish it from the one in F minor?"
+      "discuss": "How would you spell the supertonic seventh of A minor? Which pitches distinguish it from the one in D minor?"
     },
     "1604": {
       "sections": [
@@ -1649,11 +1649,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "G7 first resolves to the tonic of C minor. After B♭7 the bass rises from B♭ to C. This may sound like a return to the original tonic. Add Fm/A♭–B♭7–E♭. Bars 4–5 now sound like a deceptive V7–vi in E♭ major."
+            "E7 first resolves to the tonic of A minor. After G7 the bass rises from G to A. This may sound like a return to the original tonic. Add Dm/F–G7–C. Bars 4–5 now sound like a deceptive V7–vi in C major."
           ]
         }
       ],
-      "discuss": "Replace Cm in bar 5 with E♭. Which version introduces the new tonic sooner?"
+      "discuss": "Replace Am in bar 5 with C. Which version introduces the new tonic sooner?"
     },
     "1703": {
       "sections": [
@@ -1671,11 +1671,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In D7/F♯ the third of the dominant seventh is in the bass. It rises to G while the seventh, C, falls to B♭, the third of Gm. Later the bass C belongs to the half-diminished seventh on degree 2 of G minor."
+            "In B7/D♯ the third of the dominant seventh is in the bass. It rises to E while the seventh, A, falls to G, the third of Em. In bar 6, A returns in the bass as the third of F♯m7♭5, the supertonic seventh of E minor."
           ]
         }
       ],
-      "discuss": "Compare D7/C in the major example with D7/F♯ here. How does the inversion affect the direction of the bass?"
+      "discuss": "Compare D7/C–G/B in the major example with B7/D♯–Em here. How does the inversion of the dominant seventh affect the direction of the bass?"
     },
     "1801": {
       "sections": [
@@ -1726,11 +1726,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor, Bdim7 takes B natural from harmonic minor. Approaching it from Fm lets F and A♭ stay put while the bass moves to B and the top voice rises to D."
+            "In A minor, G♯dim7 takes G♯ from harmonic minor. Approaching it from Dm lets D and F stay put while the bass moves to G♯ and the top voice rises to B."
           ]
         }
       ],
-      "discuss": "Compare the two approaches. How many voices need to move from Cm to Bdim7 and from Fm to Bdim7?"
+      "discuss": "Compare the two approaches. How many voices need to move from Am to G♯dim7 and from Dm to G♯dim7?"
     },
     "1902": {
       "sections": [
@@ -1748,7 +1748,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In C minor the bass B is a leading tone. Respelled C♭, it becomes the seventh of Ddim7 and falls to B♭. The three upper notes stay put, giving B♭7 before E♭ major."
+            "In A minor the bass G♯ is a leading tone. Respelled A♭, it becomes the seventh of Bdim7 and falls to G. The three upper notes stay put, giving G7 before C major."
           ]
         }
       ],
@@ -1770,11 +1770,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The bass is the seventh of Bdim7/A♭. Respelling B in the middle of the right hand as C♭ gives Ddim7/A♭, the leading-tone seventh chord of E♭ minor in second inversion. A♭ is now the fifth. When C♭ falls to B♭, the bass becomes the seventh of B♭7 and resolves down to G♭."
+            "In Dm/F the bass is the third. In G♯dim7/F it becomes the seventh. Respelling G♯ in the middle of the right hand as A♭ gives Bdim7/F, the leading-tone seventh chord of C minor in second inversion. F is now the fifth. When A♭ falls to G, the bass becomes the seventh of G7 and resolves down to E♭."
           ]
         }
       ],
-      "discuss": "Compare this with the version starting in major. Which hand plays C♭ in each case? Which finger can stay down as the spelling changes?"
+      "discuss": "In the example starting in C major, B becomes C♭. Here G♯ becomes A♭. Which hand plays the respelled note in each example? Which finger can stay down as the spelling changes?"
     },
     "1951": {
       "sections": [
@@ -1936,11 +1936,11 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "A7/E, the dominant seventh of D minor in second inversion, connects Cm/E♭ and Dm/F. E♭ rises to E in the bass as C rises to C♯ in the middle voice. Bars 2–4 give three consecutive major sixths. A7/E resolves to the new tonic with its third in the bass. At the end D itself is in the bass."
+            "F♯7/C♯, the dominant seventh of B minor in second inversion, connects Am/C and Bm/D. C rises to C♯ in the bass as A rises to A♯ in the middle voice. Bars 2–4 give three consecutive major sixths. F♯7/C♯ resolves to the new tonic with its third in the bass. At the end B itself is in the bass."
           ]
         }
       ],
-      "discuss": "Compare the bass in the two resolutions of A7. What does its seventh, G, do each time?"
+      "discuss": "Compare the bass in the two resolutions of F♯7. What does its seventh, E, do each time?"
     },
     "2103": {
       "sections": [
@@ -2376,7 +2376,7 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "In Am(add9), B is the added ninth. It becomes the fifth of Em. Hold E just below the top F through Fmaj7 and Dm(add9). This E is first a major seventh, then a ninth."
+            "In Am(add9), B is the added ninth. It becomes the fifth of Em. Hold the top E through Fmaj7 and Dm(add9). This E is first a major seventh, then a ninth."
           ]
         }
       ],
@@ -2784,12 +2784,12 @@
         {
           "title": "In the score",
           "paragraphs": [
-            "The Roman numerals refer to the right-hand chords over the tonic pedal. The bass stays on C.",
-            "In C minor, C serves as the root of Cm(add9), the fifth of Fm7 and the third of A♭maj7. Over that same low C, G major brings in the leading tone B."
+            "The Roman numerals refer to the right-hand chords over the tonic pedal. The bass stays on A.",
+            "In A minor, A serves as the root of Am(add9), the fifth of Dm7 and the third of Fmaj7. Over that same low A, E major brings in the leading tone G♯."
           ]
         }
       ],
-      "discuss": "Which two notes of G major also belong to Cm(add9)? Which one needs to move?"
+      "discuss": "Which two notes of E major also belong to Am(add9)? Which one needs to move?"
     },
     "10039": {
       "sections": [

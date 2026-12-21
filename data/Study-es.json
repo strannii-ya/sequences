@@ -259,12 +259,12 @@
         {
           "title": "Sonoridad y aplicación práctica en el modo menor",
           "paragraphs": [
-            "En i–iv–V–i, la tónica (T) y la subdominante (S) son menores. La dominante (D) es mayor porque el séptimo grado de la escala menor natural se eleva un semitono. En do menor, el si♭ pasa a ser si natural, la sensible.",
-            "En Cm–Fm–G–Cm, la sensible (si natural) asciende un semitono hasta la tónica (♯7→1). Al sustituir G por Gm, el si♭ asciende un tono entero (7→1). Compare los dos finales de frase y elija cuál usaría para cerrar la melodía de una canción."
+            "En i–iv–V–i, la tónica y la subdominante son menores. La dominante es mayor porque el séptimo grado de la escala menor natural se eleva un semitono. En la menor, el sol pasa a ser sol♯, la sensible.",
+            "En Am–Dm–E–Am, la sensible asciende un semitono hasta la tónica (♯7→1). Al sustituir E por Em, el sol natural asciende un tono entero (7→1). Compare los dos finales de frase y elija cuál usaría para cerrar la melodía de una canción."
           ]
         }
       ],
-      "discuss": "Toque el ejemplo en do menor. Repítalo sustituyendo G por Gm. Cante la tercera de cada acorde de dominante y su resolución. ¿Qué diferencia oye entre si–do y si♭–do?"
+      "discuss": "Toque el ejemplo en la menor. Repítalo sustituyendo E por Em. Cante la tercera de cada acorde de dominante y su resolución. ¿Qué diferencia oye entre sol♯–la y sol–la?"
     },
     "102": {
       "sections": [
@@ -289,11 +289,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "En los compases 2 y 3 la mano derecha mantiene fa y la♭. La voz inferior de esa mano sube de do a re. Así se forma la tríada disminuida re–fa–la♭. Con su tercera en el bajo, la tríada está en primera inversión (ii°6)."
+            "En los compases 2 y 3 la mano derecha mantiene re y fa. La voz grave de esa mano hace el movimiento la–si. Así se forma la tríada disminuida si–re–fa. Con su tercera en el bajo, la tríada está en primera inversión (ii°6)."
           ]
         }
       ],
-      "discuss": "¿Qué nota del bajo pasa de ser la fundamental de Fm a ser la tercera de Ddim/F? ¿Hacia dónde se mueve después?"
+      "discuss": "¿Qué nota del bajo pasa de ser la fundamental de Dm a ser la tercera de Bdim/D? ¿Hacia dónde se mueve después?"
     },
     "103": {
       "sections": [
@@ -318,12 +318,12 @@
         {
           "title": "Sonoridad y aplicación práctica en el modo menor",
           "paragraphs": [
-            "En Cm–A♭–Fm, los dos primeros acordes comparten do y mi♭ (grados 1 y 3), y los dos últimos, do y la♭ (grados 1 y 6). La♭ es el sexto grado de do menor natural, por lo que la tríada de la♭ mayor se cifra VI.",
-            "Compare Cm–Fm–G–Cm con Cm–A♭–Fm–G–Cm. En este ejemplo, VI prolonga la función de tónica antes de iv. La subdominante menor prepara la dominante mayor (V), que resuelve en i. Escuche cuánto se retrasa la cadencia si conserva la misma duración para cada acorde."
+            "En Am–F–Dm, los dos primeros acordes comparten la y do (grados 1 y 3), y los dos últimos, la y fa (grados 1 y 6). Fa es el sexto grado de la menor natural, por lo que la tríada de fa mayor se cifra VI.",
+            "Compare Am–Dm–E–Am con Am–F–Dm–E–Am. En este ejemplo, VI prolonga la función de tónica antes de iv. La subdominante menor prepara la dominante mayor (V), que resuelve en i. Escuche cuánto se retrasa la cadencia si conserva la misma duración para cada acorde."
           ]
         }
       ],
-      "discuss": "En do menor, toque i–VI–iv. ¿Qué dos notas de la tríada de tónica permanecen en el segundo acorde? Mantenga pulsadas esas teclas al cambiar de acorde. ¿Qué dos notas puede mantener en el enlace siguiente?"
+      "discuss": "En la menor, toque i–VI–iv. ¿Qué dos notas de la tríada de tónica permanecen en el segundo acorde? Mantenga pulsadas esas teclas al cambiar de acorde. ¿Qué dos notas puede mantener en el enlace siguiente?"
     },
     "201": {
       "sections": [
@@ -961,7 +961,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "Fm/C adorna la tónica sobre el bajo de do. Cerca del final, el bajo de sol sostiene Cm/G y G7 mientras do y mi♭ bajan a si y re."
+            "Dm/A adorna la tónica sobre el bajo de la. Cerca del final, el bajo de mi sostiene Am/E y E7 mientras la y do bajan a sol♯ y si."
           ]
         }
       ],
@@ -1049,11 +1049,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "El bajo repite do, re y mi♭. La primera vez, re es una nota de paso bajo Cm. La segunda vez sostiene una tríada de sol mayor."
+            "El bajo repite la–si–do. La primera vez, si es una nota de paso bajo Am. La segunda vez sostiene una tríada de mi mayor."
           ]
         }
       ],
-      "discuss": "¿Qué nota de la mano derecha anuncia la vuelta a Cm/E♭ en el segundo giro?"
+      "discuss": "¿Qué nota de la mano derecha anuncia la vuelta a Am/C en el segundo giro?"
     },
     "1054": {
       "sections": [
@@ -1093,11 +1093,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "El la♭ del bajo baja a sol. Sobre ese sol, la cuarta y la sexta menor de Cm/G descienden por semitono al pasar a G7."
+            "El bajo desciende de fa a mi. Sobre ese mi, la cuarta y la sexta menor de Am/E descienden un semitono cada una al pasar a E7."
           ]
         }
       ],
-      "discuss": "¿Qué voz vuelve a do al resolver G7 en Cm? ¿Qué hace el bajo?"
+      "discuss": "Al resolver E7 en Am, ¿en qué voz vuelve a oírse la tónica tras el sol♯? ¿Qué hace el bajo?"
     },
     "1056": {
       "sections": [
@@ -1115,11 +1115,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "El sol de Cm sube a la♭. El do del bajo se mantiene como tercera de A♭/C y el mi♭ queda en una voz interior."
+            "El mi de Am sube a fa. El bajo mantiene la, que pasa a ser la tercera de F/A. El do se queda en una voz interior."
           ]
         }
       ],
-      "discuss": "¿Qué intervalo recorre el bajo entre Fm/A♭ y G?"
+      "discuss": "¿Qué intervalo recorre el bajo entre Dm/F y E?"
     },
     "1057": {
       "sections": [
@@ -1247,7 +1247,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "El fa de la melodía es primero la fundamental de Fm y después la tercera de Dm7♭5. La mano derecha conserva la♭, do y fa."
+            "El re de la melodía es primero la fundamental de Dm y después la tercera de Bm7♭5. En ambos compases, la mano derecha toca fa, la y re."
           ]
         }
       ],
@@ -1459,11 +1459,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "En E♭7, el sol sube a la♭ y el re♭ desciende a do. La cadencia posterior con Fm y G7 confirma do menor."
+            "Al pasar de C7 a F, el mi sube a fa y el si♭ desciende a la. La cadencia posterior con Dm y E7 confirma la menor."
           ]
         }
       ],
-      "discuss": "¿Qué función cumple el sol en E♭7 y cuál en G7?"
+      "discuss": "¿Qué función cumple el mi en C7 y cuál en E7?"
     },
     "1402": {
       "sections": [
@@ -1514,11 +1514,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "En do menor, la♭ es el VI grado. E♭7/G, dominante secundaria en primera inversión, conduce a ese grado. El bajo sube de sol a la♭ mientras la melodía baja de re♭ a do. Solo se ha alterado el re de la escala menor natural. Re natural vuelve en Dm7♭5/F. Al final, el si natural de G7 asciende a do en la melodía."
+            "En la menor, fa es el VI grado. C7/E, dominante secundaria en primera inversión, conduce a ese grado. El bajo sube de mi a fa mientras la melodía baja de si♭ a la. Para este giro basta con rebajar el si de la escala menor natural. En Bm7♭5/D vuelve el si natural. Al final, el sol♯ de E7 asciende a la en la melodía."
           ]
         }
       ],
-      "discuss": "¿Cuáles de las notas re♭, re natural y si natural necesitan una alteración accidental en do menor?"
+      "discuss": "¿Cuáles de las notas si♭, si natural y sol♯ necesitan una alteración escrita en este ejemplo en la menor?"
     },
     "1502": {
       "sections": [
@@ -1581,11 +1581,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "Fm enlaza las dos tonalidades. Al pasar a B♭7, el la♭ se mantiene como séptima y desciende a sol mientras re asciende a mi♭."
+            "Dm enlaza las dos tonalidades. Al pasar a G7, el fa se mantiene como séptima y desciende a mi mientras el si asciende a do."
           ]
         }
       ],
-      "discuss": "¿Qué intervalo forman re y la♭ antes de resolver?"
+      "discuss": "¿Qué intervalo forman si y fa antes de resolver?"
     },
     "1603": {
       "sections": [
@@ -1603,11 +1603,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "La♭ mayor ocupa el sexto grado en do menor y el tercero en fa menor. El re♭ del acorde semidisminuido y el mi natural de C7 preparan la nueva tónica."
+            "Fa mayor ocupa el sexto grado en la menor y el tercero en re menor. El si♭ del acorde semidisminuido y el do♯ de A7 preparan la nueva tónica."
           ]
         }
       ],
-      "discuss": "¿Qué grado de fa menor representa cada una de esas dos notas?"
+      "discuss": "¿Qué grado de re menor representa cada una de esas dos notas?"
     },
     "1604": {
       "sections": [
@@ -1647,11 +1647,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "G7 resuelve primero en la tónica de do menor. Después de B♭7 el bajo sube de si♭ a do. Puede parecer un regreso a la tónica inicial. Añada Fm/A♭–B♭7–E♭. Ahora se oye en los compases 4–5 un giro de engaño V7–vi en mi♭ mayor."
+            "E7 resuelve primero en la tónica de la menor. Después de G7 el bajo sube de sol a la. Puede parecer un regreso a la tónica inicial. Añada Dm/F–G7–C. Ahora se oye en los compases 4–5 un giro de engaño V7–vi en do mayor."
           ]
         }
       ],
-      "discuss": "Sustituya Cm en el compás 5 por E♭. ¿En qué versión aparece antes la nueva tónica?"
+      "discuss": "Sustituya Am en el compás 5 por C. ¿En qué versión aparece antes la nueva tónica?"
     },
     "1703": {
       "sections": [
@@ -1669,11 +1669,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "En D7/F♯ la tercera de la séptima de dominante está en el bajo. Sube a sol mientras la séptima, do, baja a si♭, tercera de Gm. Más tarde el do del bajo pertenece al acorde semidisminuido de séptima del II grado de sol menor."
+            "En B7/D♯, el bajo lleva el re♯, tercera del acorde de séptima de dominante. Sube a mi mientras la séptima, la, baja a sol, tercera de Em. Más tarde, el la del bajo pertenece al acorde de séptima semidisminuida sobre el II grado de mi menor."
           ]
         }
       ],
-      "discuss": "Compare D7/C del ejemplo en mayor con D7/F♯. ¿Cómo afecta la inversión a la dirección del bajo?"
+      "discuss": "Compare D7/C–G/B del ejemplo en mayor con B7/D♯–Em. ¿Cómo afecta la inversión de la dominante a la dirección del bajo?"
     },
     "1801": {
       "sections": [
@@ -1724,11 +1724,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "En do menor, el acorde de séptima disminuida reúne si, re, fa y la♭. La segunda vez, Fm prepara dos de esas notas."
+            "En la menor, el acorde de séptima disminuida sobre la sensible reúne sol♯, si, re y fa. La segunda vez, Dm prepara dos de esas notas."
           ]
         }
       ],
-      "discuss": "¿Qué notas conserva la mano derecha al pasar de Fm a Bdim7?"
+      "discuss": "¿Qué notas conserva la mano derecha al pasar de Dm a G♯dim7?"
     },
     "1902": {
       "sections": [
@@ -1746,7 +1746,7 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "El si del bajo se escribe ahora do♭, séptima disminuida sobre re. Desciende a si♭ mientras las tres voces superiores se mantienen."
+            "El sol♯ del bajo se escribe ahora la♭, séptima disminuida sobre si. Desciende a sol mientras las tres voces superiores se mantienen."
           ]
         }
       ],
@@ -1768,11 +1768,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "El bajo es la séptima de Bdim7/A♭. Si escribimos el si de la voz intermedia de la mano derecha como do♭, resulta Ddim7/A♭, séptima disminuida de sensible de mi♭ menor en segunda inversión. La♭ es ahora la quinta. Cuando do♭ baja a si♭, el bajo pasa a ser la séptima de B♭7 y resuelve en sol♭."
+            "El fa del bajo es la séptima de G♯dim7/F. Al escribir el sol♯ de la voz intermedia de la mano derecha como la♭, obtenemos Bdim7/F, acorde de séptima disminuida sobre la sensible de do menor en segunda inversión. Fa es ahora la quinta. Cuando la♭ baja a sol, el fa del bajo pasa a ser la séptima de G7/F y resuelve en mi♭."
           ]
         }
       ],
-      "discuss": "Compare con la versión que comienza en mayor. ¿Qué mano toca do♭ en cada caso? ¿Qué dedo puede mantener la tecla al cambiar la escritura?"
+      "discuss": "En la versión que comienza en do mayor, la nota si pasa a escribirse como do♭. Aquí el sol♯ se escribe como la♭. ¿Qué mano toca la nota que cambia de nombre en cada caso? ¿Qué dedo puede mantener la tecla al cambiar la escritura?"
     },
     "1951": {
       "sections": [
@@ -1934,11 +1934,11 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "A7/E, séptima de dominante de re menor en segunda inversión, enlaza Cm/E♭ con Dm/F. El mi♭ del bajo sube a mi mientras el do de la voz intermedia sube a do♯. En los compases 2–4 se oyen tres sextas mayores seguidas. A7/E resuelve en la nueva tónica con la tercera en el bajo. Al final el bajo llega a re."
+            "F♯7/C♯, séptima de dominante de si menor en segunda inversión, enlaza Am/C con Bm/D. El bajo sube de do a do♯ y una voz intermedia hace el movimiento la–la♯. En los compases 2–4 se oyen tres sextas mayores seguidas. F♯7/C♯ resuelve en la nueva tónica con la tercera en el bajo. Al final el bajo llega a si."
           ]
         }
       ],
-      "discuss": "Compare el bajo en las dos resoluciones de A7. ¿Qué hace en cada caso la séptima, sol?"
+      "discuss": "Compare el bajo en las dos resoluciones de F♯7. ¿Qué hace en cada caso la séptima, mi?"
     },
     "2103": {
       "sections": [
@@ -2782,12 +2782,12 @@
         {
           "title": "En la partitura",
           "paragraphs": [
-            "Los números romanos indican los acordes de la mano derecha sobre el pedal de tónica. El bajo permanece en do.",
-            "El do del bajo forma parte de Cm(add9), Fm7 y A♭maj7. Al entrar G, la sensible si suena sobre ese mismo do."
+            "Los números romanos indican los acordes de la mano derecha sobre el pedal de tónica. El bajo permanece en la.",
+            "La nota la forma parte de Am(add9), Dm7 y Fmaj7. Al entrar E, la sensible sol♯ suena sobre ese mismo la."
           ]
         }
       ],
-      "discuss": "¿Qué dos notas de G se conservan al recuperar Cm(add9)?"
+      "discuss": "¿Qué dos notas de E se conservan al recuperar Am(add9)?"
     },
     "10039": {
       "sections": [
