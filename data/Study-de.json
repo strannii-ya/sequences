@@ -37,6 +37,7 @@
     "Analyse, Improvisation und ein eigenes Stück"
   ],
   "goal": "Eine Melodie mit drei Akkorden begleiten und das Ende der Phrase hören",
+  "purpose": "Am Ende der Melodie erklingt zweimal derselbe Ton. Wie hört man beim zweiten Mal, dass die Phrase zu Ende ist? Liegt der Ton auf der fünften Stufe, spielen Sie dazu erst die Dominante, dann die Tonika. Die Melodie bleibt auf demselben Ton, die Begleitung schließt die Phrase ab.",
   "preparation": [
     "Singen Sie E–F–D–C. Halten Sie auf D inne und hören Sie den letzten Ton innerlich voraus.",
     "Spielen Sie zur Melodie den Bass C–F–G–C. Ergänzen Sie dann jeden Basston zu einem Dreiklang."
@@ -3232,6 +3233,7 @@
   "reading": [
     {
       "goal": "Zwei verwandte Phrasen als Frage und Antwort gestalten",
+      "purpose": "Manchmal klingt schon die erste Strophenzeile wie das Ende des Liedes. Lassen Sie die erste Zeile auf der Dominante ausklingen und schließen Sie erst die zweite auf der Tonika. Nach der ersten Zeile erwartet man eine Fortsetzung. So bilden beide Zeilen zusammen einen musikalischen Gedanken.",
       "preparation": [
         "Spielen Sie I–vi–ii–V und machen Sie eine kurze Pause.",
         "Beginnen Sie wieder mit I–vi. Schließen Sie diesmal mit V–I."
@@ -3281,6 +3283,7 @@
     },
     {
       "goal": "Dreiklänge in Quintfällen verbinden und eine Folge zum Kreis schließen",
+      "purpose": "Bis der Solist einsetzt, können Sie dasselbe Vorspiel wiederholen. In der Folge I–V–vi–IV eröffnet die Tonika jede neue Runde. Wenn Sie zum Schluss kommen wollen, spielen Sie vi–ii–V–I. Jetzt fällt die Tonika ans Ende der Phrase.",
       "preparation": [
         "Spielen Sie in C-Dur auf jeder weißen Taste einen leitereigenen Dreiklang.",
         "Spielen Sie die Dreiklänge jetzt in der Reihenfolge I–IV–vii°–iii–vi–ii–V–I."
@@ -3330,6 +3333,7 @@
     },
     {
       "goal": "Mit einem Halbton die Rückkehr zur Molltonika verstärken",
+      "purpose": "Mitten im Lied führt v–i sanft zur Molltonika zurück. Probieren Sie für die letzte Zeile V–i. Der Bass bleibt gleich, doch in der Oberstimme hören Sie jetzt den Halbtonschritt ♯7–1. So klingt der Schluss entschiedener.",
       "preparation": [
         "Spielen Sie i–iv–v–i in a-Moll. Singen Sie über den letzten Akkorden G–A.",
         "Wiederholen Sie die Folge mit der Durdominante und singen Sie Gis–A."
@@ -3377,6 +3381,7 @@
     },
     {
       "goal": "Von der IV. zur I. Stufe mit Halbtonschritten in der Oberstimme",
+      "purpose": "Der Sänger hält den letzten Ton aus, den Grundton der Durtonart. Was spielen Sie dazu? Probieren Sie IV–iv–I. Während die Singstimme auf einem Ton bleibt, antwortet das Klavier mit der kurzen Melodie 6–♭6–5.",
       "preparation": [
         "Spielen Sie IV–I in C-Dur und halten Sie C fest.",
         "Schieben Sie die Mollsubdominante iv dazwischen. Singen Sie 6–♭6–5."
@@ -3425,6 +3430,7 @@
     },
     {
       "goal": "Die Klangfarbe einer Phrase bei gleichbleibender Tonika verändern",
+      "purpose": "Spielen Sie vor dem Refrain ♭VI–♭VII–I. Die Grundtöne dieser Durdreiklänge steigen in Ganztonschritten an. Lassen Sie die Melodie mit dem Bass aufsteigen, sodass die Phrase beim ersten Wort des Refrains ihren Höhepunkt erreicht.",
       "preparation": [
         "Spielen Sie in C-Dur I–IV–I und anschließend I–♭VII–IV–I.",
         "Vergleichen Sie in a-Moll i–iv–i und i–IV–i. Halten Sie A in einer Stimme fest."
@@ -3473,6 +3479,7 @@
     },
     {
       "goal": "Mit derselben Dominante zwei verschiedene Schlüsse vorbereiten",
+      "purpose": "Die Melodie hat die erste Stufe schon erreicht, doch der Sänger hat noch eine Zeile vor sich. Spielen Sie in Dur zum Melodieschritt 7–1 die Akkorde V7–vi. Der letzte Ton wird zur Terz des Molldreiklangs, die Phrase geht weiter. Spielen Sie am Liedende zu denselben Tönen V7–I.",
       "preparation": [
         "Spielen Sie V7–I in C-Dur. Singen Sie 7–1, dann 4–3.",
         "Wiederholen Sie beide Linien mit A als letztem Basston anstelle von C."
@@ -3520,6 +3527,7 @@
     },
     {
       "goal": "Die Dominante über die II. Stufe vorbereiten und den Unterschied zwischen Dur und Moll hören",
+      "purpose": "Die Melodie verweilt auf der sechsten Stufe der Durtonleiter. Damit die Begleitung in Bewegung bleibt, wechseln Sie von IVmaj7 zu ii7. Drei Töne können Sie liegen lassen, während im Bass schon die Quintfallfolge 2–5–1 beginnt.",
       "preparation": [
         "Spielen Sie rechts F–A–C. Nehmen Sie im Bass erst F, dann D.",
         "Halten Sie D im Bass und senken Sie A einen Halbton. Vergleichen Sie die beiden Septakkorde."
@@ -3568,6 +3576,7 @@
     },
     {
       "goal": "Vom Leitton zur Tonika gelangen und die Auflösung hinauszögern",
+      "purpose": "Wie lässt sich in Dur die Klangfarbe der Mollsubdominante einen Takt länger halten? Schieben Sie zwischen iv und I den verminderten Leittonseptakkord ein. Die ♭6 klingt weiter und sinkt genau dann zur 5, wenn der Bass von 7 auf 1 steigt.",
       "preparation": [
         "Spielen Sie in C-Dur H–D–F–A und lösen Sie den Akkord zur Tonika auf.",
         "Wiederholen Sie die Folge mit As. Hören Sie, wie sich der letzte Schritt der Oberstimme zu G verändert."
@@ -3617,6 +3626,7 @@
     },
     {
       "goal": "Kadenzvorbereitung und Durchgang am Bass und am Rhythmus erkennen",
+      "purpose": "Die Melodie hat die erste Stufe schon erreicht, doch die Phrase soll erst im nächsten Takt enden. Spielen Sie K64–V7 über der fünften Stufe im Bass. Über diesem Bass verlangen selbst die vertrauten Töne der Tonika nach einer Fortsetzung. Den Schluss können Sie sich für die nächste Eins aufheben.",
       "preparation": [
         "Halten Sie in C-Dur G im Bass. Spielen Sie rechts C und E, dann H und D.",
         "Beginnen Sie mit ii⁶. Wenn H und D über dem Bass G erklingen, ergänzen Sie F und lösen Sie V7 nach I auf."
@@ -3667,6 +3677,7 @@
     },
     {
       "goal": "Die gewählten Akkorde mit einer fließenden Bassmelodie verbinden",
+      "purpose": "Geben Sie dem Bass in der zweiten Strophe eine Gegenmelodie. Wenn Sie in der ersten Strophe I–V–vi–iii–IV gespielt haben, versuchen Sie es jetzt mit I–V⁶–vi–iii⁶–IV. Der Bass singt 1–7–6–5–4, während die Gitarre dieselben Dreiklänge weiterspielt.",
       "preparation": [
         "Spielen Sie I–V–vi mit den Grundtönen im Bass.",
         "Lassen Sie die rechte Hand unverändert. Spielen Sie im Bass 1–7–6 anstelle von 1–5–6."
@@ -3716,6 +3727,7 @@
     },
     {
       "goal": "Die Harmonie über einem Basston oder einer wiederkehrenden Bassfigur wechseln",
+      "purpose": "Wie hebt sich das Vorspiel von der Strophe ab, wenn beide dieselben Akkorde haben? Halten Sie im Vorspiel unter der ganzen Folge i–iv–V7–i den Grundton der Tonart im Bass. Sobald der Gesang einsetzt, wiederholen Sie die Figur 1–5–7–1. Schon an der linken Hand hört man, wo die Strophe beginnt.",
       "preparation": [
         "Spielen Sie rechts I–IV–V–I ohne Bass.",
         "Wiederholen Sie die Folge zweimal, zuerst über einer liegenden 1 und dann über 5."
@@ -3764,6 +3776,7 @@
     },
     {
       "goal": "Eine neue Begleitung für dieselbe Melodie finden",
+      "purpose": "Der Sänger wiederholt in der zweiten Strophe die Melodie der ersten. Wie können Sie die Begleitung variieren? Spielen Sie zur vierten Stufe der Durtonleiter zuerst IV und bei der Wiederholung ii7. Derselbe Ton ist erst Grundton eines Durdreiklangs, dann Terz eines Mollseptakkords.",
       "preparation": [
         "Singen Sie in Dur 5–3–4–2 über I–vi–IV–V.",
         "Wiederholen Sie die Melodie im gleichen Rhythmus. Spielen Sie im dritten Takt ii7 anstelle von IV."
@@ -3812,6 +3825,7 @@
     },
     {
       "goal": "Die Dominante ebenso überzeugend erreichen wie die Tonika",
+      "purpose": "Die erste Zeile soll deutlich enden und doch eine Antwort erwarten lassen. Setzen Sie vor die Dominante die Doppeldominante mit der erhöhten vierten Stufe im Bass. Der Bassgang 4–♯4–5 verleiht dem letzten Akkord Gewicht, obwohl die Tonika noch aussteht.",
       "preparation": [
         "Spielen Sie in Dur ii7–V7–I. Singen Sie 4–5.",
         "Erhöhen Sie im ersten Akkord die vierte Stufe um einen Halbton. Wie stark strebt sie jetzt zu 5?"
@@ -3859,6 +3873,7 @@
     },
     {
       "goal": "Die Doppeldominante so verändern, dass zwei Stimmen ihr Ziel im Halbton erreichen",
+      "purpose": "Wie steigern Sie in Dur die Spannung vor der Dominante, wenn der Bass von 6 auf 5 fällt? Erniedrigen Sie die Quinte der Doppeldominante. Während der Bass in Halbtonschritten 6–♭6–5 spielt, erreicht eine andere Stimme mit ♯4–5 dasselbe Ziel von unten. Die übermäßige Sexte öffnet sich zur Oktave.",
       "preparation": [
         "Spielen Sie in C-Dur V7/V–V. Verfolgen Sie den Schritt Fis–G.",
         "Führen Sie A zunächst über Ais zu H und dann über As zu G."
@@ -3907,6 +3922,7 @@
     },
     {
       "goal": "Einen Akkord durch seine eigene Dominante hervorheben",
+      "purpose": "Auf ein wichtiges Wort im Lied fällt der Dreiklang der II. Stufe in Dur. Um das Wort hervorzuheben, ändern Sie einen einzigen Ton im vorigen Akkord. Vergleichen Sie vi7–ii mit V7/ii–ii. Beim zweiten Mal lenkt der Halbtonschritt ♯1–2 das Ohr gezielt zur zweiten Stufe.",
       "preparation": [
         "Spielen Sie in C-Dur I–vi. Schieben Sie beim zweiten Mal E7 vor vi ein.",
         "Setzen Sie beide Fassungen mit IV–V7–I fort. Hören Sie genau auf den Moment, in dem vi erklingt."
@@ -3955,6 +3971,7 @@
     },
     {
       "goal": "Eine kurze Ausweichung von einer Modulation unterscheiden",
+      "purpose": "Soll die parallele Molltonart in der Strophe nur kurz anklingen oder den ganzen Refrain bestimmen? Spielen Sie nach V7/vi–vi die Wendung ii–V7–I in der Ausgangstonart, um zur Durtonika der Strophe zurückzukehren. Für einen Refrain in Moll schließen Sie den Übergang mit iv–V7–i in der neuen Tonart ab.",
       "preparation": [
         "Spielen Sie in C-Dur I–V7/vi–vi–ii. Auf dem Klavier sind das C–E7–Am–Dm.",
         "Spielen Sie die Folge zweimal. Schließen Sie beim ersten Mal mit G7–C und beim zweiten Mal mit E7–Am. Halten Sie Tempo und Rhythmus gleich."
@@ -4004,6 +4021,7 @@
     },
     {
       "goal": "Mit einem gemeinsamen Akkord unmerklich die Tonart wechseln",
+      "purpose": "Geht die Melodie ohne Pause in den Refrain über, können Sie den Tonartwechsel schon in der Strophe einleiten. Spielen Sie gegen Ende der Strophe I–vi in C-Dur. Mit dem letzten Akkord Am kann bereits die Wendung ii–V7–I in G-Dur beginnen.",
       "preparation": [
         "Spielen Sie in C-Dur I–vi und anschließend ii–V7–I derselben Tonart.",
         "Wiederholen Sie die ersten beiden Akkorde. Schließen Sie diesmal in G-Dur, indem Sie auf vi die Akkorde D7–G folgen lassen."
@@ -4058,6 +4076,7 @@
     },
     {
       "goal": "Über die Dominante direkt in eine neue Tonart wechseln",
+      "purpose": "Zwischen Strophe und Refrain bleibt nur ein Takt. Spielen Sie hier die Dominante der neuen Tonart, für den Wechsel von C-Dur nach d-Moll zum Beispiel A7. Auf der ersten Zählzeit des Refrains erklingt die erwartete Tonika. Mit iv–V7–i in d-Moll festigen Sie die neue Tonart.",
       "preparation": [
         "Spielen Sie in C-Dur I–V7/ii–ii. Halten Sie auf dem d-Moll-Dreiklang inne.",
         "Probieren Sie zwei Fortsetzungen. Spielen Sie zuerst G7–C, dann Gm–A7–Dm."
@@ -4105,6 +4124,7 @@
     },
     {
       "goal": "Bei gleichem Grundton von Dur nach Moll und zurück wechseln",
+      "purpose": "Bei der Wiederholung soll das Thema seinen Charakter grundlegend ändern und den vertrauten Bassgang behalten. Spielen Sie IV–V7–I in Dur, dann iv–V7–i in der gleichnamigen Molltonart. Beide Male spielt der Bass 4–5–1. Beim zweiten Mal löst sich die Dominante in die Molltonika auf, mit der ein neuer Abschnitt beginnen kann.",
       "preparation": [
         "Spielen Sie IV–V7–I in C-Dur und dann iv–V7–i in c-Moll.",
         "Wiederholen Sie nur V7 und die beiden Tonikavarianten. Behalten Sie Bass und Leitton bei."
@@ -4152,6 +4172,7 @@
     },
     {
       "goal": "Mit denselben vier Tasten verschiedene Toniken erreichen",
+      "purpose": "Wie führt derselbe Bassgang H–C beim zweiten Mal in eine andere Tonart? Führen Sie im verminderten Septakkord auf H das As abwärts zum G, um nach C-Dur zu gelangen. Gehen Sie nun von derselben Taste aus aufwärts, Gis–A. Über demselben C im Bass erklingt jetzt der Tonika-Sextakkord von a-Moll.",
       "preparation": [
         "Spielen Sie H–D–F–As und lösen Sie den Akkord zunächst nach C-Dur auf.",
         "Greifen Sie dieselben Tasten erneut. Führen Sie den Ton der oberen schwarzen Taste diesmal aufwärts nach A und spielen Sie a-Moll."
@@ -4199,6 +4220,7 @@
     },
     {
       "goal": "Einen Akkord zurück zur Ausgangstonart oder einen Halbton höher führen",
+      "purpose": "Der letzte Refrain soll einen Halbton höher einsetzen. Halten Sie in der C-Dur-Kadenz beim Akkord As–Fis–C–Dis inne. Dieselben Tasten ergeben A♭7, den Dominantseptakkord von Des-Dur. Lösen Sie ihn auf der ersten Zählzeit des Refrains in die neue Tonika auf.",
       "preparation": [
         "Spielen Sie As im Bass und rechts Fis, C und Dis. Lösen Sie beide Töne der übermäßigen Sexte nach G auf.",
         "Greifen Sie erneut dieselben Tasten. Lesen Sie Fis nun als Ges und führen Sie es in Des-Dur abwärts zu F."
@@ -4259,6 +4281,7 @@
     },
     {
       "goal": "Eine vertraute Wendung höher wiederholen und in einer neuen Tonart schließen",
+      "purpose": "Um die Spannung bei der Wiederholung zu steigern, versetzen Sie die ganze Phrase um einen Ganzton nach oben. Spielen Sie vi–ii–V–I in C-Dur und wiederholen Sie die Folge im selben Rhythmus in D-Dur. Die Wendung bleibt erkennbar und führt beim zweiten Mal zur neuen Tonika.",
       "preparation": [
         "Spielen Sie in C-Dur vi–ii–V–I. Singen Sie die Oberstimme.",
         "Wiederholen Sie alles einen Ganzton höher. Suchen Sie vorher die dritte und die siebte Stufe von D-Dur."
@@ -4307,6 +4330,7 @@
     },
     {
       "goal": "Eine Stimme in Halbtönen zur neuen Tonika führen",
+      "purpose": "Manchmal legt die Melodie selbst einen Tonartwechsel nahe. Spielen Sie in Dur zur Linie 5–♯5–6 die Akkorde iii–V7/vi–vi. Auf ♯5 hören Sie schon die Dominante der parallelen Molltonart. In dieser Tonart können Sie die Phrase nun fortsetzen.",
       "preparation": [
         "Spielen Sie iii in C-Dur. Erhöhen Sie die fünfte Stufe um einen Halbton und ergänzen Sie den Akkord um eine kleine Septime.",
         "Führen Sie die Linie 5–♯5–6 bis zum Dreiklang vi und schließen Sie die Phrase in a-Moll."
@@ -4354,6 +4378,7 @@
     },
     {
       "goal": "Die Rückkehr der Tonart und die Wiederkehr des Themas unterscheiden",
+      "purpose": "Nach einem kontrastierenden Mittelteil können Sie an den Anfang des Stücks erinnern oder einen neuen Schluss erfinden. Für beides eignet sich I–V7–I. Spielen Sie darüber zunächst das Anfangsmotiv 5–7–1 und dann die absteigende Linie 3–2–1. Bei welcher Fassung hören Sie das Thema wieder?",
       "preparation": [
         "Spielen Sie I–V7–I mit der Melodie 5–7–1.",
         "Wiederholen Sie die Akkorde mit 3–2–1 in der Oberstimme. Merken Sie sich den Unterschied zwischen den beiden Schlüssen."
@@ -4404,6 +4429,7 @@
     },
     {
       "goal": "Aus einem kurzen Motiv ein Stück mit zwei verschiedenen Schlüssen entwickeln",
+      "purpose": "Manchmal dreht sich eine Improvisation um ein einziges Motiv und findet kein Ende. Planen Sie vorab zwei Schlüsse. Lassen Sie beim ersten Mal die Dominante unaufgelöst. Wenn das Motiv wiederkehrt, führen Sie es bis zur Tonika. So wird aus der Wiederholung der Schluss des Stücks.",
       "preparation": [
         "Singen Sie ein Motiv aus drei oder vier Tönen. Wiederholen Sie es mit einem anderen letzten Ton.",
         "Enden Sie zuerst auf 5, dann auf 1. Wählen Sie eine Taktart und behalten Sie sie in beiden Phrasen bei."

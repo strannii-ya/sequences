@@ -37,6 +37,7 @@
     "Análisis final, improvisación y composición de una pieza propia"
   ],
   "goal": "Cómo acompañar una melodía con tres acordes y reconocer el final de la frase",
+  "purpose": "La melodía termina con dos notas iguales. ¿Cómo hacer que la segunda suene a final de frase? Si es el quinto grado, acompáñelo primero con la dominante y luego con la tónica. La melodía se mantiene en la misma nota y el acompañamiento cierra la frase.",
   "preparation": [
     "Cante mi–fa–re–do. Deténgase en re y dese tiempo para oír la última nota antes de cantarla.",
     "Toque el bajo do–fa–sol–do bajo la melodía. Añada después una tríada a cada nota del bajo."
@@ -3232,6 +3233,7 @@
   "reading": [
     {
       "goal": "Cómo convertir dos frases parecidas en una pregunta y su respuesta",
+      "purpose": "Hay canciones en las que el primer verso de la estrofa ya suena a final. Pruebe a dejar el primero en la dominante y reserve la tónica para el final del segundo. La primera pausa invita a seguir escuchando y los dos versos forman una sola idea musical.",
       "preparation": [
         "Toque I–vi–ii–V y haga una breve pausa.",
         "Vuelva a empezar con I–vi. Esta vez termine con V–I."
@@ -3281,6 +3283,7 @@
     },
     {
       "goal": "Cómo enlazar tríadas por quintas y formar un ciclo de acordes",
+      "purpose": "Hasta que entre el solista, puede repetir el mismo pasaje instrumental. En I–V–vi–IV la tónica abre cada vuelta. Cuando llegue el momento de terminar, toque vi–ii–V–I. Ahora la tónica caerá al final de la frase.",
       "preparation": [
         "En do mayor toque una tríada sobre cada tecla blanca.",
         "Toque ahora las tríadas en el orden I–IV–vii°–iii–vi–ii–V–I."
@@ -3330,6 +3333,7 @@
     },
     {
       "goal": "Cómo reforzar el regreso a la tónica menor con un semitono",
+      "purpose": "En mitad de una canción, v–i permite volver suavemente a la tónica menor. Para el último verso, toque V–i. El bajo es el mismo, pero ahora se oye el semitono ♯7–1 en la voz superior y el final suena más decidido.",
       "preparation": [
         "Toque i–iv–v–i en la menor. Cante sol–la sobre los dos últimos acordes.",
         "Repita con la dominante mayor y cante sol♯–la."
@@ -3377,6 +3381,7 @@
     },
     {
       "goal": "Cómo regresar de IV a I con un descenso de semitonos en la melodía",
+      "purpose": "El cantante sostiene la última nota, el primer grado de la escala mayor. ¿Qué puede tocar mientras tanto? Pruebe con IV–iv–I. Mientras la voz mantiene una sola nota, el piano le responde con la breve melodía 6–♭6–5.",
       "preparation": [
         "Toque IV–I en do mayor manteniendo do.",
         "Intercale la subdominante menor iv. Cante 6–♭6–5."
@@ -3425,6 +3430,7 @@
     },
     {
       "goal": "Cómo cambiar el color modal de una frase conservando la tónica",
+      "purpose": "Para dar impulso a la primera palabra del estribillo, toque ♭VI–♭VII–I. Las fundamentales de estas tríadas mayores suben por tonos enteros. Si la melodía asciende con el bajo, la frase alcanzará su punto más alto al comenzar el estribillo.",
       "preparation": [
         "Toque I–IV–I y después I–♭VII–IV–I en do mayor.",
         "En la menor compare i–iv–i e i–IV–i. Mantenga la en una de las voces."
@@ -3473,6 +3479,7 @@
     },
     {
       "goal": "Cómo preparar dos finales distintos con una misma dominante",
+      "purpose": "La melodía ya ha llegado al primer grado y al cantante aún le queda un verso. En modo mayor, acompañe el movimiento 7–1 con V7–vi. La última nota será la tercera de una tríada menor y la frase podrá continuar. Al final de la canción, toque V7–I bajo las mismas notas.",
       "preparation": [
         "Toque V7–I en do mayor. Cante 7–1 y después 4–3.",
         "Repita ambas líneas sustituyendo el último do del bajo por la."
@@ -3520,6 +3527,7 @@
     },
     {
       "goal": "Cómo preparar la dominante por el II grado y oír la diferencia entre mayor y menor",
+      "purpose": "La melodía se detiene en el sexto grado de la escala mayor. Para que el acompañamiento siga avanzando, pase de IVmaj7 a ii7. Puede mantener tres notas mientras el bajo inicia el movimiento por quintas 2–5–1.",
       "preparation": [
         "Toque fa–la–do con la derecha. En el bajo toque primero fa y después re.",
         "Mantenga re en el bajo y baje la un semitono. Compare los dos acordes de séptima."
@@ -3568,6 +3576,7 @@
     },
     {
       "goal": "Cómo llegar a la tónica desde la sensible y cómo aplazar esa resolución",
+      "purpose": "¿Cómo prolongar un compás más el color de la subdominante menor en modo mayor? Intercale entre iv y I un acorde de séptima disminuida sobre la sensible. En él sigue sonando ♭6. Esa nota bajará a 5 justo cuando el bajo suba de 7 a 1.",
       "preparation": [
         "En do mayor toque si–re–fa–la y resuelva en la tónica.",
         "Repita con la♭. Escuche cuánto cambia el último paso de la melodía hacia sol."
@@ -3617,6 +3626,7 @@
     },
     {
       "goal": "Cómo distinguir el seis cuatro cadencial del de paso por el bajo y el ritmo",
+      "purpose": "En la melodía ya suena el primer grado, pero quiere cerrar la frase en el compás siguiente. Toque K64–V7 con el quinto grado en el bajo. Sobre ese bajo, hasta las notas de la tónica piden continuación. Puede reservar el cierre para el siguiente tiempo fuerte.",
       "preparation": [
         "En do mayor mantenga sol en el bajo. Con la derecha toque do–mi y luego si–re.",
         "Empiece con ii⁶. Cuando suenen si y re sobre sol, añada fa y resuelva V7 en I."
@@ -3667,6 +3677,7 @@
     },
     {
       "goal": "Cómo dar continuidad a la línea del bajo sin cambiar los acordes",
+      "purpose": "En la segunda estrofa, añada una segunda melodía en el bajo. Si en la primera tocó I–V–vi–iii–IV, pruebe ahora con I–V⁶–vi–iii⁶–IV. El bajo cantará 1–7–6–5–4 y el guitarrista podrá seguir tocando las mismas tríadas.",
       "preparation": [
         "Toque I–V–vi con las fundamentales en el bajo.",
         "Mantenga la mano derecha igual. En el bajo sustituya 1–5–6 por 1–7–6."
@@ -3716,6 +3727,7 @@
     },
     {
       "goal": "Cómo cambiar de armonía sobre una nota de bajo o un dibujo repetido",
+      "purpose": "¿Cómo distinguir la introducción de la estrofa si ambas tienen los mismos acordes? En la introducción, mantenga la tónica en el bajo durante toda la frase i–iv–V7–i. Cuando entre la voz, empiece a repetir el dibujo 1–5–7–1. Bastará con escuchar la mano izquierda para reconocer el cambio de sección.",
       "preparation": [
         "Toque I–IV–V–I con la derecha, sin bajo.",
         "Repita dos veces, primero manteniendo 1 en el bajo y luego 5."
@@ -3764,6 +3776,7 @@
     },
     {
       "goal": "Cómo elegir otro acompañamiento para la misma melodía",
+      "purpose": "El cantante repite la melodía de la primera estrofa. ¿Cómo variar el acompañamiento en la segunda? Acompañe el cuarto grado de la escala mayor con IV y, al repetir, con ii7. La misma nota sonará primero como fundamental de una tríada mayor y luego como tercera de un acorde menor con séptima menor.",
       "preparation": [
         "Cante 5–3–4–2 en mayor sobre I–vi–IV–V.",
         "Repita la melodía con el mismo ritmo. En el tercer compás cambie IV por ii7."
@@ -3812,6 +3825,7 @@
     },
     {
       "goal": "Cómo dar a la llegada a la dominante tanta fuerza como al regreso a la tónica",
+      "purpose": "El primer verso pide una pausa clara que deje al oyente esperando una respuesta. Prepare la dominante con su propia dominante y coloque en el bajo el cuarto grado elevado. El movimiento 4–♯4–5 dará peso al último acorde aunque aún falte la tónica.",
       "preparation": [
         "Toque ii7–V7–I en mayor. Cante 4–5.",
         "Eleve 4 un semitono en el primer acorde. Compare la atracción hacia 5."
@@ -3859,6 +3873,7 @@
     },
     {
       "goal": "Cómo alterar la dominante de la dominante para que dos voces lleguen por semitono a su destino",
+      "purpose": "En modo mayor, ¿cómo aumentar la tensión antes de la dominante si el bajo va de 6 a 5? Rebaje la quinta de la dominante de la dominante. Mientras el bajo desciende por semitonos (6–♭6–5), otra voz sube hacia la misma meta (♯4–5). Las voces se separan hasta formar una octava.",
       "preparation": [
         "Toque V7/V–V en do mayor. Escuche el paso fa♯–sol.",
         "Lleve la primero a si pasando por la♯ y después a sol pasando por la♭."
@@ -3907,6 +3922,7 @@
     },
     {
       "goal": "Cómo destacar un acorde cercano con su propia dominante",
+      "purpose": "Una palabra importante de la canción coincide con la tríada del II grado en modo mayor. Para destacarla, cambie una sola nota del acorde anterior. Compare vi7–ii con V7/ii–ii. En el segundo caso, el semitono ♯1–2 ya nos hace esperar el segundo grado.",
       "preparation": [
         "En do mayor toque I–vi. La segunda vez intercale E7 antes de vi.",
         "Continúe ambas versiones con IV–V7–I. Escuche con atención la llegada a vi."
@@ -3955,6 +3971,7 @@
     },
     {
       "goal": "Cómo distinguir de oído una tonicización de una modulación",
+      "purpose": "El relativo menor puede aparecer un instante en la estrofa o ser la tonalidad de todo el estribillo. Después de V7/vi–vi, toque ii–V7–I en la tonalidad mayor inicial para volver a la tónica de la estrofa. Para un estribillo en menor, cierre la transición con iv–V7–i en la nueva tonalidad.",
       "preparation": [
         "En do mayor toque I–V7/vi–vi–ii. En el piano suena C–E7–Am–Dm.",
         "La primera vez termine con G7–C y la segunda con E7–Am. Mantenga el tempo y el ritmo."
@@ -4004,6 +4021,7 @@
     },
     {
       "goal": "Cómo cambiar suavemente de tonalidad mediante un acorde común a las dos escalas",
+      "purpose": "Si la melodía pasa de la estrofa al estribillo sin pausa, conviene empezar el cambio de tonalidad en la propia estrofa. Hacia el final de la estrofa, toque I–vi en do mayor. El último acorde, Am, puede ser ya el primero de la progresión ii–V7–I en sol mayor.",
       "preparation": [
         "Toque I–vi en do mayor. Continúe con ii–V7–I en la misma tonalidad.",
         "Repita los dos primeros acordes. Esta vez termine en sol mayor tocando D7–G después de vi."
@@ -4058,6 +4076,7 @@
     },
     {
       "goal": "Cómo pasar a una nueva tonalidad tocando directamente su dominante",
+      "purpose": "Solo queda un compás entre la estrofa y el estribillo. Dedíquelo a la dominante de la nueva tonalidad. Por ejemplo, para pasar de do mayor a re menor, toque A7. En el primer tiempo del estribillo sonará la tónica esperada y el giro iv–V7–i en re menor afianzará el cambio.",
       "preparation": [
         "En do mayor toque I–V7/ii–ii. Deténgase en la tríada de re menor.",
         "Pruebe dos continuaciones. Toque primero G7–C y después Gm–A7–Dm."
@@ -4105,6 +4124,7 @@
     },
     {
       "goal": "Cómo pasar de mayor a menor y volver sin cambiar de tónica",
+      "purpose": "Al repetir el tema, puede cambiar de golpe su carácter y conservar la línea del bajo. Toque IV–V7–I en mayor y luego iv–V7–i en el menor homónimo. Las dos veces el bajo hace 4–5–1. La segunda vez, la dominante se resuelve en una tónica menor con la que puede abrir otra sección.",
       "preparation": [
         "Toque IV–V7–I en do mayor y después iv–V7–i en do menor.",
         "Repita solo V7 y las dos tónicas. Conserve el bajo y la sensible."
@@ -4152,6 +4172,7 @@
     },
     {
       "goal": "Cómo llegar a distintas tónicas desde las mismas cuatro teclas",
+      "purpose": "¿Cómo llegar a otra tonalidad al repetir el mismo bajo si–do? En el acorde de séptima disminuida sobre si, baje el la♭ a sol para llegar a do mayor. Ahora, desde la misma tecla, ascienda por semitono (sol♯–la). Sobre el mismo do del bajo sonará la tríada de tónica de la menor en primera inversión.",
       "preparation": [
         "Toque si–re–fa–la♭. Resuelva primero el acorde en do mayor.",
         "Toque las mismas teclas. Esta vez suba desde la tecla negra superior hasta la y toque la menor."
@@ -4199,6 +4220,7 @@
     },
     {
       "goal": "Cómo usar un mismo acorde para volver a la tonalidad inicial o subir un semitono",
+      "purpose": "¿Quiere subir el último estribillo un semitono? En la cadencia de do mayor, deténgase en el acorde la♭–fa♯–do–re♯. Esas mismas teclas forman A♭7, la séptima de dominante de re bemol mayor. Resuélvala en la nueva tónica en el primer tiempo del estribillo.",
       "preparation": [
         "Toque la♭ en el bajo y fa♯, do y re♯ en la derecha. Resuelva en sol los dos extremos de la sexta aumentada.",
         "Repita las mismas teclas. Ahora lea fa♯ como sol♭ y baje a fa en re♭ mayor."
@@ -4259,6 +4281,7 @@
     },
     {
       "goal": "Cómo repetir un giro a mayor altura y terminar en otra tonalidad",
+      "purpose": "Para que crezca la tensión al repetir la frase, transpóngala entera un tono hacia arriba. Toque vi–ii–V–I en do mayor y repita el giro con el mismo ritmo en re mayor. El oyente reconoce el giro y la segunda frase desemboca en una nueva tónica.",
       "preparation": [
         "Toque vi–ii–V–I en do mayor. Cante la voz superior.",
         "Repita todo un tono más arriba. Localice antes los grados 3 y 7 de re mayor."
@@ -4307,6 +4330,7 @@
     },
     {
       "goal": "Cómo conducir una voz por semitonos hacia una nueva tónica",
+      "purpose": "La propia melodía puede sugerir el cambio de tonalidad. En modo mayor, acompañe la línea 5–♯5–6 con iii–V7/vi–vi. Al llegar a ♯5 ya se oye la dominante del relativo menor. Ahora puede continuar la frase en esa tonalidad.",
       "preparation": [
         "Toque iii en do mayor. Eleve el quinto grado de la escala un semitono y añada una séptima menor al acorde.",
         "Complete la línea 5–♯5–6 hasta la tríada vi y cierre la frase en la menor."
@@ -4354,6 +4378,7 @@
     },
     {
       "goal": "Cómo distinguir de oído el regreso de la tonalidad y el regreso del tema",
+      "purpose": "Tras una sección central de contraste, puede recordar al oyente el comienzo de la pieza o componer un final nuevo. El giro I–V7–I sirve para ambos. Toque sobre él el motivo inicial 5–7–1 y luego pruebe el descenso 3–2–1. ¿En cuál de las dos versiones se oye el regreso del tema?",
       "preparation": [
         "Toque I–V7–I con la melodía 5–7–1.",
         "Repita los mismos acordes con 3–2–1 en la voz superior. Recuerde la diferencia entre ambos finales."
@@ -4404,6 +4429,7 @@
     },
     {
       "goal": "Cómo convertir un motivo breve en una pieza con dos finales distintos",
+      "purpose": "Al improvisar, es fácil quedarse repitiendo un motivo que ha salido bien. Piense de antemano en dos finales. La primera vez, deje la dominante sin resolver. Cuando vuelva el motivo, llévelo hasta la tónica. Así la repetición tendrá una función propia, la de cerrar la pieza.",
       "preparation": [
         "Cante un motivo de tres o cuatro notas y repítalo cambiando la última.",
         "La primera vez deténgase en 5 y la segunda en 1. Elija un compás y manténgalo en ambas frases."

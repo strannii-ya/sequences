@@ -37,6 +37,7 @@
     "Final project in analysis, improvisation and composition"
   ],
   "goal": "Choose three chords for a melody and hear where the phrase ends",
+  "purpose": "A tune ends with the same note twice. How can you make the second one sound final? If the note is scale degree 5, play the dominant under it the first time and the tonic the second. The melody stays put while the accompaniment brings the phrase to a close.",
   "preparation": [
     "Sing E–F–D–C. Pause on D and give yourself time to hear the last note before you sing it.",
     "Play C–F–G–C in the bass under the tune. Build a triad on each bass note."
@@ -3232,6 +3233,7 @@
   "reading": [
     {
       "goal": "Turn two similar phrases into a question and answer",
+      "purpose": "Does the first line of the verse already sound like the end of the song? Pause on the dominant and save the tonic for the end of the second line. The first line leaves you waiting for the next, so the two form a single musical thought.",
       "preparation": [
         "Play I–vi–ii–V and pause briefly.",
         "Start again with I–vi. This time close with V–I."
@@ -3281,6 +3283,7 @@
     },
     {
       "goal": "Connect triads by fifths and turn a progression into a loop",
+      "purpose": "You can loop the same few bars until the soloist comes in. In I–V–vi–IV the tonic starts each new cycle. When you need an ending, play vi–ii–V–I. Now the tonic falls at the end of the phrase.",
       "preparation": [
         "In C major, build a triad on each white key.",
         "Now play them in the order I–IV–vii°–iii–vi–ii–V–I."
@@ -3330,6 +3333,7 @@
     },
     {
       "goal": "Strengthen the return to a minor tonic with a single half step",
+      "purpose": "Midway through a song, try v–i for a gentle return to the minor tonic. For the last line, play V–i. The bass stays the same, but now the half step ♯7–1 in the top voice gives the ending more weight.",
       "preparation": [
         "Play i–iv–v–i in A minor. Sing G–A over the last two chords.",
         "Repeat with a major dominant and sing G♯–A."
@@ -3377,6 +3381,7 @@
     },
     {
       "goal": "Return from IV to I with a melody descending in half steps",
+      "purpose": "The singer holds the final note, scale degree 1 in a major key. What can you play underneath? Try IV–iv–I. While the singer sustains that one note, the piano answers with a little tune of its own, 6–♭6–5.",
       "preparation": [
         "Play IV–I in C major and hold C in place.",
         "Insert the minor subdominant iv between the two chords. Sing 6–♭6–5."
@@ -3425,6 +3430,7 @@
     },
     {
       "goal": "Change the color of a phrase while keeping the same tonic",
+      "purpose": "To build toward the first word of the chorus, play ♭VI–♭VII–I. The roots of these major triads rise in whole steps. Let the melody climb with the bass so the phrase peaks as the chorus begins.",
       "preparation": [
         "In C major, play I–IV–I and then I–♭VII–IV–I.",
         "In A minor compare i–iv–i and i–IV–i. Keep A in one voice."
@@ -3473,6 +3479,7 @@
     },
     {
       "goal": "Prepare two different endings with one dominant",
+      "purpose": "The melody has reached scale degree 1, but the singer has one more line to go. In a major key, play V7–vi under 7–1. The last note becomes the third of a minor triad and the phrase can continue. At the end of the song, play V7–I under the same notes.",
       "preparation": [
         "Play V7–I in C major. Sing 7–1, then 4–3.",
         "Repeat both lines with A in place of the final C in the bass."
@@ -3520,6 +3527,7 @@
     },
     {
       "goal": "Approach the dominant through ii and hear how the chord changes in minor",
+      "purpose": "The melody lingers on scale degree 6 in a major key. To keep the accompaniment moving, change from IVmaj7 to ii7. You can hold three notes in place as the bass begins its progression by fifths, 2–5–1.",
       "preparation": [
         "Play F–A–C in the right hand. Try F and then D in the bass.",
         "Keep D in the bass and lower A a half step. Compare the two seventh chords."
@@ -3568,6 +3576,7 @@
     },
     {
       "goal": "Lead into the tonic from the leading tone or delay the resolution",
+      "purpose": "How can you let the color of the minor subdominant linger for another bar in a major key? Slip a fully diminished leading-tone seventh chord between iv and I. Hold ♭6 through the change, then let it fall to 5 just as the bass rises from 7 to 1.",
       "preparation": [
         "In C major play B–D–F–A and resolve to the tonic.",
         "Repeat with A♭. Listen to the change in the top voice’s final step to G."
@@ -3617,6 +3626,7 @@
     },
     {
       "goal": "Use the bass and rhythm to tell a cadential six-four from a passing chord",
+      "purpose": "The melody has reached scale degree 1 a bar before you want the phrase to end. Play K64–V7 over 5 in the bass. Even the notes of the tonic triad sound unsettled over that bass, so you can save the resolution for the next downbeat.",
       "preparation": [
         "In C major hold G in the bass. Play C and E together in the right hand, then B and D.",
         "Start with ii⁶. When B and D sound above G, add F and resolve V7 to I."
@@ -3667,6 +3677,7 @@
     },
     {
       "goal": "Give the bass a singable line while keeping the same chords",
+      "purpose": "Give the bass a countermelody in the second verse. If the first verse went I–V–vi–iii–IV, try I–V⁶–vi–iii⁶–IV the second time. The bass sings 1–7–6–5–4 while the guitarist can keep playing the same triads.",
       "preparation": [
         "Play I–V–vi with the roots in the bass.",
         "Keep the right hand unchanged. In the bass change 1–5–6 to 1–7–6."
@@ -3716,6 +3727,7 @@
     },
     {
       "goal": "Change chords over a single bass note or a repeating pattern",
+      "purpose": "How can you tell the intro from the verse when the chords are identical? Hold the tonic in the bass throughout i–iv–V7–i in the intro. As the singer comes in, start repeating 1–5–7–1. The left hand alone tells you the verse has begun.",
       "preparation": [
         "Play I–IV–V–I with just the right hand.",
         "Repeat twice, first holding 1 in the bass, then holding 5."
@@ -3764,6 +3776,7 @@
     },
     {
       "goal": "Give the same melody a different accompaniment",
+      "purpose": "How can you vary the second verse while the singer repeats the tune? Under scale degree 4 in a major key, play IV the first time and ii7 the second. The same note goes from being the root of a major triad to the third of a minor seventh chord.",
       "preparation": [
         "Sing 5–3–4–2 in major over I–vi–IV–V.",
         "Repeat the tune in the same rhythm. This time play ii7 in place of IV in bar three."
@@ -3812,6 +3825,7 @@
     },
     {
       "goal": "Make the arrival on the dominant as convincing as a return to the tonic",
+      "purpose": "You want the first line to come to a clear stop and still invite an answer. Approach V through its own dominant with ♯4 in the bass. The bass line 4–♯4–5 gives the last chord weight even though you haven’t reached the tonic yet.",
       "preparation": [
         "Play ii7–V7–I in major. Sing 4–5.",
         "Raise 4 a half step in the first chord. Compare the pull toward 5."
@@ -3859,6 +3873,7 @@
     },
     {
       "goal": "Alter the dominant of the dominant to bring two voices to their goals by half step",
+      "purpose": "How can you build tension as the bass descends from 6 to 5 in a major key? Lower the fifth of V7/V. As the bass falls in half steps through 6–♭6–5, another voice approaches the dominant from below via ♯4–5. The two voices open out to an octave.",
       "preparation": [
         "In C major play V7/V–V. Listen for F♯–G.",
         "Take A up through A♯ to B, then down through A♭ to G."
@@ -3907,6 +3922,7 @@
     },
     {
       "goal": "Highlight a chord with its own dominant",
+      "purpose": "An important word falls on the ii chord in a major key. To draw attention to it, change one note in the preceding chord. Compare vi7–ii with V7/ii–ii. The second time, the half step ♯1–2 makes you anticipate scale degree 2 before the word arrives.",
       "preparation": [
         "In C major play I–vi. Repeat with E7 just before vi.",
         "Follow both versions with IV–V7–I. Listen to the moment vi arrives."
@@ -3955,6 +3971,7 @@
     },
     {
       "goal": "Hear the difference between a brief tonicization and a change of key",
+      "purpose": "The relative minor can make a brief appearance in the verse or become the key of the whole chorus. After V7/vi–vi, play ii–V7–I in the original major key to return to the tonic of the verse. For a chorus in minor, finish the transition with iv–V7–i in the new key.",
       "preparation": [
         "In C major play I–V7/vi–vi–ii. At the piano this is C–E7–Am–Dm.",
         "Play it twice. End with G7–C the first time and E7–Am the second time. Keep the tempo and rhythm the same."
@@ -4004,6 +4021,7 @@
     },
     {
       "goal": "Change keys smoothly through a chord the two keys share",
+      "purpose": "If the melody runs straight into the chorus, start changing keys before the verse is over. Play I–vi in C major near the end of the verse. That last chord, Am, can do double duty as the first chord of ii–V7–I in G major.",
       "preparation": [
         "In C major play I–vi. Continue with ii–V7–I in the same key.",
         "Repeat the first two chords. This time follow vi with D7–G to close in G major."
@@ -4058,6 +4076,7 @@
     },
     {
       "goal": "Change keys by going straight to the new dominant",
+      "purpose": "You have just one bar between the verse and the chorus. Give it to the dominant of the new key. To go from C major to D minor, play A7. The expected tonic arrives on the downbeat of the chorus, and iv–V7–i in D minor confirms the new key.",
       "preparation": [
         "In C major play I–V7/ii–ii. Pause on the D minor triad.",
         "Try two ways forward. Play G7–C first, then Gm–A7–Dm."
@@ -4105,6 +4124,7 @@
     },
     {
       "goal": "Move between major and minor while keeping the same tonic",
+      "purpose": "To give a theme a strikingly different character on its return, try keeping the bass line intact. Play IV–V7–I in major, then iv–V7–i in the parallel minor. The bass goes 4–5–1 both times. The second time, the dominant resolves to a minor tonic that can open a new section.",
       "preparation": [
         "Play IV–V7–I in C major, then iv–V7–i in C minor.",
         "Repeat just V7 and the two versions of the tonic. Keep the bass and leading tone the same."
@@ -4152,6 +4172,7 @@
     },
     {
       "goal": "Use the same four keys to reach different tonics",
+      "purpose": "How can the same bass line B–C lead to a different key the second time? In a diminished seventh chord on B, let A♭ fall to G to reach C major. Now go up from the same piano key, G♯–A. Over the same C in the bass you hear the tonic of A minor in first inversion.",
       "preparation": [
         "Play B–D–F–A♭. Resolve the chord to C major.",
         "Play the same keys again. This time take the top black key up to A and play A minor."
@@ -4199,6 +4220,7 @@
     },
     {
       "goal": "Use one chord to return home or move up a half step",
+      "purpose": "To lift the last chorus by a half step, pause on the chord A♭–F♯–C–D♯ in a C major cadence. The same piano keys give you A♭7, the dominant seventh of D♭ major. Resolve it to the new tonic on the downbeat of the chorus.",
       "preparation": [
         "Play A♭ in the bass and F♯, C and D♯ in the right hand. Resolve both notes of the augmented sixth to G.",
         "Play the same keys again. Now read F♯ as G♭ and lower it to F in D♭ major."
@@ -4259,6 +4281,7 @@
     },
     {
       "goal": "Repeat a familiar progression higher and finish in a new key",
+      "purpose": "To build tension as a phrase repeats, move it up a whole step. Play vi–ii–V–I in C major, then repeat it in D major with the same rhythm. The listener recognizes the pattern, and the repeat takes you to a new tonic.",
       "preparation": [
         "Play vi–ii–V–I in C major. Sing the top voice.",
         "Repeat everything a whole step higher. Find 3 and 7 of D major before you begin."
@@ -4307,6 +4330,7 @@
     },
     {
       "goal": "Lead one voice by half steps toward a new tonic",
+      "purpose": "Sometimes the melody itself suggests a change of key. In a major key, play iii–V7/vi–vi under 5–♯5–6. By the time you reach ♯5, you can already hear the dominant of the relative minor. Continue the phrase in that key.",
       "preparation": [
         "Play iii in C major. Raise scale degree 5 a half step and add a minor seventh to the chord.",
         "Complete the line 5–♯5–6 on the vi triad and finish in A minor."
@@ -4354,6 +4378,7 @@
     },
     {
       "goal": "Hear when the key returns and when the theme returns",
+      "purpose": "After a contrasting middle section, you can bring back the opening theme or write a new ending. Try I–V7–I for both. Play the opening motif 5–7–1 over those chords, then try the descending line 3–2–1. Which sounds like the theme coming back?",
       "preparation": [
         "Play I–V7–I with the melody 5–7–1.",
         "Repeat the same chords with 3–2–1 on top. Listen closely to the difference between the endings."
@@ -4404,6 +4429,7 @@
     },
     {
       "goal": "Turn a short motif into a piece with two different endings",
+      "purpose": "When you improvise, a good motif can keep going around in circles. Plan two endings in advance. The first time, leave the dominant unresolved. When the motif returns, take it all the way to the tonic. Now the repeat gives the piece an ending.",
       "preparation": [
         "Sing a motif of three or four notes and repeat it with a different last note.",
         "End the first statement on 5 and the second on 1. Choose a meter and keep it for both phrases."
