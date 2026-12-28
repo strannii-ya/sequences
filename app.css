@@ -164,6 +164,7 @@ details[open]>summary>.icon{transform:rotate(180deg)}
  html:has(.numbers){scroll-padding-bottom:calc(76px + var(--safeBottom))}
 }
 .reading{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:790px;font-size:1.115rem;overflow-wrap:anywhere}
+.reading .purpose em{white-space:nowrap}
 .reading .lead{color:var(--accent);font-weight:540;margin:0}
 .reading h3{margin-top:7px}.reading li{margin:8px 0}.reading ul,.reading ol{padding-left:22px}
 .reading .system{padding:18px 0 0}.system .spread{font-weight:540;margin-bottom:12px;gap:16px}
