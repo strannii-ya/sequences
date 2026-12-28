@@ -10,7 +10,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const root=$('#main'),rail=$('#rail'),languages=['ru','en','es','de'];
 const params=new URLSearchParams(location.search),init=new URLSearchParams(window.launchHash.slice(1));
-const dataFile=async name=>window.SQdata?.[name]??fetch('./data/'+name+'.json?v=20261228.2').then(r=>{if(!r.ok)throw Error(name);return r.json()});
+const dataFile=async name=>window.SQdata?.[name]??fetch('./data/'+name+'.json?v=20261228.3').then(r=>{if(!r.ok)throw Error(name);return r.json()});
 let tg,midi,uid='',lang='ru',li=0,L={},seq,byID,reader,book,texts,allTranslations,mainList,groups,favorites,complete,played,homework,route='contents',backTo='contents',dispose=[],timer,theme,zoom=1,selectedKey=null,partBass=true,profile,repeat=false,seqFilters={type:'all',tag:'',query:''},topicSearch='',favSearch='',glossSearch='';
 let menuOpen=false,previousScroll=0;
 const t=(...strings)=>strings[li]??strings[0];
@@ -331,8 +331,19 @@ function glossary(){
  const list=()=>{$('#results').innerHTML=book.terms.filter(o=>fold(o.name+' '+o.meaning).includes(fold(glossSearch))).sort((a,b)=>a.name.localeCompare(b.name,lang)).map(o=>`<details><summary>${esc(o.name)}${icon('chevron')}</summary><p>${music(o.meaning)}</p></details>`).join('')||empty(L.noTerms)};
  $('#find').oninput=e=>{glossSearch=e.target.value;list()};list()
 }
+// Accents follow the whole progression, including inversions and local dominants.
+// Require a sequence so that isolated numbers and words like "I" stay in plain text.
+const romanDegree = /[♭♯]?(?:[IViv]+|DD|K)(?:maj|dim)?[°ø]?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹₀-₉]*(?:\([♭♯0-9,]+\))?(?:\/[♭♯]?[IViv]+)?/.source;
+const degreeChainPattern = new RegExp('(^|[\\s(«“„])('+
+ romanDegree+'(?:–'+romanDegree+')+'+
+ '|[♭♯]?[1-7](?:–[♭♯]?[1-7])+)(?=$|[\\s,.!?:;)…»”])','gu');
 function music(value){
- return esc(value).replace(/(^|[\s(«“„–—])([A-H](?:[♯♭b#])?(?:m|maj|min|dim|sus|°)?(?:\d+)?(?:\/[A-G][♭♯]?)?(?:-dur|-moll|-Dur|-Moll)?)(?=$|[\s,.!?:…)–»])/gu,(a,b,c)=>b+'<em>'+c+'</em>')
+ return esc(value).replace(degreeChainPattern,'$1<em>$2</em>')
+  .replace(/(^|[\s(«“„–—])([A-H](?:[♯♭b#])?(?:m|maj|min|dim|sus|°)?(?:\d+)?(?:\/[A-G][♭♯]?)?(?:-dur|-moll|-Dur|-Moll)?)(?=$|[\s,.!?:…)–»])/gu,
+   (match,before,chord,index,source)=>{
+    if(chord==='A'&&(lang==='en'||lang==='es')&&/^ (?!minor\b|major\b)[a-z]/.test(source.slice(index+match.length)))return match;
+    return before+'<em>'+chord+'</em>'
+   })
 }
 function sections(arr){return arr.map(s=>`<section class="copy">${s.title?'<h3>'+music(s.title)+'</h3>':''}${s.paragraphs.map(p=>`<p>${music(p)}</p>`).join('')}</section>`).join('')}
 function toggleAllowed(item){
